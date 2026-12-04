@@ -33,3 +33,14 @@ def test_pack_samples_match_the_golden_cases():
     ]
 
     assert stale == [], "run `make pack-samples`"
+
+
+PROVENANCE_PREFIXES = ("real-", "jamf-sample-", "synthetic-")
+
+
+@pytest.mark.parametrize("case", CASES, ids=lambda c: c.id)
+def test_case_name_states_where_the_input_came_from(case):
+    # real-: a sanitised alert from a real Jamf Protect environment.
+    # jamf-sample-: Jamf's published sample (reference/jamfprotect/alerts/samples/).
+    # synthetic-: written for this repository; not yet checked against a real alert (see VALIDATION.md).
+    assert case.name.startswith(PROVENANCE_PREFIXES)

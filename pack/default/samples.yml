@@ -1,18 +1,18 @@
-jamf_GPProcessEvent_lockdown_service_unloaded:
+jamf_GPProcessEvent_real_lockdown_service_unloaded:
   created: 0
   isPackOnly: true
   numEvents: 1
-  sampleName: jamf_GPProcessEvent_lockdown_service_unloaded.json
+  sampleName: jamf_GPProcessEvent_real_lockdown_service_unloaded.json
   size: 6093
-jamf_auth_mount_usb_blocked_forwarded:
+jamf_auth_mount_jamf_sample_usb_blocked:
   created: 0
   isPackOnly: true
   numEvents: 1
-  sampleName: jamf_auth_mount_usb_blocked_forwarded.json
-  size: 6225
-jamf_auth_mount_usb_blocked_jamf_sample:
-  created: 0
-  isPackOnly: true
-  numEvents: 1
-  sampleName: jamf_auth_mount_usb_blocked_jamf_sample.json
+  sampleName: jamf_auth_mount_jamf_sample_usb_blocked.json
   size: 7837
+jamf_auth_mount_real_usb_blocked:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_auth_mount_real_usb_blocked.json
+  size: 6225

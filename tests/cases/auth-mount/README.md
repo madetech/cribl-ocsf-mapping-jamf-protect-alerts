@@ -4,8 +4,8 @@ Jamf Protect sends an `auth-mount` alert when the macOS Endpoint Security `auth-
 
 | Case | Input |
 |---|---|
-| `usb-blocked-forwarded` | A sanitised real alert (Protect 8.24) in the forwarding envelope `{caid, certid, input, version, context, queue, topicType, timestamp}`. Its `match.event` includes the mount and device fields. |
-| `usb-blocked-jamf-sample` | Jamf's published sample, `reference/jamfprotect/alerts/samples/auth-mount.json` (Protect 5.1). It has no envelope and no mount or device fields. `match.event.process` matches no entry in `related.processes`. |
+| `real-usb-blocked` | A sanitised real alert (Protect 8.24) in the forwarding envelope `{caid, certid, input, version, context, queue, topicType, timestamp}`. Its `match.event` includes the mount and device fields. |
+| `jamf-sample-usb-blocked` | Jamf's published sample, `reference/jamfprotect/alerts/samples/auth-mount.json` (Protect 5.1). It has no envelope and no mount or device fields. `match.event.process` matches no entry in `related.processes`. |
 
 Each `expected.json` is the exact OCSF 1.10.0 Detection Finding (2004) that the pack must output.
 
