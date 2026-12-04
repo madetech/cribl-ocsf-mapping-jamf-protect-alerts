@@ -12,8 +12,8 @@ FUNCTIONS = PACK.functions()
 EVALS = [f for f in FUNCTIONS if f.function_id == "eval"]
 BUILT_IN_PIPELINES = {"main", "passthru", "devnull"}
 
-# The only pipeline that may contain a Code function: Eval cannot search arrays.
-CODE_ALLOWED_IN = {"jamf_common_select_records"}
+# The only pipelines that may contain a Code function: Eval cannot search or loop over arrays.
+CODE_ALLOWED_IN = {"jamf_common_select_records", "jamf_common_mitre_attack"}
 
 # A computed member access with a bare field name, for example map[severity_id].
 # Cribl 4.21 Eval returns undefined for it. Use a dotted path (map[jamf.match.severity]).
@@ -55,7 +55,7 @@ def test_every_case_event_type_has_a_dispatcher_chain():
     assert unrouted == set()
 
 
-def test_code_functions_are_only_in_the_record_selection_pipeline():
+def test_code_functions_are_only_in_the_allowed_pipelines():
     code_pipelines = {f.pipeline_id for f in FUNCTIONS if f.function_id == "code"}
 
     assert code_pipelines <= CODE_ALLOWED_IN
@@ -80,3 +80,11 @@ def test_every_eval_chain_and_code_function_has_a_description():
     undocumented = [f.label for f in FUNCTIONS if f.function_id in {"eval", "chain", "code"} and not f.description]
 
     assert undocumented == []
+
+
+def test_no_function_uses_c_lookup():
+    # In Cribl 4.21 any C.Lookup() call makes every Data Preview wait for its full timeout
+    # (about 10 seconds). Use a pack global variable (C.vars) or the Lookup function.
+    users = [f.label for f in FUNCTIONS if "C.Lookup" in str(f.conf) or "C.Lookup" in f.filter]
+
+    assert users == []

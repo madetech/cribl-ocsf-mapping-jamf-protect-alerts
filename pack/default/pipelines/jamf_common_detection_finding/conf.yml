@@ -112,6 +112,12 @@ functions:
             ({uid: __jamf.last_fact.uuid, name: __jamf.last_fact.name, type_id: 1, type: 'Rule',
             version: String(__jamf.last_fact.version)})
 
+  - id: chain
+    filter: "true"
+    description: "finding_info.attacks: MITRE ATT&CK tactics and techniques from the IDs in match.tags."
+    conf:
+      processor: jamf_common_mitre_attack
+
   - id: eval
     filter: "true"
     description: "device: the Mac that raised the alert (jamf.host)."

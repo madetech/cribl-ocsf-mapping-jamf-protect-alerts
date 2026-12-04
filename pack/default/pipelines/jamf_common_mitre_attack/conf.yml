@@ -1,0 +1,50 @@
+output: default
+streamtags: [jamf, ocsf, mitre]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  finding_info.attacks from the MITRE ATT&CK IDs in match.tags, looked up in the pack global
+  variable mitre_attack_enterprise (default/vars.yml, ATT&CK Enterprise v18.1).
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        Jamf puts MITRE ATT&CK technique IDs in match.tags (for example T1562.001).
+        The pack global variable mitre_attack_enterprise (default/vars.yml) gives the technique, the
+        sub-technique and the tactics for each ID. scripts/build_mitre_lookup.py builds it from
+        MITRE's STIX data.
+        Eval cannot loop over the tags, so one Code function joins the tags to the table into
+        __jamf_attacks: one entry for each tactic of each known ID. Unknown IDs are left out.
+
+  - id: code
+    filter: "true"
+    description: Join the ATT&CK IDs in match.tags to C.vars.mitre_attack_enterprise into __jamf_attacks.
+    conf:
+      maxNumOfIterations: 5000
+      code: |-
+        const table = C.vars.mitre_attack_enterprise;
+        const ids = ((__e.jamf.match || {}).tags || []).filter(t => /^T\d{4}(\.\d{3})?$/.test(t)).sort();
+        const attacks = [];
+        ids.forEach(id => {
+          const entry = table[id];
+          if (!entry) return;
+          entry.tactics.forEach(tactic => {
+            attacks.push({
+              tactic: { uid: tactic.uid, name: tactic.name },
+              technique: { uid: entry.technique_uid, name: entry.technique_name },
+              sub_technique: entry.sub_technique_uid
+                ? { uid: entry.sub_technique_uid, name: entry.sub_technique_name }
+                : undefined,
+            });
+          });
+        });
+        __e.__jamf_attacks = attacks;
+
+  - id: eval
+    filter: "__jamf_attacks.length"
+    description: "finding_info.attacks: the ATT&CK entries (only when match.tags has a known ATT&CK ID)."
+    conf:
+      add:
+        - name: finding_info.attacks
+          value: "__jamf_attacks"
