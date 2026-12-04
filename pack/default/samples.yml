@@ -10,6 +10,18 @@ jamf_GPFSEvent_real_launchdaemon_deleted:
   numEvents: 1
   sampleName: jamf_GPFSEvent_real_launchdaemon_deleted.json
   size: 6237
+jamf_GPPreventedExecutionEvent_jamf_sample_signing_id_blocked:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPPreventedExecutionEvent_jamf_sample_signing_id_blocked.json
+  size: 4083
+jamf_GPPreventedExecutionEvent_synthetic_prevent_list_signing_id_blocked:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPPreventedExecutionEvent_synthetic_prevent_list_signing_id_blocked.json
+  size: 5400
 jamf_GPProcessEvent_real_lockdown_service_unloaded:
   created: 0
   isPackOnly: true
@@ -22,6 +34,18 @@ jamf_GPProcessEvent_synthetic_lockdown_service_unload_prevented:
   numEvents: 1
   sampleName: jamf_GPProcessEvent_synthetic_lockdown_service_unload_prevented.json
   size: 6147
+jamf_GPThreatMatchExecEvent_jamf_sample_threat_signature_blocked:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPThreatMatchExecEvent_jamf_sample_threat_signature_blocked.json
+  size: 2998
+jamf_GPThreatMatchExecEvent_synthetic_threat_signature_blocked:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPThreatMatchExecEvent_synthetic_threat_signature_blocked.json
+  size: 6498
 jamf_auth_mount_jamf_sample_usb_blocked:
   created: 0
   isPackOnly: true

@@ -1,0 +1,234 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "input": {
+        "eventType": "GPPreventedExecutionEvent",
+        "host": {
+            "hostname": "TEST-MAC-010",
+            "ips": [
+                "192.0.2.30"
+            ],
+            "os": "Version 26.7.1 (Build 25G241)",
+            "planId": "2",
+            "protectVersion": "8.24.0.2",
+            "provisioningUDID": "00008132-000C3D4E5F607182",
+            "serial": "C02TEST010"
+        },
+        "match": {
+            "actions": [
+                {
+                    "name": "Report",
+                    "parameters": {
+                        "type": "default"
+                    }
+                },
+                {
+                    "name": "Prevented"
+                },
+                {
+                    "name": "DisplayMessage",
+                    "parameters": {
+                        "title": "Jamf Protect",
+                        "message": "RemoteAssist is not allowed on this Mac. Contact IT if you need it."
+                    }
+                }
+            ],
+            "context": [],
+            "custom": false,
+            "event": {
+                "blocked": true,
+                "matchType": "signingID",
+                "matchValue": "com.example.remoteassist",
+                "process": {
+                    "args": [
+                        "/Users/testuser/Downloads/RemoteAssist.app/Contents/MacOS/RemoteAssist"
+                    ],
+                    "flags": [],
+                    "gid": 20,
+                    "groupLeaderPID": 8123,
+                    "inheritedFlags": [],
+                    "isPlatformBinary": false,
+                    "name": "RemoteAssist",
+                    "objectType": "GPUserObject",
+                    "originalParentPID": 1,
+                    "path": "/Users/testuser/Downloads/RemoteAssist.app/Contents/MacOS/RemoteAssist",
+                    "pid": 8123,
+                    "ppid": 1,
+                    "processIdentifier": 20511,
+                    "processType": "GPUserObject",
+                    "responsiblePID": 8123,
+                    "rgid": 20,
+                    "ruid": 501,
+                    "signingInfo": {
+                        "appid": "com.example.remoteassist",
+                        "authorities": [
+                            "Developer ID Application: Example Remote Tools Ltd (A1B2C3D4E5)",
+                            "Developer ID Certification Authority",
+                            "Apple Root CA"
+                        ],
+                        "cdhash": "eLCEaMOiawbCBeE3MPHfwQpFdTc=",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 1,
+                        "status": 0,
+                        "statusMessage": "No error.",
+                        "teamid": "A1B2C3D4E5"
+                    },
+                    "startTimestamp": 1704101000,
+                    "uid": 501,
+                    "uuid": "D7000000-0000-4000-8000-000000000001"
+                },
+                "timestamp": 1704101000.412873,
+                "uuid": "D7000000-0000-4000-8000-0000000000E1"
+            },
+            "facts": [
+                {
+                    "actions": [
+                        {
+                            "name": "Report",
+                            "parameters": {
+                                "type": "default"
+                            }
+                        },
+                        {
+                            "name": "Prevented"
+                        },
+                        {
+                            "name": "DisplayMessage",
+                            "parameters": {
+                                "title": "Jamf Protect",
+                                "message": "RemoteAssist is not allowed on this Mac. Contact IT if you need it."
+                            }
+                        }
+                    ],
+                    "context": [],
+                    "human": "A process has been denied execution.",
+                    "matchReason": "",
+                    "name": "PreventedExecution",
+                    "severity": 1,
+                    "tags": [
+                        "PreventedExecution"
+                    ],
+                    "uuid": "D7000000-0000-4000-8000-0000000000F1",
+                    "version": 0
+                }
+            ],
+            "severity": 1,
+            "tags": [
+                "PreventedExecution"
+            ],
+            "uuid": "D7000000-0000-4000-8000-0000000000A1",
+            "version": 1
+        },
+        "related": {
+            "binaries": [
+                {
+                    "accessed": 1704000000,
+                    "changed": 1704000000,
+                    "created": 1704000000,
+                    "fsid": 16777233,
+                    "gid": 20,
+                    "inode": 103062629703232,
+                    "isAppBundle": false,
+                    "isDirectory": false,
+                    "isDownload": true,
+                    "isScreenShot": false,
+                    "mode": 33261,
+                    "modified": 1704000000,
+                    "objectType": "GPUserObject",
+                    "path": "/Users/testuser/Downloads/RemoteAssist.app/Contents/MacOS/RemoteAssist",
+                    "sha1hex": "ccb8198447553ff692cd4a0f318211eb0686ca48",
+                    "sha256hex": "201d62199b8cc840b93c3c1a69541dc281329b3b67300ec971f77eabaa1f4277",
+                    "signingInfo": {
+                        "appid": "com.example.remoteassist",
+                        "authorities": [
+                            "Developer ID Application: Example Remote Tools Ltd (A1B2C3D4E5)",
+                            "Developer ID Certification Authority",
+                            "Apple Root CA"
+                        ],
+                        "cdhash": "eLCEaMOiawbCBeE3MPHfwQpFdTc=",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 1,
+                        "status": 0,
+                        "statusMessage": "No error.",
+                        "teamid": "A1B2C3D4E5"
+                    },
+                    "size": 4821760,
+                    "uid": 501,
+                    "xattrs": []
+                }
+            ],
+            "files": [],
+            "groups": [
+                {
+                    "gid": 20,
+                    "name": "staff",
+                    "uuid": "C02TEST01020"
+                }
+            ],
+            "processes": [
+                {
+                    "args": [
+                        "/Users/testuser/Downloads/RemoteAssist.app/Contents/MacOS/RemoteAssist"
+                    ],
+                    "flags": [],
+                    "gid": 20,
+                    "groupLeaderPID": 8123,
+                    "inheritedFlags": [],
+                    "isPlatformBinary": false,
+                    "name": "RemoteAssist",
+                    "objectType": "GPUserObject",
+                    "originalParentPID": 1,
+                    "path": "/Users/testuser/Downloads/RemoteAssist.app/Contents/MacOS/RemoteAssist",
+                    "pid": 8123,
+                    "ppid": 1,
+                    "processIdentifier": 20511,
+                    "processType": "GPUserObject",
+                    "responsiblePID": 8123,
+                    "rgid": 20,
+                    "ruid": 501,
+                    "signingInfo": {
+                        "appid": "com.example.remoteassist",
+                        "authorities": [
+                            "Developer ID Application: Example Remote Tools Ltd (A1B2C3D4E5)",
+                            "Developer ID Certification Authority",
+                            "Apple Root CA"
+                        ],
+                        "cdhash": "eLCEaMOiawbCBeE3MPHfwQpFdTc=",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 1,
+                        "status": 0,
+                        "statusMessage": "No error.",
+                        "teamid": "A1B2C3D4E5"
+                    },
+                    "startTimestamp": 1704101000,
+                    "uid": 501,
+                    "uuid": "D7000000-0000-4000-8000-000000000001"
+                }
+            ],
+            "users": [
+                {
+                    "name": "testuser",
+                    "uid": 501,
+                    "uuid": "C02TEST010501"
+                }
+            ]
+        }
+    },
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "timestamp": 1704101000561,
+    "region": "us-east-1"
+}

@@ -1,0 +1,300 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "input": {
+        "eventType": "GPThreatMatchExecEvent",
+        "host": {
+            "hostname": "TEST-MAC-010",
+            "ips": [
+                "192.0.2.30"
+            ],
+            "os": "Version 26.7.1 (Build 25G241)",
+            "planId": "2",
+            "protectVersion": "8.24.0.2",
+            "provisioningUDID": "00008132-000C3D4E5F607182",
+            "serial": "C02TEST010"
+        },
+        "match": {
+            "actions": [
+                {
+                    "name": "DisplayMessage",
+                    "parameters": {
+                        "title": "Jamf Protect",
+                        "message": "Jamf Protect blocked a malicious application."
+                    }
+                },
+                {
+                    "name": "Report",
+                    "parameters": {
+                        "type": "default"
+                    }
+                },
+                {
+                    "name": "Prevented"
+                }
+            ],
+            "context": [],
+            "custom": false,
+            "event": {
+                "blocked": true,
+                "matchType": "Threat Signature",
+                "matchValue": "atomic_stealer_amos_b",
+                "process": {
+                    "args": [
+                        "/private/tmp/.update/SystemUpdate",
+                        "--silent"
+                    ],
+                    "flags": [],
+                    "gid": 20,
+                    "groupLeaderPID": 9300,
+                    "inheritedFlags": [],
+                    "isPlatformBinary": false,
+                    "name": "SystemUpdate",
+                    "objectType": "GPUserObject",
+                    "originalParentPID": 9300,
+                    "path": "/private/tmp/.update/SystemUpdate",
+                    "pid": 9321,
+                    "ppid": 9300,
+                    "processIdentifier": 21043,
+                    "processType": "GPUserObject",
+                    "responsiblePID": 9300,
+                    "rgid": 20,
+                    "ruid": 501,
+                    "signingInfo": {
+                        "appid": "",
+                        "authorities": [],
+                        "cdhash": "",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 5,
+                        "status": -67062,
+                        "statusMessage": "code object is not signed at all",
+                        "teamid": ""
+                    },
+                    "startTimestamp": 1704102003,
+                    "uid": 501,
+                    "uuid": "D8000000-0000-4000-8000-000000000001"
+                },
+                "timestamp": 1704102003.087213,
+                "uuid": "D8000000-0000-4000-8000-0000000000E1"
+            },
+            "facts": [
+                {
+                    "actions": [
+                        {
+                            "name": "DisplayMessage",
+                            "parameters": {
+                                "title": "Jamf Protect",
+                                "message": "Jamf Protect blocked a malicious application."
+                            }
+                        },
+                        {
+                            "name": "Report",
+                            "parameters": {
+                                "type": "default"
+                            }
+                        },
+                        {
+                            "name": "Prevented"
+                        }
+                    ],
+                    "context": [],
+                    "human": "A process has been denied execution.",
+                    "matchReason": "",
+                    "name": "ThreatMatchExecEvent",
+                    "severity": 3,
+                    "tags": [
+                        "ThreatMatchExecEvent"
+                    ],
+                    "uuid": "D8000000-0000-4000-8000-0000000000F1",
+                    "version": 0
+                }
+            ],
+            "severity": 3,
+            "tags": [
+                "ThreatMatchExecEvent"
+            ],
+            "uuid": "D8000000-0000-4000-8000-0000000000A1",
+            "version": 1
+        },
+        "related": {
+            "binaries": [
+                {
+                    "accessed": 1704102001,
+                    "changed": 1704102001,
+                    "created": 1704102001,
+                    "fsid": 16777233,
+                    "gid": 20,
+                    "inode": 177260738336907,
+                    "isAppBundle": false,
+                    "isDirectory": false,
+                    "isDownload": true,
+                    "isScreenShot": false,
+                    "mode": 33261,
+                    "modified": 1704102001,
+                    "objectType": "GPUserObject",
+                    "path": "/private/tmp/.update/SystemUpdate",
+                    "sha1hex": "46df3add5f93ec084a389816b171ac8b7b018cb2",
+                    "sha256hex": "37a7c95f4f842413363dd8c028bb834d9b670788176ca42bfb2a1bfeaa640356",
+                    "signingInfo": {
+                        "appid": "",
+                        "authorities": [],
+                        "cdhash": "",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 5,
+                        "status": -67062,
+                        "statusMessage": "code object is not signed at all",
+                        "teamid": ""
+                    },
+                    "size": 2207744,
+                    "uid": 501,
+                    "xattrs": []
+                },
+                {
+                    "accessed": 1700000000,
+                    "changed": 1700000000,
+                    "created": 1700000000,
+                    "fsid": 16777233,
+                    "gid": 0,
+                    "inode": 39820031293577,
+                    "isAppBundle": false,
+                    "isDirectory": false,
+                    "isDownload": false,
+                    "isScreenShot": false,
+                    "mode": 33261,
+                    "modified": 1700000000,
+                    "objectType": "GPSystemObject",
+                    "path": "/bin/bash",
+                    "sha1hex": "2327ab027f3eb5b9d9c4ed91e39a65c009d598d2",
+                    "sha256hex": "64c96578938226723a2e39bf693ca1980dcda6382d02dad01ba932c8e1c10597",
+                    "signingInfo": {
+                        "appid": "com.apple.bash",
+                        "authorities": [
+                            "macOS Software Signing",
+                            "Apple Code Signing Certification Authority",
+                            "Apple Root CA"
+                        ],
+                        "cdhash": "gYx0U8yvZAKZlwE5L8jUXjKRyRg=",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 0,
+                        "status": 0,
+                        "statusMessage": "No error.",
+                        "teamid": ""
+                    },
+                    "size": 1290128,
+                    "uid": 0,
+                    "xattrs": []
+                }
+            ],
+            "files": [],
+            "groups": [
+                {
+                    "gid": 20,
+                    "name": "staff",
+                    "uuid": "C02TEST01020"
+                }
+            ],
+            "processes": [
+                {
+                    "args": [
+                        "/private/tmp/.update/SystemUpdate",
+                        "--silent"
+                    ],
+                    "flags": [],
+                    "gid": 20,
+                    "groupLeaderPID": 9300,
+                    "inheritedFlags": [],
+                    "isPlatformBinary": false,
+                    "name": "SystemUpdate",
+                    "objectType": "GPUserObject",
+                    "originalParentPID": 9300,
+                    "path": "/private/tmp/.update/SystemUpdate",
+                    "pid": 9321,
+                    "ppid": 9300,
+                    "processIdentifier": 21043,
+                    "processType": "GPUserObject",
+                    "responsiblePID": 9300,
+                    "rgid": 20,
+                    "ruid": 501,
+                    "signingInfo": {
+                        "appid": "",
+                        "authorities": [],
+                        "cdhash": "",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 5,
+                        "status": -67062,
+                        "statusMessage": "code object is not signed at all",
+                        "teamid": ""
+                    },
+                    "startTimestamp": 1704102003,
+                    "uid": 501,
+                    "uuid": "D8000000-0000-4000-8000-000000000001"
+                },
+                {
+                    "args": [
+                        "/bin/bash",
+                        "/Volumes/Installer/install.command"
+                    ],
+                    "flags": [],
+                    "gid": 20,
+                    "groupLeaderPID": 9300,
+                    "inheritedFlags": [],
+                    "isPlatformBinary": true,
+                    "name": "bash",
+                    "objectType": "GPSystemObject",
+                    "originalParentPID": 1,
+                    "path": "/bin/bash",
+                    "pid": 9300,
+                    "ppid": 1,
+                    "processIdentifier": 21001,
+                    "processType": "GPSystemObject",
+                    "responsiblePID": 9300,
+                    "rgid": 20,
+                    "ruid": 501,
+                    "signingInfo": {
+                        "appid": "com.apple.bash",
+                        "authorities": [
+                            "macOS Software Signing",
+                            "Apple Code Signing Certification Authority",
+                            "Apple Root CA"
+                        ],
+                        "cdhash": "gYx0U8yvZAKZlwE5L8jUXjKRyRg=",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 0,
+                        "status": 0,
+                        "statusMessage": "No error.",
+                        "teamid": ""
+                    },
+                    "startTimestamp": 1704102000,
+                    "uid": 501,
+                    "uuid": "D8000000-0000-4000-8000-000000000002"
+                }
+            ],
+            "users": [
+                {
+                    "name": "testuser",
+                    "uid": 501,
+                    "uuid": "C02TEST010501"
+                }
+            ]
+        }
+    },
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "timestamp": 1704102003214,
+    "region": "us-east-1"
+}

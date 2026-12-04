@@ -56,6 +56,18 @@ functions:
     conf:
       processor: jamf_gp_fs_event_to_ocsf_2004
 
+  - id: chain
+    filter: "jamf.eventType == 'GPPreventedExecutionEvent'"
+    description: "GPPreventedExecutionEvent: a Prevent List entry stopped a process from running."
+    conf:
+      processor: jamf_gp_prevented_execution_event_to_ocsf_2004
+
+  - id: chain
+    filter: "jamf.eventType == 'GPThreatMatchExecEvent'"
+    description: "GPThreatMatchExecEvent: Jamf threat prevention matched a process and stopped it."
+    conf:
+      processor: jamf_gp_threat_match_exec_event_to_ocsf_2004
+
   # ---- Unsupported eventType ----
 
   - id: eval

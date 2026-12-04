@@ -1,0 +1,70 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect GPThreatMatchExecEvent alert to OCSF Detection Finding (2004).
+  Golden cases: tests/cases/GPThreatMatchExecEvent/.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        GPThreatMatchExecEvent: Jamf threat prevention matched a process (for example a malware signature) and stopped it.
+        Jamf sample: reference/jamfprotect/alerts/samples/GPThreatMatchExecEvent.json
+        Mapping rules: tests/cases/GPThreatMatchExecEvent/README.md
+
+        1. Chain to jamf_common_detection_finding for the fields every alert has.
+        2. Chain to jamf_common_process_evidence for the blocked process (match.event.process) and its parent.
+        3. Add the block details (match type and value) as evidence data.
+        4. Add the matched threat signature as malware.
+        Last: chain to jamf_common_finalise.
+
+  - id: chain
+    filter: "true"
+    description: Fields common to every Jamf Protect alert.
+    conf:
+      processor: jamf_common_detection_finding
+
+  - id: chain
+    filter: "true"
+    description: "evidences[0].process: the blocked process (match.event.process), its binary, user, group and parent."
+    conf:
+      processor: jamf_common_process_evidence
+
+  - id: eval
+    filter: "true"
+    description: "evidences[0].data: whether Jamf blocked the process, what matched, the actions, and the process code signature."
+    conf:
+      add:
+        - name: __evidence.data
+          value: "{}"
+        - name: __evidence.data.blocked
+          value: "jamf.match.event.blocked"
+        - name: __evidence.data.match_type
+          value: "jamf.match.event.matchType"
+        - name: __evidence.data.match_value
+          value: "jamf.match.event.matchValue"
+        - name: __evidence.data.actions
+          value: "__jamf.action_names"
+        - name: __evidence.data.signing_info
+          value: >-
+            __jamf.process.signingInfo ? {appid: __jamf.process.signingInfo.appid,
+            cdhash: __jamf.process.signingInfo.cdhash, authorities: __jamf.process.signingInfo.authorities}
+            : undefined
+        - name: evidences
+          value: "[__evidence]"
+
+  - id: eval
+    filter: "jamf.match.event.matchType == 'Threat Signature'"
+    description: "malware: the threat signature that matched (match.event.matchValue). Jamf gives no classification, so 0 Unknown."
+    conf:
+      add:
+        - name: malware
+          value: "[{name: jamf.match.event.matchValue, classification_ids: [0], path: __jamf.process.path}]"
+
+  - id: chain
+    filter: "true"
+    description: Remove the source and working fields.
+    conf:
+      processor: jamf_common_finalise

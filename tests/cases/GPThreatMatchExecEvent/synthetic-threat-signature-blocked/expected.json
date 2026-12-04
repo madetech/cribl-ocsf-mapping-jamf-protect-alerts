@@ -1,0 +1,224 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1704102003087,
+  "severity_id": 4,
+  "severity": "High",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 2,
+  "action": "Denied",
+  "disposition_id": 2,
+  "disposition": "Blocked",
+  "message": "Jamf Protect blocked a malicious application.",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "D8000000-0000-4000-8000-0000000000E1",
+    "logged_time": 1704102003214,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2"
+    }
+  },
+  "finding_info": {
+    "uid": "D8000000-0000-4000-8000-0000000000A1",
+    "title": "ThreatMatchExecEvent",
+    "desc": "A process has been denied execution.",
+    "types": [
+      "GPThreatMatchExecEvent",
+      "ThreatMatchExecEvent"
+    ],
+    "analytic": {
+      "uid": "D8000000-0000-4000-8000-0000000000F1",
+      "name": "ThreatMatchExecEvent",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-010",
+    "ip": "192.0.2.30",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000C3D4E5F607182",
+    "uid_alt": "C02TEST010",
+    "hw_info": {
+      "serial_number": "C02TEST010"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-010"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.30"
+    },
+    {
+      "name": "evidences.process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "37a7c95f4f842413363dd8c028bb834d9b670788176ca42bfb2a1bfeaa640356"
+    },
+    {
+      "name": "evidences.process.parent_process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "64c96578938226723a2e39bf693ca1980dcda6382d02dad01ba932c8e1c10597"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "region": "us-east-1",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA"
+  },
+  "evidences": [
+    {
+      "process": {
+        "uid": "D8000000-0000-4000-8000-000000000001",
+        "pid": 9321,
+        "name": "SystemUpdate",
+        "cmd_line": "/private/tmp/.update/SystemUpdate --silent",
+        "created_time": 1704102003000,
+        "user": {
+          "name": "testuser",
+          "uid": "501",
+          "groups": [
+            {
+              "name": "staff",
+              "uid": "20"
+            }
+          ]
+        },
+        "file": {
+          "name": "SystemUpdate",
+          "path": "/private/tmp/.update/SystemUpdate",
+          "type_id": 1,
+          "type": "Regular File",
+          "size": 2207744,
+          "created_time": 1704102001000,
+          "modified_time": 1704102001000,
+          "accessed_time": 1704102001000,
+          "hashes": [
+            {
+              "algorithm_id": 2,
+              "algorithm": "SHA-1",
+              "value": "46df3add5f93ec084a389816b171ac8b7b018cb2"
+            },
+            {
+              "algorithm_id": 3,
+              "algorithm": "SHA-256",
+              "value": "37a7c95f4f842413363dd8c028bb834d9b670788176ca42bfb2a1bfeaa640356"
+            }
+          ],
+          "signatures": [
+            {
+              "algorithm_id": 0,
+              "algorithm": "Unknown",
+              "state_id": 99,
+              "state": "code object is not signed at all"
+            }
+          ]
+        },
+        "parent_process": {
+          "uid": "D8000000-0000-4000-8000-000000000002",
+          "pid": 9300,
+          "name": "bash",
+          "cmd_line": "/bin/bash /Volumes/Installer/install.command",
+          "created_time": 1704102000000,
+          "user": {
+            "name": "testuser",
+            "uid": "501",
+            "groups": [
+              {
+                "name": "staff",
+                "uid": "20"
+              }
+            ]
+          },
+          "file": {
+            "name": "bash",
+            "path": "/bin/bash",
+            "type_id": 1,
+            "type": "Regular File",
+            "size": 1290128,
+            "created_time": 1700000000000,
+            "modified_time": 1700000000000,
+            "accessed_time": 1700000000000,
+            "hashes": [
+              {
+                "algorithm_id": 2,
+                "algorithm": "SHA-1",
+                "value": "2327ab027f3eb5b9d9c4ed91e39a65c009d598d2"
+              },
+              {
+                "algorithm_id": 3,
+                "algorithm": "SHA-256",
+                "value": "64c96578938226723a2e39bf693ca1980dcda6382d02dad01ba932c8e1c10597"
+              }
+            ],
+            "signatures": [
+              {
+                "algorithm_id": 0,
+                "algorithm": "Unknown",
+                "state_id": 1,
+                "state": "Valid"
+              }
+            ]
+          }
+        }
+      },
+      "data": {
+        "blocked": true,
+        "match_type": "Threat Signature",
+        "match_value": "atomic_stealer_amos_b",
+        "actions": [
+          "DisplayMessage",
+          "Report",
+          "Prevented"
+        ],
+        "signing_info": {
+          "appid": "",
+          "cdhash": "",
+          "authorities": []
+        }
+      }
+    }
+  ],
+  "malware": [
+    {
+      "name": "atomic_stealer_amos_b",
+      "classification_ids": [
+        0
+      ],
+      "path": "/private/tmp/.update/SystemUpdate"
+    }
+  ]
+}

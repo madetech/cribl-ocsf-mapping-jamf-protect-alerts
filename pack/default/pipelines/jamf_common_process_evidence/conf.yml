@@ -15,6 +15,7 @@ functions:
         Jamf times are epoch seconds. OCSF times are epoch milliseconds.
         Hashes are left out when Jamf gives an empty sha256hex (for example an unsigned binary that
         was blocked). A signature that is not valid gives state_id 99 with Jamf's statusMessage.
+        A non-empty Team ID (signingInfo.teamid) becomes signatures[0].developer_uid.
 
   - id: eval
     filter: "true"
@@ -71,9 +72,11 @@ functions:
         - name: __evidence.process.file.signatures
           value: >-
             __jamf.binary.signingInfo.status === 0
-            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid'}]
+            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid',
+            developer_uid: __jamf.binary.signingInfo.teamid || undefined}]
             : __jamf.binary.signingInfo.statusMessage
-            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 99, state: __jamf.binary.signingInfo.statusMessage}]
+            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 99, state: __jamf.binary.signingInfo.statusMessage,
+            developer_uid: __jamf.binary.signingInfo.teamid || undefined}]
             : undefined
 
   - id: eval
@@ -137,9 +140,11 @@ functions:
         - name: __evidence.process.parent_process.file.signatures
           value: >-
             __jamf.parent_binary.signingInfo.status === 0
-            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid'}]
+            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid',
+            developer_uid: __jamf.parent_binary.signingInfo.teamid || undefined}]
             : __jamf.parent_binary.signingInfo.statusMessage
-            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 99, state: __jamf.parent_binary.signingInfo.statusMessage}]
+            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 99, state: __jamf.parent_binary.signingInfo.statusMessage,
+            developer_uid: __jamf.parent_binary.signingInfo.teamid || undefined}]
             : undefined
 
   - id: eval

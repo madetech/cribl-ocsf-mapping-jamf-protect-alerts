@@ -6,9 +6,11 @@ The pack has no sources, destinations or event breaking. Put it on a route that 
 
 | Jamf `eventType` | OCSF class | Pipeline | Status |
 |---|---|---|---|
-| `auth-mount` | Detection Finding (2004) | `jamf_auth_mount_to_ocsf_2004` | Supported |
-| `GPProcessEvent` | Detection Finding (2004) | `jamf_gp_process_event_to_ocsf_2004` | Supported |
-| `GPFSEvent` | Detection Finding (2004) | `jamf_gp_fs_event_to_ocsf_2004` | Supported |
+| `auth-mount` | Detection Finding (2004) | `jamf_auth_mount_to_ocsf_2004` | Supported (real data) |
+| `GPProcessEvent` | Detection Finding (2004) | `jamf_gp_process_event_to_ocsf_2004` | Supported (real data) |
+| `GPFSEvent` | Detection Finding (2004) | `jamf_gp_fs_event_to_ocsf_2004` | Supported (real data) |
+| `GPPreventedExecutionEvent` | Detection Finding (2004) | `jamf_gp_prevented_execution_event_to_ocsf_2004` | Supported (synthetic and Jamf sample only) |
+| `GPThreatMatchExecEvent` | Detection Finding (2004) | `jamf_gp_threat_match_exec_event_to_ocsf_2004` | Supported (synthetic and Jamf sample only) |
 | Other types | — | — | Pass through unchanged with `jamf_ocsf_unsupported: true` |
 
 ## Quick start
@@ -34,6 +36,7 @@ route.yml ──► jamf_protect_dispatch            parse _raw, remove the forw
                  │ Chain when eventType == 'auth-mount'       ─► jamf_auth_mount_to_ocsf_2004
                  │ Chain when eventType == 'GPProcessEvent'   ─► jamf_gp_process_event_to_ocsf_2004
                  │ Chain when eventType == 'GPFSEvent'        ─► jamf_gp_fs_event_to_ocsf_2004
+                 │ Chain ... one per supported eventType
                  ▼
               jamf_<eventType>_to_ocsf_2004
                  ├─ Chain ► jamf_common_detection_finding   fields every alert has
