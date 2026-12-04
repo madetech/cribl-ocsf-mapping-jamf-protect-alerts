@@ -1,0 +1,7 @@
+# Local Cribl Stream single instance for the pack tests. Start with `make cribl-up`.
+services:
+  cribl:
+    image: cribl/cribl:${CRIBL_VERSION:-4.21.0}
+    container_name: cribl-jamf-ocsf-test
+    ports:
+      - "${CRIBL_PORT:-9000}:9000"

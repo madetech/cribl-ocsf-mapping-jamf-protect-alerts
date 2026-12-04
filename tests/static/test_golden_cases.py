@@ -1,6 +1,7 @@
 import pytest
 
 from tests.harness import wiring
+from tests.harness.validate_ocsf_event import describe_errors
 
 CASES = wiring.case_gateway().all()
 
@@ -11,9 +12,9 @@ def test_there_is_at_least_one_case():
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c.id)
 def test_expected_output_is_valid_ocsf(case):
-    result = wiring.validate_ocsf_event().execute(case.expected_event)
+    errors = wiring.validate_ocsf_event().execute(case.expected_event)["errors"]
 
-    assert result["errors"] == []
+    assert errors == [], "expected.json is not valid OCSF:\n  " + describe_errors(errors)
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c.id)

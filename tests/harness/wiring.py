@@ -14,3 +14,9 @@ def validate_ocsf_event() -> ValidateOcsfEvent:
     return ValidateOcsfEvent(
         OcsfSchemaFileGateway(config.OCSF_SCHEMA_FILE, config.OCSF_VERSION, config.OCSF_PROFILES)
     )
+
+
+def cribl_gateway():
+    from tests.harness.cribl_gateway import CriblGateway
+
+    return CriblGateway(config.CRIBL_URL, config.CRIBL_USERNAME, config.CRIBL_PASSWORD)

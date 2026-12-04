@@ -105,5 +105,10 @@ def _path(parts):
     return path
 
 
+def describe_errors(errors: list[dict]) -> str:
+    """One readable line per error, for test failure messages."""
+    return "\n  ".join(f"{e['error']} at {e['path'] or '<root>'}: {e['detail']}" for e in errors)
+
+
 def _error(error, path, detail):
     return {"error": error, "path": path, "detail": detail}

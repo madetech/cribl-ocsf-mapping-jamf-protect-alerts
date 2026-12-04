@@ -1,11 +1,13 @@
 """The only module that reads environment variables and knows repository paths."""
 
+import json
 import os
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 PACK_DIR = REPO_ROOT / "pack"
+PACK_ID = json.loads((PACK_DIR / "package.json").read_text())["name"]
 CASES_DIR = REPO_ROOT / "tests" / "cases"
 
 OCSF_VERSION = "1.10.0"
