@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build output
+dist/
+
+# Generated documentation
+docs/mapping/
+
+# Upstream docs without a licence: fetched by scripts/sync_skills.sh, never committed
+.claude/skills/decent-architecture/docs/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# macOS
+.DS_Store
