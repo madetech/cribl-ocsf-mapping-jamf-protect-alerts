@@ -16,15 +16,21 @@ def cribl_with_pack():
 
 @pytest.fixture(scope="session")
 def pack_output(cribl_with_pack):
-    """Returns a function that gives the pack output events for a golden case. Each case runs through
-    Cribl once per test session; the output-equality and OCSF-validity tests share the result."""
+    """Returns a function that gives the pack output events for a golden case.
+
+    The first call runs every golden case through Cribl in one preview (one preview takes about
+    1.7 seconds). Each case input gives exactly one output event, in input order.
+    """
     import json
 
-    outputs = {}
+    cases = wiring.case_gateway().all()
+    outputs = cribl_with_pack.run_through_pack(
+        config.PACK_ID, [{"_raw": json.dumps(case.input_alert)} for case in cases]
+    )
+    assert len(outputs) == len(cases), f"{len(cases)} cases gave {len(outputs)} output events"
+    by_case = {case.id: [output] for case, output in zip(cases, outputs)}
 
     def run(case):
-        if case.id not in outputs:
-            outputs[case.id] = cribl_with_pack.run_through_pack(config.PACK_ID, [{"_raw": json.dumps(case.input_alert)}])
-        return outputs[case.id]
+        return by_case[case.id]
 
     return run

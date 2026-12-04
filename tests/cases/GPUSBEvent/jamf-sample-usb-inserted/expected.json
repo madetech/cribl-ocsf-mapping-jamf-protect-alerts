@@ -1,0 +1,107 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1695719606718,
+  "severity_id": 1,
+  "severity": "Informational",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 17,
+  "disposition": "Logged",
+  "message": "USB device inserted",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "cdcafcd3-c8c3-4a8c-89b8-366606d1c966",
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "5.0.0.1"
+    }
+  },
+  "finding_info": {
+    "uid": "361cb6fb-a8be-43a9-8a06-6a7ae482e47b",
+    "title": "USBInserted",
+    "desc": "USB device inserted",
+    "types": [
+      "GPUSBEvent",
+      "Visibility"
+    ],
+    "analytic": {
+      "uid": "b4fe77b3-f8d3-483d-ba29-ea2e1a5c44ea",
+      "name": "USBInserted",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "1"
+    }
+  },
+  "device": {
+    "hostname": "VMAC-2C23RW4DY",
+    "ip": "192.168.11.151",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "32EC79C5-26DC-535A-85F7-986F063297E2",
+    "uid_alt": "Z2C23RW4DY",
+    "hw_info": {
+      "serial_number": "Z2C23RW4DY"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 14.0 (Build 23A344)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "VMAC-2C23RW4DY"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.168.11.151"
+    }
+  ],
+  "resources": [
+    {
+      "name": "SanDisk Ultra USB 3.0 Media",
+      "type": "USB Storage",
+      "uid": "4C531001410227100573",
+      "data": {
+        "vendor_name": "SanDisk",
+        "vendor_id": "0x0781",
+        "product_name": "Ultra USB 3.0",
+        "product_id": "0x5595",
+        "protocol": "USB",
+        "bsd_name": "disk2",
+        "size_bytes": 15376000000,
+        "is_encrypted": false,
+        "is_removable": true
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "data": {
+        "usb_event_type": 0,
+        "actions": [
+          "Report"
+        ]
+      }
+    }
+  ]
+}

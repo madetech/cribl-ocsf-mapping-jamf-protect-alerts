@@ -1,0 +1,142 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1704106000733,
+  "severity_id": 1,
+  "severity": "Informational",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 17,
+  "disposition": "Logged",
+  "message": "A new file was downloaded.",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "DC000000-0000-4000-8000-0000000000E1",
+    "logged_time": 1704106000912,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2"
+    }
+  },
+  "finding_info": {
+    "uid": "DC000000-0000-4000-8000-0000000000A1",
+    "title": "new_downloads",
+    "desc": "A new file was downloaded.",
+    "types": [
+      "GPDownloadEvent"
+    ],
+    "analytic": {
+      "uid": "DC000000-0000-4000-8000-0000000000F1",
+      "name": "new_downloads",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-010",
+    "ip": "192.0.2.30",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000C3D4E5F607182",
+    "uid_alt": "C02TEST010",
+    "hw_info": {
+      "serial_number": "C02TEST010"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-010"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.30"
+    },
+    {
+      "name": "evidences.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "f21dee82cb0b3db6b4e3ce38f64856f497392d6133e567a0a615a920a317825c"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "region": "us-east-1",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA"
+  },
+  "evidences": [
+    {
+      "file": {
+        "name": "MeetingClient-Installer.dmg",
+        "path": "/Users/testuser/Downloads/MeetingClient-Installer.dmg",
+        "parent_folder": "/Users/testuser/Downloads",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 48201728,
+        "created_time": 1704106000000,
+        "modified_time": 1704106000000,
+        "accessed_time": 1704106000000,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "00bbfd51de6d73266e387df6c4b4371cdbd956e8"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "f21dee82cb0b3db6b4e3ce38f64856f497392d6133e567a0a615a920a317825c"
+          }
+        ]
+      },
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "data": {
+        "is_download": true,
+        "downloaded_from": [
+          "https://downloads.example.net/MeetingClient-Installer.dmg",
+          "https://www.example.net/"
+        ],
+        "xattrs": [
+          "com.apple.macl",
+          "com.apple.metadata:kMDItemDownloadedDate",
+          "com.apple.metadata:kMDItemWhereFroms",
+          "com.apple.quarantine"
+        ],
+        "actions": [
+          "Report"
+        ]
+      }
+    }
+  ]
+}

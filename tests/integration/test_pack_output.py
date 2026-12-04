@@ -27,7 +27,10 @@ def test_pack_output_is_valid_ocsf(pack_output, case):
 
 
 def test_an_alert_with_an_unsupported_event_type_passes_through_flagged(cribl_with_pack):
-    raw = (config.REPO_ROOT / "reference/jamfprotect/alerts/samples/GPClickEvent.json").read_text()
+    # Every Jamf sample type is supported, so the test changes the eventType of one sample.
+    sample = (config.REPO_ROOT / "reference/jamfprotect/alerts/samples/GPClickEvent.json").read_text()
+    raw = sample.replace('"eventType": "GPClickEvent"', '"eventType": "GPExampleNewEvent"')
+    assert raw != sample
 
     (output,) = cribl_with_pack.run_through_pack(config.PACK_ID, [{"_raw": raw}])
 

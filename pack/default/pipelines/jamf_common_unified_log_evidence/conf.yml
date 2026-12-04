@@ -1,0 +1,19 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Adds the macOS unified log message fields of match.event to __evidence.data.unified_log
+  (GPGatekeeperEvent, GPUnifiedLogEvent).
+functions:
+  - id: eval
+    filter: "__evidence && __evidence.data"
+    description: "evidences[0].data.unified_log: sender, logging process, category, subsystem and message text."
+    conf:
+      add:
+        - name: __evidence.data.unified_log
+          value: >-
+            ({sender: jamf.match.event.sender, sender_image_path: jamf.match.event.senderImagePath,
+            process: jamf.match.event.process, process_image_path: jamf.match.event.processImagePath,
+            category: jamf.match.event.category || undefined, subsystem: jamf.match.event.subsystem || undefined,
+            message: jamf.match.event.composedMessage})

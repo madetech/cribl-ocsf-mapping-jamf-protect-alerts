@@ -1,0 +1,64 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect GPScreenshotEvent alert to OCSF Detection Finding (2004).
+  Golden cases: tests/cases/GPScreenshotEvent/.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        GPScreenshotEvent: a screenshot file was written.
+        Jamf sample: reference/jamfprotect/alerts/samples/GPScreenshotEvent.json
+        Mapping rules: tests/cases/GPScreenshotEvent/README.md
+
+        1. Chain to jamf_common_detection_finding for the fields every alert has.
+        2. Chain to jamf_common_file_evidence for the screenshot file (match.event.path).
+        3. Add the file owner and the extended attributes.
+        4. Chain to jamf_common_finalise. The alert has no process.
+
+  - id: chain
+    filter: "true"
+    description: Fields common to every Jamf Protect alert.
+    conf:
+      processor: jamf_common_detection_finding
+
+  - id: chain
+    filter: "true"
+    description: "evidences[0].file: the screenshot file at match.event.path."
+    conf:
+      processor: jamf_common_file_evidence
+
+  - id: eval
+    filter: "__jamf.file_user"
+    description: "evidences[0].user: the owner of the file (related.users entry with the file uid)."
+    conf:
+      add:
+        - name: __evidence.user
+          value: "({name: __jamf.file_user.name || undefined, uid: String(__jamf.file_user.uid)})"
+
+  - id: eval
+    filter: "true"
+    description: "evidences[0].data: screenshot flag, extended attribute names, actions."
+    conf:
+      add:
+        - name: __evidence
+          value: "__evidence || {}"
+        - name: __evidence.data
+          value: "{}"
+        - name: __evidence.data.is_screenshot
+          value: "__jamf.file ? __jamf.file.isScreenShot : undefined"
+        - name: __evidence.data.xattrs
+          value: "__jamf.file ? __jamf.file.xattrs : undefined"
+        - name: __evidence.data.actions
+          value: "__jamf.action_names"
+        - name: evidences
+          value: "[__evidence]"
+
+  - id: chain
+    filter: "true"
+    description: Remove the source and working fields.
+    conf:
+      processor: jamf_common_finalise

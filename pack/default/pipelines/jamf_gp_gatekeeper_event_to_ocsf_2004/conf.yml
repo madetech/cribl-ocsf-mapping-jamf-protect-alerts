@@ -1,0 +1,60 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect GPGatekeeperEvent alert to OCSF Detection Finding (2004).
+  Golden cases: tests/cases/GPGatekeeperEvent/.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        GPGatekeeperEvent: a Gatekeeper (AppleSystemPolicy) unified log message about a blocked app matched an analytic.
+        Jamf sample: reference/jamfprotect/alerts/samples/GPGatekeeperEvent.json
+        Mapping rules: tests/cases/GPGatekeeperEvent/README.md
+
+        1. Chain to jamf_common_detection_finding for the fields every alert has.
+        2. Chain to jamf_common_process_evidence for the blocked process (pid == match.event.pid).
+        3. Add the unified log message and the actions as evidence data.
+        4. Chain to jamf_common_finalise.
+        Note: action and disposition come from Jamf's actions (usually Report: Allowed/Logged).
+        macOS Gatekeeper blocked the app, not Jamf Protect.
+
+  - id: chain
+    filter: "true"
+    description: Fields common to every Jamf Protect alert.
+    conf:
+      processor: jamf_common_detection_finding
+
+  - id: chain
+    filter: "true"
+    description: "evidences[0].process: the blocked process (pid == match.event.pid), its binary, user, group and parent."
+    conf:
+      processor: jamf_common_process_evidence
+
+  - id: eval
+    filter: "true"
+    description: "evidences[0].data: the actions."
+    conf:
+      add:
+        - name: __evidence
+          value: "__evidence || {}"
+        - name: __evidence.data
+          value: "{}"
+        - name: __evidence.data.actions
+          value: "__jamf.action_names"
+        - name: evidences
+          value: "[__evidence]"
+
+  - id: chain
+    filter: "true"
+    description: "evidences[0].data.unified_log: the unified log message fields."
+    conf:
+      processor: jamf_common_unified_log_evidence
+
+  - id: chain
+    filter: "true"
+    description: Remove the source and working fields.
+    conf:
+      processor: jamf_common_finalise

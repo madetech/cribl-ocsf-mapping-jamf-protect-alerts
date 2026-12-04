@@ -1,0 +1,60 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect GPClickEvent alert to OCSF Detection Finding (2004).
+  Golden cases: tests/cases/GPClickEvent/.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        GPClickEvent: a process sent a synthetic (programmatic) click to another process.
+        Jamf sample: reference/jamfprotect/alerts/samples/GPClickEvent.json
+        Mapping rules: tests/cases/GPClickEvent/README.md
+
+        1. Chain to jamf_common_detection_finding for the fields every alert has.
+        2. Chain to jamf_common_process_evidence for the clicking process (pid == match.event.pid).
+        3. Add the click type and the target process as evidence data.
+        4. Chain to jamf_common_finalise.
+
+  - id: chain
+    filter: "true"
+    description: Fields common to every Jamf Protect alert.
+    conf:
+      processor: jamf_common_detection_finding
+
+  - id: chain
+    filter: "true"
+    description: "evidences[0].process: the clicking process (pid == match.event.pid), its binary, user, group and parent."
+    conf:
+      processor: jamf_common_process_evidence
+
+  - id: eval
+    filter: "true"
+    description: "evidences[0].data: click type, the target process (match.event.targetpid), actions."
+    conf:
+      add:
+        - name: __evidence
+          value: "__evidence || {}"
+        - name: __evidence.data
+          value: "{}"
+        - name: __evidence.data.click_type
+          value: "jamf.match.event.clickType"
+        - name: __evidence.data.target_pid
+          value: "jamf.match.event.targetpid"
+        - name: __evidence.data.target_name
+          value: "__jamf.target_process ? __jamf.target_process.name : undefined"
+        - name: __evidence.data.target_path
+          value: "__jamf.target_process ? __jamf.target_process.path : undefined"
+        - name: __evidence.data.actions
+          value: "__jamf.action_names"
+        - name: evidences
+          value: "[__evidence]"
+
+  - id: chain
+    filter: "true"
+    description: Remove the source and working fields.
+    conf:
+      processor: jamf_common_finalise

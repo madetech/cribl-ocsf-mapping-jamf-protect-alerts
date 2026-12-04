@@ -1,0 +1,65 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect GPUnifiedLogEvent alert to OCSF Detection Finding (2004).
+  Golden cases: tests/cases/GPUnifiedLogEvent/.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        GPUnifiedLogEvent: a macOS unified log message (for example XProtect Remediator) matched an analytic.
+        Jamf sample: reference/jamfprotect/alerts/samples/GPUnifiedLogEvent.json
+        Mapping rules: tests/cases/GPUnifiedLogEvent/README.md
+
+        1. Chain to jamf_common_detection_finding for the fields every alert has.
+        2. Add the logging process from match.event (these alerts usually have no related records).
+        3. Add the unified log message and the actions as evidence data.
+        4. Chain to jamf_common_finalise.
+
+  - id: chain
+    filter: "true"
+    description: Fields common to every Jamf Protect alert.
+    conf:
+      processor: jamf_common_detection_finding
+
+  - id: eval
+    filter: "jamf.match.event.processImagePath"
+    description: "evidences[0].process: the process that wrote the log message (match.event.process, processIdentifier, processImagePath)."
+    conf:
+      add:
+        - name: __evidence
+          value: "{}"
+        - name: __evidence.process
+          value: >-
+            ({name: jamf.match.event.process, pid: jamf.match.event.processIdentifier,
+            file: {name: jamf.match.event.processImagePath.split('/').pop(), path: jamf.match.event.processImagePath,
+            type_id: 1, type: 'Regular File'}})
+
+  - id: eval
+    filter: "true"
+    description: "evidences[0].data: the actions."
+    conf:
+      add:
+        - name: __evidence
+          value: "__evidence || {}"
+        - name: __evidence.data
+          value: "{}"
+        - name: __evidence.data.actions
+          value: "__jamf.action_names"
+        - name: evidences
+          value: "[__evidence]"
+
+  - id: chain
+    filter: "true"
+    description: "evidences[0].data.unified_log: the unified log message fields."
+    conf:
+      processor: jamf_common_unified_log_evidence
+
+  - id: chain
+    filter: "true"
+    description: Remove the source and working fields.
+    conf:
+      processor: jamf_common_finalise

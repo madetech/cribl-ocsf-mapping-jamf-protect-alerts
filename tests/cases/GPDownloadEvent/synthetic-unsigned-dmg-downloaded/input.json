@@ -1,0 +1,133 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "input": {
+        "eventType": "GPDownloadEvent",
+        "host": {
+            "hostname": "TEST-MAC-010",
+            "ips": [
+                "192.0.2.30"
+            ],
+            "os": "Version 26.7.1 (Build 25G241)",
+            "planId": "2",
+            "protectVersion": "8.24.0.2",
+            "provisioningUDID": "00008132-000C3D4E5F607182",
+            "serial": "C02TEST010"
+        },
+        "match": {
+            "actions": [
+                {
+                    "name": "Report",
+                    "parameters": {
+                        "type": "default"
+                    }
+                }
+            ],
+            "context": [],
+            "custom": true,
+            "event": {
+                "path": "/Users/testuser/Downloads/MeetingClient-Installer.dmg",
+                "timestamp": 1704106000.733091,
+                "uuid": "DC000000-0000-4000-8000-0000000000E1"
+            },
+            "facts": [
+                {
+                    "actions": [
+                        {
+                            "name": "Report",
+                            "parameters": {
+                                "type": "default"
+                            }
+                        }
+                    ],
+                    "context": [],
+                    "human": "A new file was downloaded.",
+                    "matchReason": "",
+                    "name": "new_downloads",
+                    "severity": 0,
+                    "tags": [],
+                    "uuid": "DC000000-0000-4000-8000-0000000000F1",
+                    "version": 0
+                }
+            ],
+            "severity": 0,
+            "tags": [],
+            "uuid": "DC000000-0000-4000-8000-0000000000A1",
+            "version": 1
+        },
+        "related": {
+            "binaries": [],
+            "files": [
+                {
+                    "accessed": 1704106000,
+                    "changed": 1704106000,
+                    "created": 1704106000,
+                    "fsid": 16777233,
+                    "gid": 20,
+                    "inode": 80309875156088,
+                    "isAppBundle": false,
+                    "isDirectory": false,
+                    "isDownload": true,
+                    "isScreenShot": false,
+                    "mode": 33188,
+                    "modified": 1704106000,
+                    "objectType": "GPUserObject",
+                    "path": "/Users/testuser/Downloads/MeetingClient-Installer.dmg",
+                    "sha1hex": "00bbfd51de6d73266e387df6c4b4371cdbd956e8",
+                    "sha256hex": "f21dee82cb0b3db6b4e3ce38f64856f497392d6133e567a0a615a920a317825c",
+                    "signingInfo": {
+                        "appid": "",
+                        "authorities": [],
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 4,
+                        "status": -67062,
+                        "statusMessage": "code object is not signed at all",
+                        "teamid": ""
+                    },
+                    "size": 48201728,
+                    "uid": 501,
+                    "xattrs": [
+                        "com.apple.macl",
+                        "com.apple.metadata:kMDItemDownloadedDate",
+                        "com.apple.metadata:kMDItemWhereFroms",
+                        "com.apple.quarantine"
+                    ],
+                    "downloadedFrom": [
+                        "https://downloads.example.net/MeetingClient-Installer.dmg",
+                        "https://www.example.net/"
+                    ]
+                }
+            ],
+            "groups": [
+                {
+                    "gid": 20,
+                    "name": "staff",
+                    "uuid": "C02TEST01020"
+                }
+            ],
+            "processes": [],
+            "users": [
+                {
+                    "name": "testuser",
+                    "uid": 501,
+                    "uuid": "C02TEST010501"
+                }
+            ]
+        }
+    },
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "timestamp": 1704106000912,
+    "region": "us-east-1"
+}

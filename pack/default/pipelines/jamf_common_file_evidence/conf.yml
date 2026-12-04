@@ -13,6 +13,8 @@ functions:
         Used by event pipelines whose alert is about a file (for example GPFSEvent).
         Jamf times are epoch seconds. OCSF times are epoch milliseconds.
         Jamf gives empty sha1hex/sha256hex for some files; hashes are then left out.
+        A signature only for a validly signed file (signingInfo.status 0): most target files (plists,
+        images) are not code, and "not signed" says nothing useful about them.
 
   - id: eval
     filter: "jamf.match.event.path"
@@ -61,6 +63,12 @@ functions:
           value: >-
             __jamf.file.sha256hex ? [{algorithm_id: 2, algorithm: 'SHA-1', value: __jamf.file.sha1hex},
             {algorithm_id: 3, algorithm: 'SHA-256', value: __jamf.file.sha256hex}] : undefined
+        - name: __evidence.file.signatures
+          value: >-
+            __jamf.file.signingInfo && __jamf.file.signingInfo.status === 0
+            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid',
+            developer_uid: __jamf.file.signingInfo.teamid || undefined}]
+            : undefined
 
   - id: eval
     filter: "__jamf.file && __jamf.file.sha256hex"

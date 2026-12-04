@@ -1,0 +1,183 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "input": {
+        "eventType": "GPGatekeeperEvent",
+        "host": {
+            "hostname": "TEST-MAC-010",
+            "ips": [
+                "192.0.2.30"
+            ],
+            "os": "Version 26.7.1 (Build 25G241)",
+            "planId": "2",
+            "protectVersion": "8.24.0.2",
+            "provisioningUDID": "00008132-000C3D4E5F607182",
+            "serial": "C02TEST010"
+        },
+        "match": {
+            "actions": [
+                {
+                    "name": "Report",
+                    "parameters": {
+                        "type": "default"
+                    }
+                }
+            ],
+            "context": [],
+            "custom": false,
+            "event": {
+                "category": "",
+                "composedMessage": "ASP: Security policy would not allow process: 7712, /Applications/FreeVPN.app/Contents/MacOS/FreeVPN",
+                "name": "FreeVPN",
+                "path": "/Applications/FreeVPN.app/Contents/MacOS/FreeVPN",
+                "pid": 7712,
+                "process": "kernel",
+                "processIdentifier": 0,
+                "processImagePath": "/kernel",
+                "sender": "AppleSystemPolicy",
+                "senderImagePath": "/System/Library/Extensions/AppleSystemPolicy.kext/Contents/MacOS/AppleSystemPolicy",
+                "subsystem": "",
+                "timestamp": 1704104000.861532,
+                "uuid": "DA000000-0000-4000-8000-0000000000E1"
+            },
+            "facts": [
+                {
+                    "actions": [
+                        {
+                            "name": "Report",
+                            "parameters": {
+                                "type": "default"
+                            }
+                        }
+                    ],
+                    "context": [],
+                    "human": "Gatekeeper blocked execution of application",
+                    "matchReason": "",
+                    "name": "GatekeeperBlockedSigned",
+                    "severity": 0,
+                    "tags": [
+                        "Gatekeeper"
+                    ],
+                    "uuid": "DA000000-0000-4000-8000-0000000000F1",
+                    "version": 0
+                }
+            ],
+            "severity": 0,
+            "tags": [
+                "Gatekeeper"
+            ],
+            "uuid": "DA000000-0000-4000-8000-0000000000A1",
+            "version": 1
+        },
+        "related": {
+            "binaries": [
+                {
+                    "accessed": 1704003000,
+                    "changed": 1704003000,
+                    "created": 1704003000,
+                    "fsid": 16777233,
+                    "gid": 20,
+                    "inode": 192930251471285,
+                    "isAppBundle": false,
+                    "isDirectory": false,
+                    "isDownload": true,
+                    "isScreenShot": false,
+                    "mode": 33261,
+                    "modified": 1704003000,
+                    "objectType": "GPUserObject",
+                    "path": "/Applications/FreeVPN.app/Contents/MacOS/FreeVPN",
+                    "sha1hex": "fe075f7dab37248d8aa80a12672b3a9a14be62e4",
+                    "sha256hex": "307cd7905a7b23d4aaa52f8bfcfe4b0cfa58df3e95f7fffca0dc74605c8cfe75",
+                    "signingInfo": {
+                        "appid": "com.example.freevpn",
+                        "authorities": [
+                            "Developer ID Application: Example VPN Apps (F9E8D7C6B5)",
+                            "Developer ID Certification Authority",
+                            "Apple Root CA"
+                        ],
+                        "cdhash": "BMb1cC4ax7zEBN+s3KP51Np7bDk=",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 1,
+                        "status": 0,
+                        "statusMessage": "No error.",
+                        "teamid": "F9E8D7C6B5"
+                    },
+                    "size": 9834512,
+                    "uid": 501,
+                    "xattrs": []
+                }
+            ],
+            "files": [],
+            "groups": [
+                {
+                    "gid": 20,
+                    "name": "staff",
+                    "uuid": "C02TEST01020"
+                }
+            ],
+            "processes": [
+                {
+                    "args": [
+                        "/Applications/FreeVPN.app/Contents/MacOS/FreeVPN"
+                    ],
+                    "flags": [],
+                    "gid": 20,
+                    "groupLeaderPID": 7712,
+                    "inheritedFlags": [],
+                    "isPlatformBinary": false,
+                    "name": "FreeVPN",
+                    "objectType": "GPUserObject",
+                    "originalParentPID": 1,
+                    "path": "/Applications/FreeVPN.app/Contents/MacOS/FreeVPN",
+                    "pid": 7712,
+                    "ppid": 1,
+                    "processIdentifier": 15425,
+                    "processType": "GPUserObject",
+                    "responsiblePID": 7712,
+                    "rgid": 20,
+                    "ruid": 501,
+                    "signingInfo": {
+                        "appid": "com.example.freevpn",
+                        "authorities": [
+                            "Developer ID Application: Example VPN Apps (F9E8D7C6B5)",
+                            "Developer ID Certification Authority",
+                            "Apple Root CA"
+                        ],
+                        "cdhash": "BMb1cC4ax7zEBN+s3KP51Np7bDk=",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 1,
+                        "status": 0,
+                        "statusMessage": "No error.",
+                        "teamid": "F9E8D7C6B5"
+                    },
+                    "startTimestamp": 1704104000,
+                    "uid": 501,
+                    "uuid": "DA000000-0000-4000-8000-000000000001"
+                }
+            ],
+            "users": [
+                {
+                    "name": "testuser",
+                    "uid": 501,
+                    "uuid": "C02TEST010501"
+                }
+            ]
+        }
+    },
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "timestamp": 1704104001037,
+    "region": "us-east-1"
+}

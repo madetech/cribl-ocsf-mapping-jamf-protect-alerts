@@ -11,7 +11,13 @@ The pack has no sources, destinations or event breaking. Put it on a route that 
 | `GPFSEvent` | Detection Finding (2004) | `jamf_gp_fs_event_to_ocsf_2004` | Supported (real data) |
 | `GPPreventedExecutionEvent` | Detection Finding (2004) | `jamf_gp_prevented_execution_event_to_ocsf_2004` | Supported (synthetic and Jamf sample only) |
 | `GPThreatMatchExecEvent` | Detection Finding (2004) | `jamf_gp_threat_match_exec_event_to_ocsf_2004` | Supported (synthetic and Jamf sample only) |
-| Other types | — | — | Pass through unchanged with `jamf_ocsf_unsupported: true` |
+| `GPUSBEvent` | Detection Finding (2004) | `jamf_gp_usb_event_to_ocsf_2004` | Supported (synthetic and Jamf sample only) |
+| `GPGatekeeperEvent` | Detection Finding (2004) | `jamf_gp_gatekeeper_event_to_ocsf_2004` | Supported (synthetic and Jamf sample only) |
+| `GPUnifiedLogEvent` | Detection Finding (2004) | `jamf_gp_unified_log_event_to_ocsf_2004` | Supported (synthetic and Jamf sample only) |
+| `GPDownloadEvent` | Detection Finding (2004) | `jamf_gp_download_event_to_ocsf_2004` | Supported (synthetic and Jamf sample only) |
+| `GPScreenshotEvent` | Detection Finding (2004) | `jamf_gp_screenshot_event_to_ocsf_2004` | Supported (synthetic and Jamf sample only) |
+| `GPClickEvent` | Detection Finding (2004) | `jamf_gp_click_event_to_ocsf_2004` | Supported (synthetic and Jamf sample only) |
+| Any other type | — | — | Pass through unchanged with `jamf_ocsf_unsupported: true` |
 
 ## Quick start
 
@@ -44,6 +50,8 @@ route.yml ──► jamf_protect_dispatch            parse _raw, remove the forw
                  │            └─ Chain ► jamf_common_mitre_attack     finding_info.attacks from ATT&CK tags
                  ├─ Chain ► jamf_common_process_evidence    evidences[0].process with parent, hash observables
                  ├─ Chain ► jamf_common_file_evidence       evidences[0].file (file event types)
+                 ├─ Chain ► jamf_common_usb_device_resource resources[0] (USB device types)
+                 ├─ Chain ► jamf_common_unified_log_evidence evidences[0].data.unified_log (log types)
                  ├─ Eval: event-specific fields (auth-mount: USB device resource, mount details)
                  └─ Chain ► jamf_common_finalise            remove source and working fields
 ```

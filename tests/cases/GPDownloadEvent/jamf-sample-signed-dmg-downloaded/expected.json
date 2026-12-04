@@ -1,0 +1,138 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1695830406620,
+  "severity_id": 1,
+  "severity": "Informational",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 17,
+  "disposition": "Logged",
+  "message": "new_downloads",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "82b5d972-23b1-46bb-ba58-0ca46db1edbb",
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "5.0.0.1"
+    }
+  },
+  "finding_info": {
+    "uid": "a17bc30c-a631-4b76-9223-765fb0daa9f8",
+    "title": "new_downloads",
+    "types": [
+      "GPDownloadEvent"
+    ],
+    "analytic": {
+      "uid": "e5faa7fe-a10b-461c-9bc3-b3080bb59f4a",
+      "name": "new_downloads",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    }
+  },
+  "device": {
+    "hostname": "VMAC-2C23RW4DY",
+    "ip": "192.168.11.226",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "0000FE00-8406CE28ECFC4DAB",
+    "uid_alt": "Z2C23RW4DY",
+    "hw_info": {
+      "serial_number": "Z2C23RW4DY"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 14.0 (Build 23A344)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "VMAC-2C23RW4DY"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.168.11.226"
+    },
+    {
+      "name": "evidences.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "f7688a83f2c508c16128bd512e1d57b122824001a0c560b12b63c26d3cb7f4a0"
+    }
+  ],
+  "evidences": [
+    {
+      "file": {
+        "name": "JamfConnect-2.27.0.dmg",
+        "path": "/Users/local-admin/Downloads/JamfConnect-2.27.0.dmg",
+        "parent_folder": "/Users/local-admin/Downloads",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 35249769,
+        "created_time": 1695830401000,
+        "modified_time": 1695830404000,
+        "accessed_time": 1695830404000,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "0a5f0aa7cbe904e687341e2eee453348e3a3760d"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "f7688a83f2c508c16128bd512e1d57b122824001a0c560b12b63c26d3cb7f4a0"
+          }
+        ],
+        "signatures": [
+          {
+            "algorithm_id": 0,
+            "algorithm": "Unknown",
+            "state_id": 1,
+            "state": "Valid",
+            "developer_uid": "483DWKW443"
+          }
+        ]
+      },
+      "user": {
+        "name": "local-admin",
+        "uid": "501"
+      },
+      "data": {
+        "is_download": true,
+        "downloaded_from": [
+          "https://files.jamfconnect.com/JamfConnect.dmg"
+        ],
+        "xattrs": [
+          "com.apple.macl",
+          "com.apple.metadata:kMDItemDownloadedDate",
+          "com.apple.metadata:kMDItemWhereFroms",
+          "com.apple.quarantine"
+        ],
+        "actions": [
+          "Report"
+        ]
+      }
+    }
+  ]
+}

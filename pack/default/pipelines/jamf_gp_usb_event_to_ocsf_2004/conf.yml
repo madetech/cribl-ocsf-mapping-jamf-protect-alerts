@@ -1,0 +1,54 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect GPUSBEvent alert to OCSF Detection Finding (2004).
+  Golden cases: tests/cases/GPUSBEvent/.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        GPUSBEvent: a USB device was inserted (and matched an analytic).
+        Jamf sample: reference/jamfprotect/alerts/samples/GPUSBEvent.json
+        Mapping rules: tests/cases/GPUSBEvent/README.md
+
+        1. Chain to jamf_common_detection_finding for the fields every alert has.
+        2. Chain to jamf_common_usb_device_resource for the device in match.event.device.
+        3. Add the USB event type and actions as evidence data. The alert has no process.
+        4. Chain to jamf_common_finalise.
+
+  - id: chain
+    filter: "true"
+    description: Fields common to every Jamf Protect alert.
+    conf:
+      processor: jamf_common_detection_finding
+
+  - id: chain
+    filter: "true"
+    description: "resources: the USB device in match.event.device."
+    conf:
+      processor: jamf_common_usb_device_resource
+
+  - id: eval
+    filter: "true"
+    description: "evidences[0].data: the Jamf USB event type code and the actions."
+    conf:
+      add:
+        - name: __evidence
+          value: "__evidence || {}"
+        - name: __evidence.data
+          value: "{}"
+        - name: __evidence.data.usb_event_type
+          value: "jamf.match.event.type"
+        - name: __evidence.data.actions
+          value: "__jamf.action_names"
+        - name: evidences
+          value: "[__evidence]"
+
+  - id: chain
+    filter: "true"
+    description: Remove the source and working fields.
+    conf:
+      processor: jamf_common_finalise

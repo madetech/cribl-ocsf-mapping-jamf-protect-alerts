@@ -24,6 +24,8 @@ functions:
         __jamf.parent_user     related.users entry with the same uid as __jamf.parent_process, else the first entry
         __jamf.parent_group    related.groups entry with the same gid as __jamf.parent_process, else the first entry
         __jamf.file            related.files entry with path == match.event.path (can be undefined)
+        __jamf.file_user       related.users entry with the same uid as __jamf.file (can be undefined)
+        __jamf.target_process  related.processes entry with pid == match.event.targetpid (GPClickEvent)
         __jamf.action_names    the name of every entry in match.actions
         __jamf.prevented       true when match.actions has an action named "Prevented"
         __jamf.display_message parameters.message of the "DisplayMessage" action in match.actions
@@ -66,6 +68,8 @@ functions:
         const envelope = __e.jamf_envelope || {};
         const identity = (envelope.context || {}).identity || {};
 
+        const file = event.path ? files.find(f => f.path === event.path) : undefined;
+
         __e.__jamf = {
           process: matchedProcess,
           binary: binaryOf(matchedProcess),
@@ -75,8 +79,10 @@ functions:
           parent_binary: binaryOf(parentProcess),
           parent_user: userOf(parentProcess),
           parent_group: groupOf(parentProcess),
-          file: event.path ? files.find(f => f.path === event.path) : undefined,
+          file: file,
+          file_user: file ? users.find(u => u.uid === file.uid) : undefined,
           action_names: actions.map(a => a.name),
+          target_process: event.targetpid !== undefined ? processes.find(p => p.pid === event.targetpid) : undefined,
           prevented: actions.some(a => a.name === 'Prevented'),
           display_message: displayMessage && displayMessage.parameters ? displayMessage.parameters.message : undefined,
           last_fact: facts[facts.length - 1] || {},

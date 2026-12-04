@@ -1,0 +1,66 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect GPDownloadEvent alert to OCSF Detection Finding (2004).
+  Golden cases: tests/cases/GPDownloadEvent/.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        GPDownloadEvent: a new file was downloaded (for example a disk image in ~/Downloads).
+        Jamf sample: reference/jamfprotect/alerts/samples/GPDownloadEvent.json
+        Mapping rules: tests/cases/GPDownloadEvent/README.md
+
+        1. Chain to jamf_common_detection_finding for the fields every alert has.
+        2. Chain to jamf_common_file_evidence for the downloaded file (match.event.path).
+        3. Add the file owner, the download source URLs and the extended attributes.
+        4. Chain to jamf_common_finalise. The alert has no process.
+
+  - id: chain
+    filter: "true"
+    description: Fields common to every Jamf Protect alert.
+    conf:
+      processor: jamf_common_detection_finding
+
+  - id: chain
+    filter: "true"
+    description: "evidences[0].file: the downloaded file at match.event.path."
+    conf:
+      processor: jamf_common_file_evidence
+
+  - id: eval
+    filter: "__jamf.file_user"
+    description: "evidences[0].user: the owner of the file (related.users entry with the file uid)."
+    conf:
+      add:
+        - name: __evidence.user
+          value: "({name: __jamf.file_user.name || undefined, uid: String(__jamf.file_user.uid)})"
+
+  - id: eval
+    filter: "true"
+    description: "evidences[0].data: download flag, source URLs, extended attribute names, actions."
+    conf:
+      add:
+        - name: __evidence
+          value: "__evidence || {}"
+        - name: __evidence.data
+          value: "{}"
+        - name: __evidence.data.is_download
+          value: "__jamf.file ? __jamf.file.isDownload : undefined"
+        - name: __evidence.data.downloaded_from
+          value: "__jamf.file ? __jamf.file.downloadedFrom : undefined"
+        - name: __evidence.data.xattrs
+          value: "__jamf.file ? __jamf.file.xattrs : undefined"
+        - name: __evidence.data.actions
+          value: "__jamf.action_names"
+        - name: evidences
+          value: "[__evidence]"
+
+  - id: chain
+    filter: "true"
+    description: Remove the source and working fields.
+    conf:
+      processor: jamf_common_finalise

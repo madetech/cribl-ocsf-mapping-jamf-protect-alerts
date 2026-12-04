@@ -27,21 +27,11 @@ functions:
     conf:
       processor: jamf_common_detection_finding
 
-  - id: eval
-    filter: "jamf.match.event.device"
-    description: "resources: the storage device from match.event.device."
+  - id: chain
+    filter: "true"
+    description: "resources: the USB storage device (only when match.event.device is present)."
     conf:
-      add:
-        - name: __device
-          value: "jamf.match.event.device"
-        - name: resources
-          value: >-
-            [{name: __device.volumeName, type: 'USB Storage',
-            uid: String(__device.serialNumber).replace(/[\x00-\x1f]/g, ''),
-            data: {vendor_name: __device.vendorName, vendor_id: __device.vendorId,
-            product_name: __device.productName, product_id: __device.productId,
-            protocol: __device.protocol, bsd_name: __device.bsdName, volume_kind: __device.volumeKind,
-            size_bytes: __device.size, is_encrypted: __device.isEncrypted, is_removable: __device.isRemovable}}]
+      processor: jamf_common_usb_device_resource
 
   - id: chain
     filter: "true"

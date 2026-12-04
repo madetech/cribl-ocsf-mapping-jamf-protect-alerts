@@ -4,7 +4,8 @@
 
 This pack maps Jamf Protect alerts to OCSF 1.10.0 Detection Finding (2004).
 
-- Supported Jamf `eventType` values: `auth-mount`, `GPProcessEvent`, `GPFSEvent`, `GPPreventedExecutionEvent`, `GPThreatMatchExecEvent`.
+- Supported Jamf `eventType` values: all 11 types in Jamf's published samples: `auth-mount`, `GPProcessEvent`, `GPFSEvent`, `GPPreventedExecutionEvent`, `GPThreatMatchExecEvent`, `GPUSBEvent`, `GPGatekeeperEvent`, `GPUnifiedLogEvent`, `GPDownloadEvent`, `GPScreenshotEvent`, `GPClickEvent`.
+- Checked against real alerts: `auth-mount`, `GPProcessEvent`, `GPFSEvent`. The other types are checked only against Jamf's 2023 samples and synthetic alerts.
 - MITRE ATT&CK IDs in the alert tags become `finding_info.attacks` (ATT&CK Enterprise v18.1).
 - Alerts with another `eventType` pass through unchanged with `jamf_ocsf_unsupported: true`.
 - The pack accepts the alert JSON with or without the Jamf forwarding envelope (`{caid, certid, input, ...}`).
@@ -21,6 +22,12 @@ Start with the `jamf_protect_dispatch` pipeline. It lists the supported event ty
 The output event contains only OCSF fields. `_time` is set from the OCSF `time`.
 
 ## Release notes
+
+### Version 0.5.0 - 2026-12-04
+
+- `GPUSBEvent`, `GPGatekeeperEvent`, `GPUnifiedLogEvent`, `GPDownloadEvent`, `GPScreenshotEvent` and `GPClickEvent` alerts to Detection Finding (2004).
+- Validly signed target files get a signature with the Team ID. Download and screenshot evidence has the file owner.
+- `message` falls back to the analytic name, and `finding_info.desc` and `analytic.version` are left out, when Jamf leaves them empty.
 
 ### Version 0.4.0 - 2026-12-04
 

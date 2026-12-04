@@ -1,0 +1,209 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1704108001402,
+  "severity_id": 1,
+  "severity": "Informational",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 17,
+  "disposition": "Logged",
+  "message": "Process sent synthetic click to system",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "DE000000-0000-4000-8000-0000000000E1",
+    "logged_time": 1704108001588,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2"
+    }
+  },
+  "finding_info": {
+    "uid": "DE000000-0000-4000-8000-0000000000A1",
+    "title": "SyntheticClick",
+    "desc": "Process sent synthetic click to system",
+    "types": [
+      "GPClickEvent",
+      "Visibility"
+    ],
+    "analytic": {
+      "uid": "DE000000-0000-4000-8000-0000000000F1",
+      "name": "SyntheticClick",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-010",
+    "ip": "192.0.2.30",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000C3D4E5F607182",
+    "uid_alt": "C02TEST010",
+    "hw_info": {
+      "serial_number": "C02TEST010"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-010"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.30"
+    },
+    {
+      "name": "evidences.process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "a814c807a1dd1e69bb8e6c53a6701d7e3244456c5f931a91f0847b42f1918150"
+    },
+    {
+      "name": "evidences.process.parent_process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "b264238a652ee53347d8641d8d187dcc6d23a2c2eb8b2223f2daa7f66d298e5f"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "region": "us-east-1",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA"
+  },
+  "evidences": [
+    {
+      "process": {
+        "uid": "DE000000-0000-4000-8000-000000000001",
+        "pid": 7101,
+        "name": "osascript",
+        "cmd_line": "/usr/bin/osascript /Users/testuser/Library/Scripts/allow.scpt",
+        "created_time": 1704108000000,
+        "user": {
+          "name": "testuser",
+          "uid": "501",
+          "groups": [
+            {
+              "name": "staff",
+              "uid": "20"
+            }
+          ]
+        },
+        "file": {
+          "name": "osascript",
+          "path": "/usr/bin/osascript",
+          "type_id": 1,
+          "type": "Regular File",
+          "size": 152208,
+          "created_time": 1700000000000,
+          "modified_time": 1700000000000,
+          "accessed_time": 1700000000000,
+          "hashes": [
+            {
+              "algorithm_id": 2,
+              "algorithm": "SHA-1",
+              "value": "8a22d9fae9e403b0831e52d60122e1ffe1c1cbbd"
+            },
+            {
+              "algorithm_id": 3,
+              "algorithm": "SHA-256",
+              "value": "a814c807a1dd1e69bb8e6c53a6701d7e3244456c5f931a91f0847b42f1918150"
+            }
+          ],
+          "signatures": [
+            {
+              "algorithm_id": 0,
+              "algorithm": "Unknown",
+              "state_id": 1,
+              "state": "Valid"
+            }
+          ]
+        },
+        "parent_process": {
+          "uid": "DE000000-0000-4000-8000-000000000003",
+          "pid": 7001,
+          "name": "Terminal",
+          "cmd_line": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+          "created_time": 1704107900000,
+          "user": {
+            "name": "testuser",
+            "uid": "501",
+            "groups": [
+              {
+                "name": "staff",
+                "uid": "20"
+              }
+            ]
+          },
+          "file": {
+            "name": "Terminal",
+            "path": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+            "type_id": 1,
+            "type": "Regular File",
+            "size": 6127504,
+            "created_time": 1700000000000,
+            "modified_time": 1700000000000,
+            "accessed_time": 1700000000000,
+            "hashes": [
+              {
+                "algorithm_id": 2,
+                "algorithm": "SHA-1",
+                "value": "4cfeb0ae9e1b4fc6c5a12e7083cad4fdc65366db"
+              },
+              {
+                "algorithm_id": 3,
+                "algorithm": "SHA-256",
+                "value": "b264238a652ee53347d8641d8d187dcc6d23a2c2eb8b2223f2daa7f66d298e5f"
+              }
+            ],
+            "signatures": [
+              {
+                "algorithm_id": 0,
+                "algorithm": "Unknown",
+                "state_id": 1,
+                "state": "Valid"
+              }
+            ]
+          }
+        }
+      },
+      "data": {
+        "click_type": 1,
+        "target_pid": 650,
+        "target_name": "System Settings",
+        "target_path": "/System/Applications/System Settings.app/Contents/MacOS/System Settings",
+        "actions": [
+          "Report"
+        ]
+      }
+    }
+  ]
+}

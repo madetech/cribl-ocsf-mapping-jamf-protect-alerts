@@ -1,0 +1,95 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "input": {
+        "eventType": "GPUnifiedLogEvent",
+        "host": {
+            "hostname": "TEST-MAC-010",
+            "ips": [
+                "192.0.2.30"
+            ],
+            "os": "Version 26.7.1 (Build 25G241)",
+            "planId": "2",
+            "protectVersion": "8.24.0.2",
+            "provisioningUDID": "00008132-000C3D4E5F607182",
+            "serial": "C02TEST010"
+        },
+        "match": {
+            "actions": [
+                {
+                    "name": "Report",
+                    "parameters": {
+                        "type": "default"
+                    }
+                }
+            ],
+            "context": [],
+            "custom": true,
+            "event": {
+                "category": "XPEvent.structured",
+                "composedMessage": "{\"caused_by\":[\"/Users/testuser/Library/Application Support/.helper/helper\"],\"status_message\":\"ThreatsRemediated\",\"status_code\":0,\"execution_duration\":1.2840139865875244}",
+                "name": "XProtect Remediator Threat Remediated",
+                "process": "XProtectRemediatorAdload",
+                "processIdentifier": 6211,
+                "processImagePath": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorAdload",
+                "sender": "XProtectRemediatorAdload",
+                "senderImagePath": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorAdload",
+                "subsystem": "com.apple.XProtectFramework.PluginAPI",
+                "tags": [
+                    "XProtect Remediator"
+                ],
+                "timestamp": 1704105000.517204,
+                "uuid": "DB000000-0000-4000-8000-0000000000E1"
+            },
+            "facts": [
+                {
+                    "actions": [
+                        {
+                            "name": "Report",
+                            "parameters": {
+                                "type": "default"
+                            }
+                        }
+                    ],
+                    "context": [],
+                    "human": "XProtect Remediator removed a threat.",
+                    "matchReason": "",
+                    "name": "XProtect Remediator Threat Remediated",
+                    "severity": 2,
+                    "tags": [
+                        "XProtect Remediator"
+                    ],
+                    "uuid": "DB000000-0000-4000-8000-0000000000F1",
+                    "version": 0
+                }
+            ],
+            "severity": 2,
+            "tags": [
+                "XProtect Remediator"
+            ],
+            "uuid": "DB000000-0000-4000-8000-0000000000A1",
+            "version": 1
+        },
+        "related": {
+            "binaries": [],
+            "files": [],
+            "groups": [],
+            "processes": [],
+            "users": []
+        }
+    },
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "timestamp": 1704105000702,
+    "region": "us-east-1"
+}

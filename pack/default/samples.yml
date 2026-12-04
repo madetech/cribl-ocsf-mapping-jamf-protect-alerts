@@ -1,3 +1,27 @@
+jamf_GPClickEvent_jamf_sample_screensharing_click:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPClickEvent_jamf_sample_screensharing_click.json
+  size: 7197
+jamf_GPClickEvent_synthetic_osascript_click_system_settings:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPClickEvent_synthetic_osascript_click_system_settings.json
+  size: 6628
+jamf_GPDownloadEvent_jamf_sample_signed_dmg_downloaded:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPDownloadEvent_jamf_sample_signed_dmg_downloaded.json
+  size: 2237
+jamf_GPDownloadEvent_synthetic_unsigned_dmg_downloaded:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPDownloadEvent_synthetic_unsigned_dmg_downloaded.json
+  size: 2907
 jamf_GPFSEvent_jamf_sample_launchdaemon_created:
   created: 0
   isPackOnly: true
@@ -10,6 +34,18 @@ jamf_GPFSEvent_real_launchdaemon_deleted:
   numEvents: 1
   sampleName: jamf_GPFSEvent_real_launchdaemon_deleted.json
   size: 6237
+jamf_GPGatekeeperEvent_jamf_sample_gatekeeper_blocked:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPGatekeeperEvent_jamf_sample_gatekeeper_blocked.json
+  size: 8845
+jamf_GPGatekeeperEvent_synthetic_gatekeeper_blocked:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPGatekeeperEvent_synthetic_gatekeeper_blocked.json
+  size: 4273
 jamf_GPPreventedExecutionEvent_jamf_sample_signing_id_blocked:
   created: 0
   isPackOnly: true
@@ -34,6 +70,18 @@ jamf_GPProcessEvent_synthetic_lockdown_service_unload_prevented:
   numEvents: 1
   sampleName: jamf_GPProcessEvent_synthetic_lockdown_service_unload_prevented.json
   size: 6147
+jamf_GPScreenshotEvent_jamf_sample_screenshot_taken:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPScreenshotEvent_jamf_sample_screenshot_taken.json
+  size: 2089
+jamf_GPScreenshotEvent_synthetic_screenshot_taken:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPScreenshotEvent_synthetic_screenshot_taken.json
+  size: 2923
 jamf_GPThreatMatchExecEvent_jamf_sample_threat_signature_blocked:
   created: 0
   isPackOnly: true
@@ -46,6 +94,30 @@ jamf_GPThreatMatchExecEvent_synthetic_threat_signature_blocked:
   numEvents: 1
   sampleName: jamf_GPThreatMatchExecEvent_synthetic_threat_signature_blocked.json
   size: 6498
+jamf_GPUSBEvent_jamf_sample_usb_inserted:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUSBEvent_jamf_sample_usb_inserted.json
+  size: 2298
+jamf_GPUSBEvent_synthetic_usb_inserted:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUSBEvent_synthetic_usb_inserted.json
+  size: 3027
+jamf_GPUnifiedLogEvent_jamf_sample_xprotect_scan:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_jamf_sample_xprotect_scan.json
+  size: 1757
+jamf_GPUnifiedLogEvent_synthetic_xprotect_threat_remediated:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_synthetic_xprotect_threat_remediated.json
+  size: 2522
 jamf_auth_mount_jamf_sample_usb_blocked:
   created: 0
   isPackOnly: true

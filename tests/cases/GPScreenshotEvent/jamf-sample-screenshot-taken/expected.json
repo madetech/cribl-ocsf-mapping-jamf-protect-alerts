@@ -1,0 +1,127 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1698065945595,
+  "severity_id": 1,
+  "severity": "Informational",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 17,
+  "disposition": "Logged",
+  "message": "Screenshot taken",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "d4805afb-7158-4043-a93b-bacefb2adca0",
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "5.1.0.4"
+    }
+  },
+  "finding_info": {
+    "uid": "e4397538-1042-4c66-b336-08da9e870d87",
+    "title": "Screenshot taken",
+    "types": [
+      "GPScreenshotEvent"
+    ],
+    "analytic": {
+      "uid": "28db9092-15af-4b65-9bfe-b0eba82e4fdf",
+      "name": "Screenshot taken",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    }
+  },
+  "device": {
+    "hostname": "VMAC-2C23RW4DY",
+    "ip": "192.168.11.226",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "0000FE00-8406CE28ECFC4DAB",
+    "uid_alt": "Z2C23RW4DY",
+    "hw_info": {
+      "serial_number": "Z2C23RW4DY"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 14.0 (Build 23A344)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "VMAC-2C23RW4DY"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.168.11.226"
+    },
+    {
+      "name": "evidences.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "f49fb0ab0fc6b26ae1c81744e4489e612e9ba6299b4de989e44c585d6de7765a"
+    }
+  ],
+  "evidences": [
+    {
+      "file": {
+        "name": "Screenshot 2023-10-23 at 14.58.58.png",
+        "path": "/Users/local-admin/Desktop/Screenshot 2023-10-23 at 14.58.58.png",
+        "parent_folder": "/Users/local-admin/Desktop",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 0,
+        "created_time": 1698065944000,
+        "modified_time": 1698065944000,
+        "accessed_time": 1698065944000,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "b7926e3c44ec93c93a3e71c5b1185865212d498f"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "f49fb0ab0fc6b26ae1c81744e4489e612e9ba6299b4de989e44c585d6de7765a"
+          }
+        ]
+      },
+      "user": {
+        "name": "local-admin",
+        "uid": "501"
+      },
+      "data": {
+        "is_screenshot": true,
+        "xattrs": [
+          "com.apple.FinderInfo",
+          "com.apple.macl",
+          "com.apple.metadata:kMDItemIsScreenCapture",
+          "com.apple.metadata:kMDItemScreenCaptureGlobalRect",
+          "com.apple.metadata:kMDItemScreenCaptureType"
+        ],
+        "actions": [
+          "Report"
+        ]
+      }
+    }
+  ]
+}

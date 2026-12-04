@@ -1,0 +1,153 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1704107000118,
+  "severity_id": 2,
+  "severity": "Low",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 17,
+  "disposition": "Logged",
+  "message": "A screenshot was saved.",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "DD000000-0000-4000-8000-0000000000E1",
+    "logged_time": 1704107000287,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2"
+    }
+  },
+  "finding_info": {
+    "uid": "DD000000-0000-4000-8000-0000000000A1",
+    "title": "Screenshot taken",
+    "desc": "A screenshot was saved.",
+    "types": [
+      "GPScreenshotEvent",
+      "Collection",
+      "T1113"
+    ],
+    "analytic": {
+      "uid": "DD000000-0000-4000-8000-0000000000F1",
+      "name": "Screenshot taken",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    },
+    "attacks": [
+      {
+        "tactic": {
+          "uid": "TA0009",
+          "name": "Collection"
+        },
+        "technique": {
+          "uid": "T1113",
+          "name": "Screen Capture"
+        }
+      }
+    ]
+  },
+  "device": {
+    "hostname": "TEST-MAC-010",
+    "ip": "192.0.2.30",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000C3D4E5F607182",
+    "uid_alt": "C02TEST010",
+    "hw_info": {
+      "serial_number": "C02TEST010"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-010"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.30"
+    },
+    {
+      "name": "evidences.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "aa52d013fd694e2eedd04119164fca80d4c5c2e3d6612d7068af9e693ec48408"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "region": "us-east-1",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA"
+  },
+  "evidences": [
+    {
+      "file": {
+        "name": "Screenshot 2024-01-01 at 10.10.10.png",
+        "path": "/Users/testuser/Desktop/Screenshot 2024-01-01 at 10.10.10.png",
+        "parent_folder": "/Users/testuser/Desktop",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 1834221,
+        "created_time": 1704107000000,
+        "modified_time": 1704107000000,
+        "accessed_time": 1704107000000,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "5a0def0112d9bfdf7f743c1726c126caa7b91b39"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "aa52d013fd694e2eedd04119164fca80d4c5c2e3d6612d7068af9e693ec48408"
+          }
+        ]
+      },
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "data": {
+        "is_screenshot": true,
+        "xattrs": [
+          "com.apple.FinderInfo",
+          "com.apple.macl",
+          "com.apple.metadata:kMDItemIsScreenCapture",
+          "com.apple.metadata:kMDItemScreenCaptureGlobalRect",
+          "com.apple.metadata:kMDItemScreenCaptureType"
+        ],
+        "actions": [
+          "Report"
+        ]
+      }
+    }
+  ]
+}

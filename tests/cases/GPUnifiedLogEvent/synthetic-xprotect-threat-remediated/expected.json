@@ -1,0 +1,118 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1704105000517,
+  "severity_id": 3,
+  "severity": "Medium",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 17,
+  "disposition": "Logged",
+  "message": "XProtect Remediator removed a threat.",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "DB000000-0000-4000-8000-0000000000E1",
+    "logged_time": 1704105000702,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2"
+    }
+  },
+  "finding_info": {
+    "uid": "DB000000-0000-4000-8000-0000000000A1",
+    "title": "XProtect Remediator Threat Remediated",
+    "desc": "XProtect Remediator removed a threat.",
+    "types": [
+      "GPUnifiedLogEvent",
+      "XProtect Remediator"
+    ],
+    "analytic": {
+      "uid": "DB000000-0000-4000-8000-0000000000F1",
+      "name": "XProtect Remediator Threat Remediated",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-010",
+    "ip": "192.0.2.30",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000C3D4E5F607182",
+    "uid_alt": "C02TEST010",
+    "hw_info": {
+      "serial_number": "C02TEST010"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-010"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.30"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "region": "us-east-1",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA"
+  },
+  "evidences": [
+    {
+      "process": {
+        "name": "XProtectRemediatorAdload",
+        "pid": 6211,
+        "file": {
+          "name": "XProtectRemediatorAdload",
+          "path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorAdload",
+          "type_id": 1,
+          "type": "Regular File"
+        }
+      },
+      "data": {
+        "actions": [
+          "Report"
+        ],
+        "unified_log": {
+          "sender": "XProtectRemediatorAdload",
+          "sender_image_path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorAdload",
+          "process": "XProtectRemediatorAdload",
+          "process_image_path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorAdload",
+          "category": "XPEvent.structured",
+          "subsystem": "com.apple.XProtectFramework.PluginAPI",
+          "message": "{\"caused_by\":[\"/Users/testuser/Library/Application Support/.helper/helper\"],\"status_message\":\"ThreatsRemediated\",\"status_code\":0,\"execution_duration\":1.2840139865875244}"
+        }
+      }
+    }
+  ]
+}

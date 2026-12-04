@@ -1,0 +1,163 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1704104000861,
+  "severity_id": 1,
+  "severity": "Informational",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 17,
+  "disposition": "Logged",
+  "message": "Gatekeeper blocked execution of application",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "DA000000-0000-4000-8000-0000000000E1",
+    "logged_time": 1704104001037,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2"
+    }
+  },
+  "finding_info": {
+    "uid": "DA000000-0000-4000-8000-0000000000A1",
+    "title": "GatekeeperBlockedSigned",
+    "desc": "Gatekeeper blocked execution of application",
+    "types": [
+      "GPGatekeeperEvent",
+      "Gatekeeper"
+    ],
+    "analytic": {
+      "uid": "DA000000-0000-4000-8000-0000000000F1",
+      "name": "GatekeeperBlockedSigned",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-010",
+    "ip": "192.0.2.30",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000C3D4E5F607182",
+    "uid_alt": "C02TEST010",
+    "hw_info": {
+      "serial_number": "C02TEST010"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-010"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.30"
+    },
+    {
+      "name": "evidences.process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "307cd7905a7b23d4aaa52f8bfcfe4b0cfa58df3e95f7fffca0dc74605c8cfe75"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "region": "us-east-1",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA"
+  },
+  "evidences": [
+    {
+      "process": {
+        "uid": "DA000000-0000-4000-8000-000000000001",
+        "pid": 7712,
+        "name": "FreeVPN",
+        "cmd_line": "/Applications/FreeVPN.app/Contents/MacOS/FreeVPN",
+        "created_time": 1704104000000,
+        "user": {
+          "name": "testuser",
+          "uid": "501",
+          "groups": [
+            {
+              "name": "staff",
+              "uid": "20"
+            }
+          ]
+        },
+        "file": {
+          "name": "FreeVPN",
+          "path": "/Applications/FreeVPN.app/Contents/MacOS/FreeVPN",
+          "type_id": 1,
+          "type": "Regular File",
+          "size": 9834512,
+          "created_time": 1704003000000,
+          "modified_time": 1704003000000,
+          "accessed_time": 1704003000000,
+          "hashes": [
+            {
+              "algorithm_id": 2,
+              "algorithm": "SHA-1",
+              "value": "fe075f7dab37248d8aa80a12672b3a9a14be62e4"
+            },
+            {
+              "algorithm_id": 3,
+              "algorithm": "SHA-256",
+              "value": "307cd7905a7b23d4aaa52f8bfcfe4b0cfa58df3e95f7fffca0dc74605c8cfe75"
+            }
+          ],
+          "signatures": [
+            {
+              "algorithm_id": 0,
+              "algorithm": "Unknown",
+              "state_id": 1,
+              "state": "Valid",
+              "developer_uid": "F9E8D7C6B5"
+            }
+          ]
+        },
+        "parent_process": {
+          "pid": 1
+        }
+      },
+      "data": {
+        "actions": [
+          "Report"
+        ],
+        "unified_log": {
+          "sender": "AppleSystemPolicy",
+          "sender_image_path": "/System/Library/Extensions/AppleSystemPolicy.kext/Contents/MacOS/AppleSystemPolicy",
+          "process": "kernel",
+          "process_image_path": "/kernel",
+          "message": "ASP: Security policy would not allow process: 7712, /Applications/FreeVPN.app/Contents/MacOS/FreeVPN"
+        }
+      }
+    }
+  ]
+}

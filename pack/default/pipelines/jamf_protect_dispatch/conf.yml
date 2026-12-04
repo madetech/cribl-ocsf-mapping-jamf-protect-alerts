@@ -68,6 +68,42 @@ functions:
     conf:
       processor: jamf_gp_threat_match_exec_event_to_ocsf_2004
 
+  - id: chain
+    filter: "jamf.eventType == 'GPUSBEvent'"
+    description: "GPUSBEvent: a USB device was inserted."
+    conf:
+      processor: jamf_gp_usb_event_to_ocsf_2004
+
+  - id: chain
+    filter: "jamf.eventType == 'GPGatekeeperEvent'"
+    description: "GPGatekeeperEvent: Gatekeeper blocked an app (unified log)."
+    conf:
+      processor: jamf_gp_gatekeeper_event_to_ocsf_2004
+
+  - id: chain
+    filter: "jamf.eventType == 'GPUnifiedLogEvent'"
+    description: "GPUnifiedLogEvent: a unified log message matched an analytic."
+    conf:
+      processor: jamf_gp_unified_log_event_to_ocsf_2004
+
+  - id: chain
+    filter: "jamf.eventType == 'GPDownloadEvent'"
+    description: "GPDownloadEvent: a new file was downloaded."
+    conf:
+      processor: jamf_gp_download_event_to_ocsf_2004
+
+  - id: chain
+    filter: "jamf.eventType == 'GPScreenshotEvent'"
+    description: "GPScreenshotEvent: a screenshot was taken."
+    conf:
+      processor: jamf_gp_screenshot_event_to_ocsf_2004
+
+  - id: chain
+    filter: "jamf.eventType == 'GPClickEvent'"
+    description: "GPClickEvent: a process sent a synthetic click."
+    conf:
+      processor: jamf_gp_click_event_to_ocsf_2004
+
   # ---- Unsupported eventType ----
 
   - id: eval

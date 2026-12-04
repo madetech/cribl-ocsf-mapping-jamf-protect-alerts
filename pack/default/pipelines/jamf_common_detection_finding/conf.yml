@@ -72,7 +72,7 @@ functions:
         - name: disposition
           value: "__jamf.prevented ? 'Blocked' : 'Logged'"
         - name: message
-          value: "__jamf.display_message || __jamf.last_fact.human"
+          value: "__jamf.display_message || __jamf.last_fact.human || __jamf.last_fact.name"
 
   - id: eval
     filter: "true"
@@ -104,13 +104,13 @@ functions:
         - name: finding_info.title
           value: "__jamf.last_fact.name"
         - name: finding_info.desc
-          value: "__jamf.last_fact.human"
+          value: "__jamf.last_fact.human || undefined"
         - name: finding_info.types
           value: "[jamf.eventType].concat((jamf.match.tags || []).slice().sort())"
         - name: finding_info.analytic
           value: >-
             ({uid: __jamf.last_fact.uuid, name: __jamf.last_fact.name, type_id: 1, type: 'Rule',
-            version: String(__jamf.last_fact.version)})
+            version: __jamf.last_fact.version !== undefined ? String(__jamf.last_fact.version) : undefined})
 
   - id: chain
     filter: "true"
