@@ -1,0 +1,187 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1704092676000,
+  "severity_id": 1,
+  "severity": "Informational",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 2,
+  "action": "Denied",
+  "disposition_id": 2,
+  "disposition": "Blocked",
+  "message": "Removable storage is blocked on this Mac by security policy. Contact IT if you need an approved device.",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "22222222-3333-4444-8555-666666666666",
+    "logged_time": 1704092865574,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2"
+    }
+  },
+  "finding_info": {
+    "uid": "44444444-5555-4666-8777-888888888888",
+    "title": "EnforcedRemovableDevicePolicy",
+    "desc": "A Removable Storage Device policy has been enforced, limiting this device to read-only or preventing its mount entirely.",
+    "types": [
+      "auth-mount",
+      "USBStorageDevice"
+    ],
+    "analytic": {
+      "uid": "33333333-4444-4555-8666-777777777777",
+      "name": "EnforcedRemovableDevicePolicy",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-001",
+    "ip": "192.0.2.10",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000A1B2C3D4E5F60",
+    "uid_alt": "C02TEST001",
+    "hw_info": {
+      "serial_number": "C02TEST001"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "resources": [
+    {
+      "name": "TEST-USB",
+      "type": "USB Storage",
+      "uid": "0000000000001A9",
+      "data": {
+        "vendor_name": "Sony",
+        "vendor_id": "0x054c",
+        "product_name": "Storage Media",
+        "product_id": "0x02a5",
+        "protocol": "USB",
+        "bsd_name": "disk4s1",
+        "volume_kind": "exfat",
+        "size_bytes": 15506341888,
+        "is_encrypted": false,
+        "is_removable": true
+      }
+    }
+  ],
+  "evidences": [
+    {
+      "process": {
+        "uid": "11111111-2222-4333-8444-555555555555",
+        "pid": 449,
+        "name": "fskitd",
+        "cmd_line": "/usr/libexec/fskitd",
+        "created_time": 1704000000000,
+        "parent_process": {
+          "pid": 1
+        },
+        "user": {
+          "name": "root",
+          "uid": "0",
+          "groups": [
+            {
+              "name": "wheel",
+              "uid": "0"
+            }
+          ]
+        },
+        "file": {
+          "name": "fskitd",
+          "path": "/usr/libexec/fskitd",
+          "type_id": 1,
+          "type": "Regular File",
+          "size": 910912,
+          "created_time": 1700000000000,
+          "modified_time": 1700000000000,
+          "accessed_time": 1700000000000,
+          "hashes": [
+            {
+              "algorithm_id": 2,
+              "algorithm": "SHA-1",
+              "value": "72a0169a284ef12143a6d3ee68ca5b1a331d1706"
+            },
+            {
+              "algorithm_id": 3,
+              "algorithm": "SHA-256",
+              "value": "f178f85329d4f4e8eaea99a8272d8684cb388ae833706f5b2582a97b3e2b41db"
+            }
+          ],
+          "signatures": [
+            {
+              "algorithm_id": 0,
+              "algorithm": "Unknown",
+              "state_id": 1,
+              "state": "Valid"
+            }
+          ]
+        }
+      },
+      "data": {
+        "mount_from": "/dev/disk4s1",
+        "mount_on": "/Volumes/TEST-USB",
+        "fs_type": "exfat",
+        "is_read_only": false,
+        "facts": [
+          "USB Storage Device",
+          "EnforcedRemovableDevicePolicy"
+        ],
+        "signing_info": {
+          "appid": "com.apple.fskitd",
+          "cdhash": "Lt0OWeUJWQTWgsvCOJnLoMJX75Q=",
+          "authorities": [
+            "macOS Software Signing",
+            "Apple Code Signing Certification Authority",
+            "Apple Root CA"
+          ]
+        }
+      }
+    }
+  ],
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-001"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.10"
+    },
+    {
+      "name": "evidences.process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "f178f85329d4f4e8eaea99a8272d8684cb388ae833706f5b2582a97b3e2b41db"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b",
+    "queue": "informational_alert",
+    "topicType": "alert",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "55555555-6666-4777-8888-999999999999"
+  }
+}

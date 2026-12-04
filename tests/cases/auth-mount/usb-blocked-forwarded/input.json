@@ -1,0 +1,271 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b",
+    "input": {
+        "eventType": "auth-mount",
+        "host": {
+            "hostname": "TEST-MAC-001",
+            "ips": [
+                "192.0.2.10"
+            ],
+            "os": "Version 26.7.1 (Build 25G241)",
+            "planId": "2",
+            "protectVersion": "8.24.0.2",
+            "provisioningUDID": "00008132-000A1B2C3D4E5F60",
+            "serial": "C02TEST001"
+        },
+        "match": {
+            "actions": [
+                {
+                    "name": "Report",
+                    "parameters": {
+                        "type": "default"
+                    }
+                },
+                {
+                    "name": "Prevented"
+                },
+                {
+                    "name": "DisplayMessage",
+                    "parameters": {
+                        "message": "Removable storage is blocked on this Mac by security policy. Contact IT if you need an approved device.",
+                        "title": "Jamf Protect"
+                    }
+                }
+            ],
+            "context": [],
+            "custom": false,
+            "event": {
+                "bavail": 0,
+                "bfree": 0,
+                "blocks": 0,
+                "bsize": 1048576,
+                "deadline": 236587537742,
+                "device": {
+                    "blockSize": 512,
+                    "bsdMajor": 1,
+                    "bsdMinor": 21,
+                    "bsdName": "disk4s1",
+                    "bsdUnit": 4,
+                    "busName": "usb-drd0-port-hs",
+                    "busPath": "IODeviceTree:/arm-io@10F00000/usb-drd0@2280000/usb-drd0-port-hs@00100000",
+                    "content": "Windows_NTFS",
+                    "deviceClass": 0,
+                    "deviceModel": "Storage Media",
+                    "devicePath": "IOService:/AppleARMPE/arm-io@10F00000/AppleH16GFamilyIO/usb-drd0@2280000/AppleT8132USBXHCI@00000000/usb-drd0-port-hs@00100000/Storage Media@00100000/IOUSBHostInterface@0/IOUSBMassStorageInterfaceNub/IOUSBMassStorageDriverNub/IOUSBMassStorageDriver/IOSCSILogicalUnitNub@0/IOSCSIPeripheralDeviceType00/IOBlockStorageServices",
+                    "deviceSubClass": 0,
+                    "encryptionDetail": 0,
+                    "isEjectable": true,
+                    "isEncrypted": false,
+                    "isInternal": false,
+                    "isLeaf": true,
+                    "isMountable": true,
+                    "isNetworkVolume": false,
+                    "isRemovable": true,
+                    "isWhole": false,
+                    "isWritable": true,
+                    "mediaKind": "IOMedia",
+                    "mediaName": "Untitled 1",
+                    "mediaPath": "IODeviceTree:/arm-io@10F00000/usb-drd0@2280000/usb-drd0-port-hs@00100000/@1:1",
+                    "productId": "0x02a5",
+                    "productName": "Storage Media",
+                    "protocol": "USB",
+                    "revision": "PMAP",
+                    "serialNumber": "0000000000001A\u00019",
+                    "size": 15506341888,
+                    "unit": 1,
+                    "vendorId": "0x054c",
+                    "vendorName": "Sony",
+                    "volumeKind": "exfat",
+                    "volumeName": "TEST-USB"
+                },
+                "eventType": {
+                    "auth": {
+                        "event": "mount"
+                    }
+                },
+                "ffree": 0,
+                "files": 0,
+                "flags": 270537240,
+                "flagsExt": 2,
+                "fsSubType": 0,
+                "fsTypeName": "exfat",
+                "fsid": [
+                    16777237,
+                    24
+                ],
+                "globalSequenceNumber": 19,
+                "iosize": 1048576,
+                "isReadOnly": false,
+                "machTimestamp": 236227537086,
+                "mntFromName": "/dev/disk4s1",
+                "mntOnName": "/Volumes/TEST-USB",
+                "owner": 0,
+                "process": "11111111-2222-4333-8444-555555555555",
+                "sequenceNumber": 19,
+                "timestamp": 1704092676,
+                "type": 24,
+                "uuid": "22222222-3333-4444-8555-666666666666",
+                "version": 10
+            },
+            "facts": [
+                {
+                    "actions": [],
+                    "context": [],
+                    "human": "A removable storage device has been detected",
+                    "matchReason": "",
+                    "name": "USB Storage Device",
+                    "severity": 0,
+                    "tags": [
+                        "USBStorageDevice"
+                    ],
+                    "uuid": "33333333-4444-4555-8666-777777777777",
+                    "version": 0
+                },
+                {
+                    "actions": [
+                        {
+                            "name": "Report",
+                            "parameters": {
+                                "type": "default"
+                            }
+                        },
+                        {
+                            "name": "Prevented"
+                        },
+                        {
+                            "name": "DisplayMessage",
+                            "parameters": {
+                                "message": "Removable storage is blocked on this Mac by security policy. Contact IT if you need an approved device.",
+                                "title": "Jamf Protect"
+                            }
+                        }
+                    ],
+                    "context": [],
+                    "human": "A Removable Storage Device policy has been enforced, limiting this device to read-only or preventing its mount entirely.",
+                    "matchReason": "",
+                    "name": "EnforcedRemovableDevicePolicy",
+                    "severity": 0,
+                    "tags": [],
+                    "uuid": "33333333-4444-4555-8666-777777777777",
+                    "version": 0
+                }
+            ],
+            "severity": 0,
+            "tags": [
+                "USBStorageDevice"
+            ],
+            "uuid": "44444444-5555-4666-8777-888888888888",
+            "version": 1
+        },
+        "related": {
+            "binaries": [
+                {
+                    "accessed": 1700000000,
+                    "changed": 1700000000,
+                    "created": 1700000000,
+                    "fsid": 16777233,
+                    "gid": 0,
+                    "inode": 1152921500312575189,
+                    "isAppBundle": false,
+                    "isDirectory": false,
+                    "isDownload": false,
+                    "isScreenShot": false,
+                    "mode": 33261,
+                    "modified": 1700000000,
+                    "objectType": "GPSystemObject",
+                    "path": "/usr/libexec/fskitd",
+                    "sha1hex": "72a0169a284ef12143a6d3ee68ca5b1a331d1706",
+                    "sha256hex": "f178f85329d4f4e8eaea99a8272d8684cb388ae833706f5b2582a97b3e2b41db",
+                    "signingInfo": {
+                        "appid": "com.apple.fskitd",
+                        "authorities": [
+                            "macOS Software Signing",
+                            "Apple Code Signing Certification Authority",
+                            "Apple Root CA"
+                        ],
+                        "cdhash": "Lt0OWeUJWQTWgsvCOJnLoMJX75Q=",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 0,
+                        "status": 0,
+                        "statusMessage": "No error.",
+                        "teamid": ""
+                    },
+                    "size": 910912,
+                    "uid": 0,
+                    "xattrs": []
+                }
+            ],
+            "files": [],
+            "groups": [
+                {
+                    "gid": 0,
+                    "name": "wheel",
+                    "uuid": "C02TEST0010"
+                }
+            ],
+            "processes": [
+                {
+                    "args": [
+                        "/usr/libexec/fskitd"
+                    ],
+                    "flags": [],
+                    "gid": 0,
+                    "groupLeaderPID": 449,
+                    "inheritedFlags": [],
+                    "isPlatformBinary": true,
+                    "name": "fskitd",
+                    "objectType": "GPSystemObject",
+                    "originalParentPID": 1,
+                    "path": "/usr/libexec/fskitd",
+                    "pid": 449,
+                    "ppid": 1,
+                    "processIdentifier": 1035,
+                    "processType": "GPSystemObject",
+                    "responsiblePID": 449,
+                    "rgid": 0,
+                    "ruid": 0,
+                    "signingInfo": {
+                        "appid": "com.apple.fskitd",
+                        "authorities": [
+                            "macOS Software Signing",
+                            "Apple Code Signing Certification Authority",
+                            "Apple Root CA"
+                        ],
+                        "cdhash": "Lt0OWeUJWQTWgsvCOJnLoMJX75Q=",
+                        "entitlements": [],
+                        "informationStage": "extended",
+                        "signerType": 0,
+                        "status": 0,
+                        "statusMessage": "No error.",
+                        "teamid": ""
+                    },
+                    "startTimestamp": 1704000000,
+                    "uid": 0,
+                    "uuid": "11111111-2222-4333-8444-555555555555"
+                }
+            ],
+            "users": [
+                {
+                    "name": "root",
+                    "uid": 0,
+                    "uuid": "C02TEST0010"
+                }
+            ]
+        }
+    },
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "55555555-6666-4777-8888-999999999999",
+                "hd": "example-tenant.protect",
+                "certid": "1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b"
+            }
+        }
+    },
+    "queue": "informational_alert",
+    "topicType": "alert",
+    "timestamp": 1704092865574
+}

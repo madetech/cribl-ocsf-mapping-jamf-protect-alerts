@@ -1,0 +1,151 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1699370523000,
+  "severity_id": 1,
+  "severity": "Informational",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 2,
+  "action": "Denied",
+  "disposition_id": 2,
+  "disposition": "Blocked",
+  "message": "This removable storage device is not allowed.",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "bd93f222-bdfb-4995-bd1f-54bc01e07eda",
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "5.1.0.4"
+    }
+  },
+  "finding_info": {
+    "uid": "0d7e82a8-c0e3-4e1f-a340-178b85981fa2",
+    "title": "EnforcedRemovableDevicePolicy",
+    "desc": "A Removable Storage Device policy has been enforced, limiting this device to read-only or preventing its mount entirely.",
+    "types": [
+      "auth-mount",
+      "USBStorageDevice"
+    ],
+    "analytic": {
+      "uid": "85ea5d29-2d46-49cf-bf8a-f86f9c512bb0",
+      "name": "EnforcedRemovableDevicePolicy",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    }
+  },
+  "device": {
+    "hostname": "VMAC-2C23RW4DY",
+    "ip": "192.168.11.222",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "32EC79C5-26DC-535A-85F7-986F063297E2",
+    "uid_alt": "Z2C23RW4DY",
+    "hw_info": {
+      "serial_number": "Z2C23RW4DY"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 14.2 (Build 23C5030f)"
+    }
+  },
+  "evidences": [
+    {
+      "process": {
+        "uid": "3e9a874d-70ca-42d2-a55e-588af614a438",
+        "pid": 55875,
+        "name": "mount_apfs",
+        "created_time": 1699370523000,
+        "parent_process": {
+          "pid": 55874
+        },
+        "user": {
+          "uid": "0",
+          "groups": [
+            {
+              "uid": "0"
+            }
+          ]
+        },
+        "file": {
+          "name": "mount_apfs",
+          "path": "/System/Library/Filesystems/apfs.fs/Contents/Resources/mount_apfs",
+          "type_id": 1,
+          "type": "Regular File",
+          "size": 156208,
+          "created_time": 1697861922000,
+          "modified_time": 1697861922000,
+          "accessed_time": 1697861922000,
+          "hashes": [
+            {
+              "algorithm_id": 2,
+              "algorithm": "SHA-1",
+              "value": "4872aa11edf0ea15937f6a6529cb7fd0a9b9626d"
+            },
+            {
+              "algorithm_id": 3,
+              "algorithm": "SHA-256",
+              "value": "ad3415158ab040b14dfa424056b75ca969564a83b45ee804bead3606e16d5712"
+            }
+          ],
+          "signatures": [
+            {
+              "algorithm_id": 0,
+              "algorithm": "Unknown",
+              "state_id": 1,
+              "state": "Valid"
+            }
+          ]
+        }
+      },
+      "data": {
+        "facts": [
+          "USB Storage Device",
+          "EnforcedRemovableDevicePolicy"
+        ],
+        "signing_info": {
+          "appid": "com.apple.mount_apfs",
+          "cdhash": "JcPUMWSJZ14Xe7Jz1HSPpmmfryE=",
+          "authorities": [
+            "Software Signing",
+            "Apple Code Signing Certification Authority",
+            "Apple Root CA"
+          ]
+        }
+      }
+    }
+  ],
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "VMAC-2C23RW4DY"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.168.11.222"
+    },
+    {
+      "name": "evidences.process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "ad3415158ab040b14dfa424056b75ca969564a83b45ee804bead3606e16d5712"
+    }
+  ]
+}
