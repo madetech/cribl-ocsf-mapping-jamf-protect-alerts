@@ -2,7 +2,7 @@
 .DEFAULT_GOAL := help
 SHELL := /bin/bash
 
-.PHONY: help setup sync-skills fetch-reference pack cribl-up cribl-down test-unit test-static test
+.PHONY: help setup sync-skills fetch-reference pack pack-samples mapping-docs cribl-up cribl-down test-unit test-static test
 
 help: ## Show the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -18,6 +18,12 @@ fetch-reference: ## Refresh reference/ (Jamf samples, OCSF schema) from the pinn
 
 pack: ## Build dist/<pack>-<version>.crbl from pack/ for manual import into Cribl
 	uv run python scripts/build_pack.py
+
+pack-samples: ## Write the pack's Data Preview samples from tests/cases/
+	uv run python scripts/build_pack_samples.py
+
+mapping-docs: ## Write docs/mapping/<pipeline>.md mapping tables for review
+	uv run python scripts/render_mapping.py
 
 cribl-up: ## Start the local Cribl container and wait until it is healthy
 	docker compose up -d

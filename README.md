@@ -1,0 +1,89 @@
+# Cribl OCSF mapping for Jamf Protect alerts
+
+This repository holds a Cribl Stream pack that maps Jamf Protect alerts to OCSF 1.10.0 Detection Finding (2004). It also holds a test suite that runs the pack in a local Cribl container and checks the output against golden files and the OCSF schema.
+
+The pack has no sources, destinations or event breaking. Put it on a route that receives one Jamf Protect alert JSON per event in `_raw`.
+
+| Jamf `eventType` | OCSF class | Pipeline | Status |
+|---|---|---|---|
+| `auth-mount` | Detection Finding (2004) | `jamf_auth_mount_to_ocsf_2004` | Supported |
+| Other types | — | — | Pass through unchanged with `jamf_ocsf_unsupported: true` |
+
+## Quick start
+
+Requirements: Docker, [uv](https://docs.astral.sh/uv/), `make`.
+
+```sh
+make setup        # install the Python environment
+make test-static  # unit and static tests, no Docker
+make test         # start Cribl 4.21.0 in Docker, install the pack, run every test
+make pack         # write dist/cc-jamf-protect-ocsf-<version>.crbl
+make mapping-docs # write docs/mapping/<pipeline>.md, one mapping table per event type
+make cribl-down   # stop the Cribl container
+```
+
+To see the pack in the Cribl UI after `make test`, open http://localhost:9000 (user `admin`, password `admin`). Go to **Processing → Packs → cc-jamf-protect-ocsf**, open a pipeline, and use the pack samples in **Data Preview**.
+
+## How the pack works
+
+```
+route.yml ──► jamf_protect_dispatch            parse _raw, remove the forwarding envelope
+                 │ Chain when eventType == 'auth-mount'
+                 ▼
+              jamf_auth_mount_to_ocsf_2004
+                 ├─ Chain ► jamf_common_detection_finding   fields every alert has
+                 │            └─ Chain ► jamf_common_select_records   select process, binary, user, actions, facts
+                 ├─ Eval: resources (USB device), evidences (process, file, mount), observables
+                 └─ Chain ► jamf_common_finalise            remove source and working fields
+```
+
+- `jamf_protect_dispatch` is the list of supported event types. It has one Chain function per Jamf `eventType`.
+- Each Eval function sets one OCSF object and has a description. The field name is the OCSF field and the value is the Jamf source expression.
+- `jamf_common_select_records` has the only Code function. Eval cannot search arrays, so this function selects records (for example, the process with `uuid == match.event.process`) into `__jamf`. It sets no OCSF fields.
+- The mapping rules for each event type are in `tests/cases/<eventType>/README.md`.
+
+## How to review a mapping
+
+1. Read `tests/cases/<eventType>/README.md` for the rules.
+2. Compare each `input.json` with its `expected.json` in `tests/cases/<eventType>/<case>/`. `expected.json` is the exact pack output.
+3. Run `make mapping-docs` and read `docs/mapping/<pipeline>.md`. It lists every OCSF field with its source expression, in pipeline order.
+
+## Tests
+
+| Suite | Directory | Docker | Checks |
+|---|---|---|---|
+| Unit | `tests/unit/` | No | OCSF validator, pack archive, JSON diff |
+| Static | `tests/static/` | No | Every `expected.json` is valid OCSF; pack structure; Cribl expression limits; pack samples match the cases |
+| Integration | `tests/integration/` | Yes | For each case, the pack output equals `expected.json` and is valid OCSF; unsupported types pass through |
+
+OCSF validation (`tests/harness/validate_ocsf_event.py`) uses the pinned JSON Schema in `reference/ocsf/1.10.0/` and these extra rules: `type_uid == class_uid * 100 + activity_id`, `metadata.version` is `1.10.0`, `metadata.profiles` is declared and known, an `*_id` of 99 has its name, and times are epoch milliseconds.
+
+The integration tests fail when Cribl writes an error to the preview `stderr`. A Cribl function that fails to load does not stop the event, so this check is necessary.
+
+## Add an event type
+
+1. Add a case folder: `tests/cases/<eventType>/<case>/input.json` and `expected.json`. Use `reference/jamfprotect/alerts/samples/<eventType>.json` as an input. Add `tests/cases/<eventType>/README.md` with the mapping rules.
+2. Run `make test-static`. Fix `expected.json` until it is valid OCSF.
+3. Add a Chain to `pack/default/pipelines/jamf_protect_dispatch/conf.yml` with `filter: "jamf.eventType == '<eventType>'"`.
+4. Add `pack/default/pipelines/jamf_<eventType>_to_ocsf_<class_uid>/conf.yml`. Copy the structure of `jamf_auth_mount_to_ocsf_2004`.
+5. Run `make pack-samples`, then `make test` until it passes.
+
+Read the Cribl expression limits in [CLAUDE.md](CLAUDE.md) (section "Stack rules") before you write Eval expressions.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `pack/` | The pack. Only these files go into the `.crbl`. |
+| `tests/` | Test harness (`harness/`), golden cases (`cases/`), unit, static and integration tests. |
+| `reference/` | Pinned inputs: Jamf alert samples and schemas, OCSF schema. Only `make fetch-reference` changes them. |
+| `scripts/` | Build, sync and render scripts. |
+| `.claude/skills/` | Claude Code skills. Only `make sync-skills` changes the upstream files. |
+
+## Versions
+
+| Input | Version |
+|---|---|
+| Cribl Stream (tests) | `cribl/cribl:4.21.0` (`CRIBL_VERSION` in `docker-compose.yml`) |
+| OCSF | 1.10.0, profiles `host`, `security_control` |
+| Jamf samples | `jamf/jamfprotect` @ `999823472492` |

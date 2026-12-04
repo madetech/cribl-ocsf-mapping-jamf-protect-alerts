@@ -1,6 +1,7 @@
 import pytest
 
-from tests.harness import wiring
+from tests.harness import config, wiring
+from tests.harness.pack_samples import sample_files
 from tests.harness.validate_ocsf_event import describe_errors
 
 CASES = wiring.case_gateway().all()
@@ -22,3 +23,13 @@ def test_input_is_filed_under_its_event_type(case):
     alert = case.input_alert.get("input", case.input_alert)
 
     assert alert["eventType"] == case.event_type
+
+
+def test_pack_samples_match_the_golden_cases():
+    stale = [
+        relative
+        for relative, text in sample_files(CASES).items()
+        if not (config.PACK_DIR / relative).exists() or (config.PACK_DIR / relative).read_text() != text
+    ]
+
+    assert stale == [], "run `make pack-samples`"
