@@ -13,6 +13,8 @@ functions:
         Used by every event pipeline that has a process in related.processes.
         The event pipeline sets __evidence.data and then evidences = [__evidence].
         Jamf times are epoch seconds. OCSF times are epoch milliseconds.
+        Hashes are left out when Jamf gives an empty sha256hex (for example an unsigned binary that
+        was blocked). A signature that is not valid gives state_id 99 with Jamf's statusMessage.
 
   - id: eval
     filter: "true"
@@ -64,13 +66,15 @@ functions:
           value: "__jamf.binary.accessed * 1000"
         - name: __evidence.process.file.hashes
           value: >-
-            [{algorithm_id: 2, algorithm: 'SHA-1', value: __jamf.binary.sha1hex},
-            {algorithm_id: 3, algorithm: 'SHA-256', value: __jamf.binary.sha256hex}]
+            __jamf.binary.sha256hex ? [{algorithm_id: 2, algorithm: 'SHA-1', value: __jamf.binary.sha1hex},
+            {algorithm_id: 3, algorithm: 'SHA-256', value: __jamf.binary.sha256hex}] : undefined
         - name: __evidence.process.file.signatures
           value: >-
-            [__jamf.binary.signingInfo.status === 0
-            ? {algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid'}
-            : {algorithm_id: 0, algorithm: 'Unknown', state_id: 99, state: __jamf.binary.signingInfo.statusMessage}]
+            __jamf.binary.signingInfo.status === 0
+            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid'}]
+            : __jamf.binary.signingInfo.statusMessage
+            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 99, state: __jamf.binary.signingInfo.statusMessage}]
+            : undefined
 
   - id: eval
     filter: "!__jamf.parent_process"
@@ -128,17 +132,19 @@ functions:
           value: "__jamf.parent_binary.accessed * 1000"
         - name: __evidence.process.parent_process.file.hashes
           value: >-
-            [{algorithm_id: 2, algorithm: 'SHA-1', value: __jamf.parent_binary.sha1hex},
-            {algorithm_id: 3, algorithm: 'SHA-256', value: __jamf.parent_binary.sha256hex}]
+            __jamf.parent_binary.sha256hex ? [{algorithm_id: 2, algorithm: 'SHA-1', value: __jamf.parent_binary.sha1hex},
+            {algorithm_id: 3, algorithm: 'SHA-256', value: __jamf.parent_binary.sha256hex}] : undefined
         - name: __evidence.process.parent_process.file.signatures
           value: >-
-            [__jamf.parent_binary.signingInfo.status === 0
-            ? {algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid'}
-            : {algorithm_id: 0, algorithm: 'Unknown', state_id: 99, state: __jamf.parent_binary.signingInfo.statusMessage}]
+            __jamf.parent_binary.signingInfo.status === 0
+            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid'}]
+            : __jamf.parent_binary.signingInfo.statusMessage
+            ? [{algorithm_id: 0, algorithm: 'Unknown', state_id: 99, state: __jamf.parent_binary.signingInfo.statusMessage}]
+            : undefined
 
   - id: eval
-    filter: "__jamf.binary"
-    description: "observables: add the SHA-256 of the alert process binary."
+    filter: "__jamf.binary && __jamf.binary.sha256hex"
+    description: "observables: add the SHA-256 of the alert process binary (when Jamf gives one)."
     conf:
       add:
         - name: observables
@@ -147,8 +153,8 @@ functions:
             value: __jamf.binary.sha256hex}])
 
   - id: eval
-    filter: "__jamf.parent_binary"
-    description: "observables: add the SHA-256 of the parent process binary."
+    filter: "__jamf.parent_binary && __jamf.parent_binary.sha256hex"
+    description: "observables: add the SHA-256 of the parent process binary (when Jamf gives one)."
     conf:
       add:
         - name: observables

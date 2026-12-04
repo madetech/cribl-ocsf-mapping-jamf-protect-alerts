@@ -57,6 +57,14 @@ route.yml ──► jamf_protect_dispatch            parse _raw, remove the forw
 2. Compare each `input.json` with its `expected.json` in `tests/cases/<eventType>/<case>/`. `expected.json` is the exact pack output.
 3. Run `make mapping-docs` and read `docs/mapping/<pipeline>.md`. It lists every OCSF field with its source expression, in pipeline order.
 
+Each case folder name says where its input came from:
+
+| Prefix | Input |
+|---|---|
+| `real-` | A sanitised alert from a real Jamf Protect environment. |
+| `jamf-sample-` | Jamf's published sample (`reference/jamfprotect/alerts/samples/`, Protect 5.x). |
+| `synthetic-` | Written for this repository. **Not checked against a real alert.** [tests/cases/VALIDATION.md](tests/cases/VALIDATION.md) lists the assumptions to confirm. |
+
 ## Tests
 
 | Suite | Directory | Docker | Checks |

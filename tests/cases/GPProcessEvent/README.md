@@ -5,6 +5,7 @@ Jamf Protect sends a `GPProcessEvent` alert when a process event (for example a 
 | Case | Input |
 |---|---|
 | `real-lockdown-service-unloaded` | A sanitised real alert (Protect 8.24) in the forwarding envelope. The custom analytic "Lockdown - Service Unloaded via launchctl" matched `launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist`. The only action is `Report`. The input was sanitised to the test values in `expected.json`. |
+| `synthetic-lockdown-service-unload-prevented` | **Synthetic** (see [../VALIDATION.md](../VALIDATION.md)). The real case with a `Prevented` action added. It tests action 2 Denied and disposition 2 Blocked on a process alert. |
 
 `expected.json` is the exact OCSF 1.10.0 Detection Finding (2004) that the pack must output.
 

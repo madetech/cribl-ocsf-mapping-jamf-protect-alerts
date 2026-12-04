@@ -13,8 +13,9 @@ functions:
         Code function. The Code function only selects records from the alert into __jamf.
         Every OCSF field is set by Eval functions in the other pipelines.
 
-        __jamf.process         the related.processes entry for the alert:
-                               uuid == match.event.process, else pid == match.event.pid, else the first entry
+        __jamf.process         the related.processes entry for the alert: uuid == match.event.process
+                               (a uuid, or an embedded process object), else pid == match.event.pid,
+                               else the embedded match.event.process object, else the first entry
         __jamf.binary          related.binaries entry with the same path as __jamf.process
         __jamf.user            related.users entry with the same uid as __jamf.process, else the first entry
         __jamf.group           related.groups entry with the same gid as __jamf.process, else the first entry
@@ -48,9 +49,13 @@ functions:
         const users = related.users || [];
         const groups = related.groups || [];
 
-        const byUuid = event.process ? processes.find(p => p.uuid === event.process) : undefined;
+        // match.event.process is a uuid string (auth-mount) or a whole process object
+        // (GPPreventedExecutionEvent, GPThreatMatchExecEvent).
+        const embedded = event.process && typeof event.process === 'object' ? event.process : undefined;
+        const processUuid = embedded ? embedded.uuid : event.process;
+        const byUuid = processUuid ? processes.find(p => p.uuid === processUuid) : undefined;
         const byPid = event.pid !== undefined ? processes.find(p => p.pid === event.pid) : undefined;
-        const matchedProcess = byUuid || byPid || processes[0] || {};
+        const matchedProcess = byUuid || byPid || embedded || processes[0] || {};
         const parentProcess = processes.find(p => p !== matchedProcess && p.pid === matchedProcess.ppid);
 
         const binaryOf = p => (p ? binaries.find(b => b.path === p.path) : undefined);
