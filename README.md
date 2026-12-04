@@ -1,5 +1,7 @@
 # Cribl OCSF mapping for Jamf Protect alerts
 
+[![Test](https://github.com/madetech/cribl-ocsf-mapping-jamf-protect-alerts/actions/workflows/test.yml/badge.svg)](https://github.com/madetech/cribl-ocsf-mapping-jamf-protect-alerts/actions/workflows/test.yml)
+
 A Cribl Stream pack that turns Jamf Protect alerts into OCSF 1.10.0 **Detection Finding (2004)** events, plus a test suite that proves the mapping in a real (local) Cribl.
 
 The pack only maps. It has no sources, destinations or event breaking: put it on a route that gets one Jamf Protect alert JSON per event in `_raw`.
@@ -111,6 +113,8 @@ Case folder names say where the input came from:
 | `tests/unit/` | No | The OCSF validator, pack archive builder and JSON diff |
 | `tests/static/` | No | Every `expected.json` is valid OCSF; pack structure; Cribl expression limits |
 | `tests/integration/` | Yes | Each case's pack output equals `expected.json` and is valid OCSF |
+
+GitHub Actions ([.github/workflows/test.yml](.github/workflows/test.yml)) runs the unit and static tests and the full suite in Cribl on every push to `main` and every pull request.
 
 OCSF validation uses the pinned schema in `reference/ocsf/1.10.0/` plus rules a schema cannot express, such as `type_uid = class_uid × 100 + activity_id` and times in milliseconds. A failing integration test lists each differing field, for example `device.hostname: expected 'A', got 'B'`.
 

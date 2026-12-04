@@ -1,0 +1,60 @@
+# Runs the test suite on every push to main and on every pull request.
+#
+# - static:        unit and static tests (no Docker). Fast feedback.
+# - pack-in-cribl: the whole suite, including every golden case through the pack in a local
+#                  Cribl container (same as `make test` on a laptop).
+#
+# Actions are pinned to full commit SHAs (supply-chain rule); the comment gives the release.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Unit and static tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up the Python environment and .env
+        run: make setup
+      - name: Run unit and static tests
+        run: make test-static
+
+  pack-in-cribl:
+    name: Pack in Cribl (all tests)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up the Python environment and .env
+        run: make setup
+      - name: Start Cribl (no internet access, see docker-compose.yml)
+        run: make cribl-up
+      - name: Run all tests
+        run: make test
+      - name: Show the Cribl container log
+        if: failure()
+        run: |
+          docker logs --tail 300 cribl-jamf-ocsf-test
+          docker logs --tail 50 cribl-jamf-ocsf-test-port
+      - name: Stop Cribl
+        if: always()
+        run: make cribl-down
