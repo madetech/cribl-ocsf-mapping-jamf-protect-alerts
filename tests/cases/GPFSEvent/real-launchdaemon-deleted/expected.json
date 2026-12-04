@@ -1,0 +1,247 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1704099995891,
+  "severity_id": 2,
+  "severity": "Low",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 17,
+  "disposition": "Logged",
+  "message": "A LaunchDaemon plist was deleted.",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "11111111-AAAA-4BBB-8CCC-111111111111",
+    "logged_time": 1704099996045,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2"
+    }
+  },
+  "finding_info": {
+    "uid": "33333333-CCCC-4DDD-8EEE-333333333333",
+    "title": "Lockdown - LaunchDaemon Deleted",
+    "desc": "A LaunchDaemon plist was deleted.",
+    "types": [
+      "GPFSEvent",
+      "Lockdown",
+      "T1070.004"
+    ],
+    "analytic": {
+      "uid": "22222222-BBBB-4CCC-8DDD-222222222222",
+      "name": "Lockdown - LaunchDaemon Deleted",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    },
+    "attacks": [
+      {
+        "tactic": {
+          "uid": "TA0005",
+          "name": "Defense Evasion"
+        },
+        "technique": {
+          "uid": "T1070",
+          "name": "Indicator Removal"
+        },
+        "sub_technique": {
+          "uid": "T1070.004",
+          "name": "File Deletion"
+        }
+      }
+    ]
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "evidences": [
+    {
+      "file": {
+        "name": "com.jamf.setupmanager.finished.plist",
+        "path": "/Library/LaunchDaemons/com.jamf.setupmanager.finished.plist",
+        "parent_folder": "/Library/LaunchDaemons",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 738,
+        "created_time": 1703000000000,
+        "modified_time": 1703000000000,
+        "accessed_time": 1703000000000
+      },
+      "process": {
+        "uid": "44444444-DDDD-4EEE-8FFF-444444444444",
+        "pid": 4173,
+        "name": "rm",
+        "created_time": 1704099995000,
+        "user": {
+          "name": "root",
+          "uid": "0",
+          "groups": [
+            {
+              "name": "wheel",
+              "uid": "0"
+            }
+          ]
+        },
+        "file": {
+          "name": "rm",
+          "path": "/bin/rm",
+          "type_id": 1,
+          "type": "Regular File",
+          "size": 119008,
+          "created_time": 1700000000000,
+          "modified_time": 1700000000000,
+          "accessed_time": 1700000000000,
+          "hashes": [
+            {
+              "algorithm_id": 2,
+              "algorithm": "SHA-1",
+              "value": "5ef13d0369dcc4480eeb8392efbd4f6cf91fc201"
+            },
+            {
+              "algorithm_id": 3,
+              "algorithm": "SHA-256",
+              "value": "79844159153cd83def581aeaf5bb0a8113558fc0e02d0c5f070be79512d56436"
+            }
+          ],
+          "signatures": [
+            {
+              "algorithm_id": 0,
+              "algorithm": "Unknown",
+              "state_id": 1,
+              "state": "Valid"
+            }
+          ]
+        },
+        "parent_process": {
+          "uid": "55555555-EEEE-4FFF-8000-555555555555",
+          "pid": 4165,
+          "name": "bash",
+          "cmd_line": "/bin/bash /Applications/Utilities/Setup Manager.app/Contents/Resources/setupManagerFinished.sh",
+          "created_time": 1704099995000,
+          "user": {
+            "name": "root",
+            "uid": "0",
+            "groups": [
+              {
+                "name": "wheel",
+                "uid": "0"
+              }
+            ]
+          },
+          "file": {
+            "name": "bash",
+            "path": "/bin/bash",
+            "type_id": 1,
+            "type": "Regular File",
+            "size": 1290128,
+            "created_time": 1700000000000,
+            "modified_time": 1700000000000,
+            "accessed_time": 1700000000000,
+            "hashes": [
+              {
+                "algorithm_id": 2,
+                "algorithm": "SHA-1",
+                "value": "bd6d127bb8947fcd1e31ea4aa5cb7f39949bacc2"
+              },
+              {
+                "algorithm_id": 3,
+                "algorithm": "SHA-256",
+                "value": "67e853b740606c0cb92fc8b7186a98d327d783f7e7cd911773bb83f73f3d6583"
+              }
+            ],
+            "signatures": [
+              {
+                "algorithm_id": 0,
+                "algorithm": "Unknown",
+                "state_id": 1,
+                "state": "Valid"
+              }
+            ]
+          }
+        }
+      },
+      "data": {
+        "custom_analytic": true,
+        "fs_event_type": 1,
+        "fs_event_id": 424,
+        "inode": 331199,
+        "actions": [
+          "Report",
+          "CacheFile"
+        ],
+        "parent_ppid": 1,
+        "signing_info": {
+          "appid": "com.apple.unlink",
+          "cdhash": "WZmb04o8wedElmCJ3uxWmb0m9us=",
+          "authorities": [
+            "macOS Software Signing",
+            "Apple Code Signing Certification Authority",
+            "Apple Root CA"
+          ]
+        }
+      }
+    }
+  ],
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-002"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.20"
+    },
+    {
+      "name": "evidences.process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "79844159153cd83def581aeaf5bb0a8113558fc0e02d0c5f070be79512d56436"
+    },
+    {
+      "name": "evidences.process.parent_process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "67e853b740606c0cb92fc8b7186a98d327d783f7e7cd911773bb83f73f3d6583"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "region": "us-east-1",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA"
+  }
+}

@@ -22,6 +22,8 @@ functions:
         __jamf.parent_binary   related.binaries entry with the same path as __jamf.parent_process
         __jamf.parent_user     related.users entry with the same uid as __jamf.parent_process, else the first entry
         __jamf.parent_group    related.groups entry with the same gid as __jamf.parent_process, else the first entry
+        __jamf.file            related.files entry with path == match.event.path (can be undefined)
+        __jamf.action_names    the name of every entry in match.actions
         __jamf.prevented       true when match.actions has an action named "Prevented"
         __jamf.display_message parameters.message of the "DisplayMessage" action in match.actions
         __jamf.last_fact       the last entry in match.facts (the analytic that decided the alert)
@@ -42,6 +44,7 @@ functions:
         const facts = match.facts || [];
         const processes = related.processes || [];
         const binaries = related.binaries || [];
+        const files = related.files || [];
         const users = related.users || [];
         const groups = related.groups || [];
 
@@ -67,6 +70,8 @@ functions:
           parent_binary: binaryOf(parentProcess),
           parent_user: userOf(parentProcess),
           parent_group: groupOf(parentProcess),
+          file: event.path ? files.find(f => f.path === event.path) : undefined,
+          action_names: actions.map(a => a.name),
           prevented: actions.some(a => a.name === 'Prevented'),
           display_message: displayMessage && displayMessage.parameters ? displayMessage.parameters.message : undefined,
           last_fact: facts[facts.length - 1] || {},

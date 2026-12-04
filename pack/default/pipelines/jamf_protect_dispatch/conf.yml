@@ -50,6 +50,12 @@ functions:
     conf:
       processor: jamf_gp_process_event_to_ocsf_2004
 
+  - id: chain
+    filter: "jamf.eventType == 'GPFSEvent'"
+    description: "GPFSEvent: a file system event matched an analytic (for example a LaunchDaemon plist deleted)."
+    conf:
+      processor: jamf_gp_fs_event_to_ocsf_2004
+
   # ---- Unsupported eventType ----
 
   - id: eval

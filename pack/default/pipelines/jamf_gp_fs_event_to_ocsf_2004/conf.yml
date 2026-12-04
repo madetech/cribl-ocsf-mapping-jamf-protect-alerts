@@ -1,0 +1,72 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect GPFSEvent alert to OCSF Detection Finding (2004).
+  Golden cases: tests/cases/GPFSEvent/.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        GPFSEvent: a file system event (for example a LaunchDaemon plist created or deleted) matched a Jamf analytic.
+        Jamf sample: reference/jamfprotect/alerts/samples/GPFSEvent.json
+        Mapping rules: tests/cases/GPFSEvent/README.md
+
+        1. Chain to jamf_common_detection_finding for the fields every alert has (including ATT&CK attacks).
+        2. Chain to jamf_common_process_evidence for the process (pid == match.event.pid) and its parent.
+        3. Chain to jamf_common_file_evidence for the file at match.event.path.
+        4. Add the file system event details as evidence data.
+        5. Chain to jamf_common_finalise.
+
+  - id: chain
+    filter: "true"
+    description: Fields common to every Jamf Protect alert.
+    conf:
+      processor: jamf_common_detection_finding
+
+  - id: chain
+    filter: "true"
+    description: "evidences[0].process: the process with pid == match.event.pid, its binary, user, group and parent."
+    conf:
+      processor: jamf_common_process_evidence
+
+  - id: chain
+    filter: "true"
+    description: "evidences[0].file: the file at match.event.path."
+    conf:
+      processor: jamf_common_file_evidence
+
+  - id: eval
+    filter: "true"
+    description: "evidences[0].data: analytic type, Jamf file event codes, inode, actions, and the process code signature."
+    conf:
+      add:
+        - name: __evidence.data
+          value: "{}"
+        - name: __evidence.data.custom_analytic
+          value: "jamf.match.custom"
+        - name: __evidence.data.fs_event_type
+          value: "jamf.match.event.type"
+        - name: __evidence.data.fs_event_id
+          value: "jamf.match.event.eventID"
+        - name: __evidence.data.inode
+          value: "jamf.match.event.iNode"
+        - name: __evidence.data.actions
+          value: "__jamf.action_names"
+        - name: __evidence.data.parent_ppid
+          value: "__jamf.parent_process ? __jamf.parent_process.ppid : undefined"
+        - name: __evidence.data.signing_info
+          value: >-
+            __jamf.process.signingInfo ? {appid: __jamf.process.signingInfo.appid,
+            cdhash: __jamf.process.signingInfo.cdhash, authorities: __jamf.process.signingInfo.authorities}
+            : undefined
+        - name: evidences
+          value: "[__evidence]"
+
+  - id: chain
+    filter: "true"
+    description: Remove the source and working fields.
+    conf:
+      processor: jamf_common_finalise

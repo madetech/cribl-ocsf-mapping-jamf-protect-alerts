@@ -4,7 +4,7 @@
 
 This pack maps Jamf Protect alerts to OCSF 1.10.0 Detection Finding (2004).
 
-- Supported Jamf `eventType` values: `auth-mount`, `GPProcessEvent`.
+- Supported Jamf `eventType` values: `auth-mount`, `GPProcessEvent`, `GPFSEvent`.
 - MITRE ATT&CK IDs in the alert tags become `finding_info.attacks` (ATT&CK Enterprise v18.1).
 - Alerts with another `eventType` pass through unchanged with `jamf_ocsf_unsupported: true`.
 - The pack accepts the alert JSON with or without the Jamf forwarding envelope (`{caid, certid, input, ...}`).
@@ -21,6 +21,10 @@ Start with the `jamf_protect_dispatch` pipeline. It lists the supported event ty
 The output event contains only OCSF fields. `_time` is set from the OCSF `time`.
 
 ## Release notes
+
+### Version 0.3.0 - 2026-12-04
+
+- `GPFSEvent` alerts to Detection Finding (2004), with the target file as `evidences[0].file`.
 
 ### Version 0.2.0 - 2026-12-04
 

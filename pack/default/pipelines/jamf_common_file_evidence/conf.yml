@@ -1,0 +1,73 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Builds __evidence.file (shown in the output as evidences[0].file): the file at match.event.path,
+  with metadata from the related.files entry for that path (__jamf.file) when present.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        Used by event pipelines whose alert is about a file (for example GPFSEvent).
+        Jamf times are epoch seconds. OCSF times are epoch milliseconds.
+        Jamf gives empty sha1hex/sha256hex for some files; hashes are then left out.
+
+  - id: eval
+    filter: "jamf.match.event.path"
+    description: "evidences[0].file: name, path and parent folder from match.event.path."
+    conf:
+      add:
+        - name: __evidence
+          value: "__evidence || {}"
+        - name: __evidence.file
+          value: "{}"
+        - name: __evidence.file.name
+          value: "jamf.match.event.path.split('/').pop()"
+        - name: __evidence.file.path
+          value: "jamf.match.event.path"
+        - name: __evidence.file.parent_folder
+          value: "jamf.match.event.path.split('/').slice(0, -1).join('/') || '/'"
+
+  - id: eval
+    filter: "jamf.match.event.path && !__jamf.file"
+    description: "evidences[0].file.type: Unknown, because related.files has no entry for the path."
+    conf:
+      add:
+        - name: __evidence.file.type_id
+          value: "0"
+        - name: __evidence.file.type
+          value: "'Unknown'"
+
+  - id: eval
+    filter: "__jamf.file"
+    description: "evidences[0].file: type, size, times and hashes from the related.files entry (__jamf.file)."
+    conf:
+      add:
+        - name: __evidence.file.type_id
+          value: "__jamf.file.isDirectory ? 2 : 1"
+        - name: __evidence.file.type
+          value: "__jamf.file.isDirectory ? 'Folder' : 'Regular File'"
+        - name: __evidence.file.size
+          value: "__jamf.file.size"
+        - name: __evidence.file.created_time
+          value: "__jamf.file.created * 1000"
+        - name: __evidence.file.modified_time
+          value: "__jamf.file.modified * 1000"
+        - name: __evidence.file.accessed_time
+          value: "__jamf.file.accessed * 1000"
+        - name: __evidence.file.hashes
+          value: >-
+            __jamf.file.sha256hex ? [{algorithm_id: 2, algorithm: 'SHA-1', value: __jamf.file.sha1hex},
+            {algorithm_id: 3, algorithm: 'SHA-256', value: __jamf.file.sha256hex}] : undefined
+
+  - id: eval
+    filter: "__jamf.file && __jamf.file.sha256hex"
+    description: "observables: add the SHA-256 of the evidence file."
+    conf:
+      add:
+        - name: observables
+          value: >-
+            observables.concat([{name: 'evidences.file.hashes.value', type_id: 8, type: 'Hash',
+            value: __jamf.file.sha256hex}])

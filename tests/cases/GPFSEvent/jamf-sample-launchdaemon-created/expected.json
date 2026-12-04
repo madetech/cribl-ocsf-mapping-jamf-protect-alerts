@@ -1,0 +1,294 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1668133895307,
+  "severity_id": 1,
+  "severity": "Informational",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 17,
+  "disposition": "Logged",
+  "message": "LaunchDaemon created for persistence",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "f9b5eace-e59a-44ce-92c8-e4dc7e27217f",
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "5.0.0.1"
+    }
+  },
+  "finding_info": {
+    "uid": "56ed6d98-26bb-46b8-8734-5ea7b33a82ce",
+    "title": "LaunchDaemon",
+    "desc": "LaunchDaemon created for persistence",
+    "types": [
+      "GPFSEvent",
+      "BootOrLogonAutostartExecution",
+      "CreateOrModifySystemProcess",
+      "LaunchDaemon",
+      "MITREattack",
+      "Persistence",
+      "T1543.004",
+      "T1547"
+    ],
+    "analytic": {
+      "uid": "82412849-f4f5-47f5-9db9-f49ab56e15fb",
+      "name": "LaunchDaemon",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "3"
+    },
+    "attacks": [
+      {
+        "tactic": {
+          "uid": "TA0003",
+          "name": "Persistence"
+        },
+        "technique": {
+          "uid": "T1543",
+          "name": "Create or Modify System Process"
+        },
+        "sub_technique": {
+          "uid": "T1543.004",
+          "name": "Launch Daemon"
+        }
+      },
+      {
+        "tactic": {
+          "uid": "TA0004",
+          "name": "Privilege Escalation"
+        },
+        "technique": {
+          "uid": "T1543",
+          "name": "Create or Modify System Process"
+        },
+        "sub_technique": {
+          "uid": "T1543.004",
+          "name": "Launch Daemon"
+        }
+      },
+      {
+        "tactic": {
+          "uid": "TA0003",
+          "name": "Persistence"
+        },
+        "technique": {
+          "uid": "T1547",
+          "name": "Boot or Logon Autostart Execution"
+        }
+      },
+      {
+        "tactic": {
+          "uid": "TA0004",
+          "name": "Privilege Escalation"
+        },
+        "technique": {
+          "uid": "T1547",
+          "name": "Boot or Logon Autostart Execution"
+        }
+      }
+    ]
+  },
+  "device": {
+    "hostname": "VMAC-2C23RW4DY",
+    "ip": "192.168.11.151",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "32EC79C5-26DC-535A-85F7-986F063297E2",
+    "uid_alt": "Z2C23RW4DY",
+    "hw_info": {
+      "serial_number": "Z2C23RW4DY"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 14.0 (Build 23A344)"
+    }
+  },
+  "evidences": [
+    {
+      "process": {
+        "uid": "f1262463-43c0-44ad-ad12-20bd2dce5d88",
+        "pid": 11762,
+        "name": "bash",
+        "cmd_line": "/bin/bash /Library/InstallerSandboxes/.PKInstallSandboxManager/AFAB1B74-2A15-40DA-A648-28985B96153C.activeSandbox/Scripts/com.jamfsoftware.osxenrollment.T1gSvr/postinstall /var/folders/zz/zyxvpxvq6csfxvn_n0000044000011/C/com.apple.appstore/E3D57A25-DF59-4696-B77D-BB027FC96565/quickadd.pkg / / /",
+        "created_time": 1668133891000,
+        "user": {
+          "name": "root",
+          "uid": "0",
+          "groups": [
+            {
+              "name": "wheel",
+              "uid": "0"
+            }
+          ]
+        },
+        "file": {
+          "name": "bash",
+          "path": "/bin/bash",
+          "type_id": 1,
+          "type": "Regular File",
+          "size": 1326688,
+          "created_time": 1666096581000,
+          "modified_time": 1666096581000,
+          "accessed_time": 1666096581000,
+          "hashes": [
+            {
+              "algorithm_id": 2,
+              "algorithm": "SHA-1",
+              "value": "dc8c2a75dff81b524e1364e619e40c485d0f1e11"
+            },
+            {
+              "algorithm_id": 3,
+              "algorithm": "SHA-256",
+              "value": "cda73500725acaeb1ed732a3a70877d9404054d7865e9c1b0e4c0300c9c7d2d9"
+            }
+          ],
+          "signatures": [
+            {
+              "algorithm_id": 0,
+              "algorithm": "Unknown",
+              "state_id": 1,
+              "state": "Valid"
+            }
+          ]
+        },
+        "parent_process": {
+          "uid": "195e1a63-59c7-4451-803c-e9814bd49916",
+          "pid": 1806,
+          "name": "package_script_service",
+          "cmd_line": "/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/XPCServices/package_script_service.xpc/Contents/MacOS/package_script_service",
+          "created_time": 1667810295000,
+          "user": {
+            "name": "root",
+            "uid": "0",
+            "groups": [
+              {
+                "name": "wheel",
+                "uid": "0"
+              }
+            ]
+          },
+          "file": {
+            "name": "package_script_service",
+            "path": "/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/XPCServices/package_script_service.xpc/Contents/MacOS/package_script_service",
+            "type_id": 1,
+            "type": "Regular File",
+            "size": 171040,
+            "created_time": 1666096581000,
+            "modified_time": 1666096581000,
+            "accessed_time": 1666096581000,
+            "hashes": [
+              {
+                "algorithm_id": 2,
+                "algorithm": "SHA-1",
+                "value": "690023bf01074fcbe9bb7087114107b0841d71dc"
+              },
+              {
+                "algorithm_id": 3,
+                "algorithm": "SHA-256",
+                "value": "eed061ac298e7c31b81a772b5855c025339543ed2d0d24f01bd7f41dd102ebf0"
+              }
+            ],
+            "signatures": [
+              {
+                "algorithm_id": 0,
+                "algorithm": "Unknown",
+                "state_id": 1,
+                "state": "Valid"
+              }
+            ]
+          }
+        }
+      },
+      "file": {
+        "name": "com.jamfsoftware.task.enroll.plist",
+        "path": "/Library/LaunchDaemons/com.jamfsoftware.task.enroll.plist",
+        "parent_folder": "/Library/LaunchDaemons",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 0,
+        "created_time": 1668133895000,
+        "modified_time": 1668133895000,
+        "accessed_time": 1668133895000,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "b59f7e36c6a142dccd646a4ff9597006982247da"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "797b0cd5358042f05b71088a810e21a67c933716033a2b3fbf225b0663a07b84"
+          }
+        ]
+      },
+      "data": {
+        "custom_analytic": false,
+        "fs_event_type": 0,
+        "fs_event_id": 245,
+        "inode": 2709544,
+        "actions": [
+          "Report",
+          "CacheFile"
+        ],
+        "parent_ppid": 1,
+        "signing_info": {
+          "appid": "com.apple.bash",
+          "cdhash": "o6x2o5SaTq/xg++LPo+NPRwVwAU=",
+          "authorities": [
+            "Software Signing",
+            "Apple Code Signing Certification Authority",
+            "Apple Root CA"
+          ]
+        }
+      }
+    }
+  ],
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "VMAC-2C23RW4DY"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.168.11.151"
+    },
+    {
+      "name": "evidences.process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "cda73500725acaeb1ed732a3a70877d9404054d7865e9c1b0e4c0300c9c7d2d9"
+    },
+    {
+      "name": "evidences.process.parent_process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "eed061ac298e7c31b81a772b5855c025339543ed2d0d24f01bd7f41dd102ebf0"
+    },
+    {
+      "name": "evidences.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "797b0cd5358042f05b71088a810e21a67c933716033a2b3fbf225b0663a07b84"
+    }
+  ]
+}

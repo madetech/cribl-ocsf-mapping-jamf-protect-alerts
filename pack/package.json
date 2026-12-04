@@ -1,6 +1,6 @@
 {
   "name": "cc-jamf-protect-ocsf",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "displayName": "Jamf Protect alerts to OCSF",
   "author": "Made Tech",
   "description": "Maps Jamf Protect alerts to OCSF 1.10.0 Detection Finding (2004). No sources, destinations or event breaking.",

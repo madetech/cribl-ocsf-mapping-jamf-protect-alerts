@@ -20,7 +20,7 @@ functions:
     conf:
       add:
         - name: __evidence
-          value: "{}"
+          value: "__evidence || {}"
         - name: __evidence.process
           value: "{}"
         - name: __evidence.process.uid

@@ -8,6 +8,7 @@ The pack has no sources, destinations or event breaking. Put it on a route that 
 |---|---|---|---|
 | `auth-mount` | Detection Finding (2004) | `jamf_auth_mount_to_ocsf_2004` | Supported |
 | `GPProcessEvent` | Detection Finding (2004) | `jamf_gp_process_event_to_ocsf_2004` | Supported |
+| `GPFSEvent` | Detection Finding (2004) | `jamf_gp_fs_event_to_ocsf_2004` | Supported |
 | Other types | — | — | Pass through unchanged with `jamf_ocsf_unsupported: true` |
 
 ## Quick start
@@ -32,12 +33,14 @@ To see the pack in the Cribl UI after `make test`, open http://localhost:9000. L
 route.yml ──► jamf_protect_dispatch            parse _raw, remove the forwarding envelope
                  │ Chain when eventType == 'auth-mount'       ─► jamf_auth_mount_to_ocsf_2004
                  │ Chain when eventType == 'GPProcessEvent'   ─► jamf_gp_process_event_to_ocsf_2004
+                 │ Chain when eventType == 'GPFSEvent'        ─► jamf_gp_fs_event_to_ocsf_2004
                  ▼
               jamf_<eventType>_to_ocsf_2004
                  ├─ Chain ► jamf_common_detection_finding   fields every alert has
                  │            ├─ Chain ► jamf_common_select_records   select process, parent, binaries, users, actions, facts
                  │            └─ Chain ► jamf_common_mitre_attack     finding_info.attacks from ATT&CK tags
                  ├─ Chain ► jamf_common_process_evidence    evidences[0].process with parent, hash observables
+                 ├─ Chain ► jamf_common_file_evidence       evidences[0].file (file event types)
                  ├─ Eval: event-specific fields (auth-mount: USB device resource, mount details)
                  └─ Chain ► jamf_common_finalise            remove source and working fields
 ```

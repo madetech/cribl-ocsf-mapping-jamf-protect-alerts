@@ -1,3 +1,15 @@
+jamf_GPFSEvent_jamf_sample_launchdaemon_created:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPFSEvent_jamf_sample_launchdaemon_created.json
+  size: 9869
+jamf_GPFSEvent_real_launchdaemon_deleted:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPFSEvent_real_launchdaemon_deleted.json
+  size: 6237
 jamf_GPProcessEvent_real_lockdown_service_unloaded:
   created: 0
   isPackOnly: true
