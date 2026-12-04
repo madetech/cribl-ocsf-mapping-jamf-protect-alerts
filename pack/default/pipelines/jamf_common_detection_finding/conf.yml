@@ -48,11 +48,11 @@ functions:
 
   - id: eval
     filter: "true"
-    description: "Time and severity. Jamf timestamps are epoch seconds; OCSF uses epoch milliseconds."
+    description: "Time and severity. Jamf timestamps are epoch seconds (some with fractions); OCSF uses whole epoch milliseconds."
     conf:
       add:
         - name: time
-          value: "jamf.match.event.timestamp * 1000"
+          value: "Math.floor(jamf.match.event.timestamp * 1000)"
         - name: severity_id
           value: "({0: 1, 1: 2, 2: 3, 3: 4})[jamf.match.severity] || 0"
         - name: severity
@@ -60,17 +60,17 @@ functions:
 
   - id: eval
     filter: "true"
-    description: "Action and disposition (security_control profile): Prevented gives Denied/Blocked, otherwise Observed/Detected."
+    description: "Action and disposition (security_control profile): Prevented gives Denied/Blocked, otherwise Allowed/Logged."
     conf:
       add:
         - name: action_id
-          value: "__jamf.prevented ? 2 : 3"
+          value: "__jamf.prevented ? 2 : 1"
         - name: action
-          value: "__jamf.prevented ? 'Denied' : 'Observed'"
+          value: "__jamf.prevented ? 'Denied' : 'Allowed'"
         - name: disposition_id
-          value: "__jamf.prevented ? 2 : 15"
+          value: "__jamf.prevented ? 2 : 17"
         - name: disposition
-          value: "__jamf.prevented ? 'Blocked' : 'Detected'"
+          value: "__jamf.prevented ? 'Blocked' : 'Logged'"
         - name: message
           value: "__jamf.display_message || __jamf.last_fact.human"
 
@@ -94,7 +94,7 @@ functions:
 
   - id: eval
     filter: "true"
-    description: "finding_info: the Jamf alert, titled by the last analytic in match.facts."
+    description: "finding_info: the Jamf alert, titled by the last analytic in match.facts. Tags in alphabetical order."
     conf:
       add:
         - name: finding_info
@@ -106,7 +106,7 @@ functions:
         - name: finding_info.desc
           value: "__jamf.last_fact.human"
         - name: finding_info.types
-          value: "[jamf.eventType].concat(jamf.match.tags || [])"
+          value: "[jamf.eventType].concat((jamf.match.tags || []).slice().sort())"
         - name: finding_info.analytic
           value: >-
             ({uid: __jamf.last_fact.uuid, name: __jamf.last_fact.name, type_id: 1, type: 'Rule',
@@ -155,4 +155,5 @@ functions:
           value: >-
             ({caid: (jamf_envelope || {}).caid, certid: (jamf_envelope || {}).certid,
             queue: (jamf_envelope || {}).queue, topicType: (jamf_envelope || {}).topicType,
+            topic: (jamf_envelope || {}).topic, region: (jamf_envelope || {}).region,
             planId: jamf.host.planId, context_hd: __jamf.claims.hd, context_clientid: __jamf.claims.clientid})

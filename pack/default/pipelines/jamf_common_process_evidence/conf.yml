@@ -1,0 +1,157 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Builds __evidence.process (shown in the output as evidences[0].process) from the records in __jamf:
+  the alert process, its binary, user and group, and its parent process. Adds hash observables.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        Used by every event pipeline that has a process in related.processes.
+        The event pipeline sets __evidence.data and then evidences = [__evidence].
+        Jamf times are epoch seconds. OCSF times are epoch milliseconds.
+
+  - id: eval
+    filter: "true"
+    description: "evidences[0].process: the alert process (__jamf.process) and its user and group."
+    conf:
+      add:
+        - name: __evidence
+          value: "{}"
+        - name: __evidence.process
+          value: "{}"
+        - name: __evidence.process.uid
+          value: "__jamf.process.uuid"
+        - name: __evidence.process.pid
+          value: "__jamf.process.pid"
+        - name: __evidence.process.name
+          value: "__jamf.process.name"
+        - name: __evidence.process.cmd_line
+          value: "(__jamf.process.args || []).length ? __jamf.process.args.join(' ') : undefined"
+        - name: __evidence.process.created_time
+          value: "__jamf.process.startTimestamp * 1000"
+        - name: __evidence.process.user
+          value: >-
+            __jamf.user ? {name: __jamf.user.name || undefined, uid: String(__jamf.user.uid),
+            groups: __jamf.group ? [{name: __jamf.group.name || undefined, uid: String(__jamf.group.gid)}] : undefined}
+            : undefined
+
+  - id: eval
+    filter: "__jamf.binary"
+    description: "evidences[0].process.file: the alert process binary (__jamf.binary)."
+    conf:
+      add:
+        - name: __evidence.process.file
+          value: "{}"
+        - name: __evidence.process.file.name
+          value: "__jamf.binary.path.split('/').pop()"
+        - name: __evidence.process.file.path
+          value: "__jamf.binary.path"
+        - name: __evidence.process.file.type_id
+          value: "1"
+        - name: __evidence.process.file.type
+          value: "'Regular File'"
+        - name: __evidence.process.file.size
+          value: "__jamf.binary.size"
+        - name: __evidence.process.file.created_time
+          value: "__jamf.binary.created * 1000"
+        - name: __evidence.process.file.modified_time
+          value: "__jamf.binary.modified * 1000"
+        - name: __evidence.process.file.accessed_time
+          value: "__jamf.binary.accessed * 1000"
+        - name: __evidence.process.file.hashes
+          value: >-
+            [{algorithm_id: 2, algorithm: 'SHA-1', value: __jamf.binary.sha1hex},
+            {algorithm_id: 3, algorithm: 'SHA-256', value: __jamf.binary.sha256hex}]
+        - name: __evidence.process.file.signatures
+          value: >-
+            [__jamf.binary.signingInfo.status === 0
+            ? {algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid'}
+            : {algorithm_id: 0, algorithm: 'Unknown', state_id: 99, state: __jamf.binary.signingInfo.statusMessage}]
+
+  - id: eval
+    filter: "!__jamf.parent_process"
+    description: "evidences[0].process.parent_process: only the pid, because the parent is not in related.processes."
+    conf:
+      add:
+        - name: __evidence.process.parent_process
+          value: "({pid: __jamf.process.ppid})"
+
+  - id: eval
+    filter: "__jamf.parent_process"
+    description: "evidences[0].process.parent_process: the parent process (__jamf.parent_process) and its user and group."
+    conf:
+      add:
+        - name: __evidence.process.parent_process
+          value: "{}"
+        - name: __evidence.process.parent_process.uid
+          value: "__jamf.parent_process.uuid"
+        - name: __evidence.process.parent_process.pid
+          value: "__jamf.parent_process.pid"
+        - name: __evidence.process.parent_process.name
+          value: "__jamf.parent_process.name"
+        - name: __evidence.process.parent_process.cmd_line
+          value: "(__jamf.parent_process.args || []).length ? __jamf.parent_process.args.join(' ') : undefined"
+        - name: __evidence.process.parent_process.created_time
+          value: "__jamf.parent_process.startTimestamp * 1000"
+        - name: __evidence.process.parent_process.user
+          value: >-
+            __jamf.parent_user ? {name: __jamf.parent_user.name || undefined, uid: String(__jamf.parent_user.uid),
+            groups: __jamf.parent_group ? [{name: __jamf.parent_group.name || undefined, uid: String(__jamf.parent_group.gid)}] : undefined}
+            : undefined
+
+  - id: eval
+    filter: "__jamf.parent_binary"
+    description: "evidences[0].process.parent_process.file: the parent process binary (__jamf.parent_binary)."
+    conf:
+      add:
+        - name: __evidence.process.parent_process.file
+          value: "{}"
+        - name: __evidence.process.parent_process.file.name
+          value: "__jamf.parent_binary.path.split('/').pop()"
+        - name: __evidence.process.parent_process.file.path
+          value: "__jamf.parent_binary.path"
+        - name: __evidence.process.parent_process.file.type_id
+          value: "1"
+        - name: __evidence.process.parent_process.file.type
+          value: "'Regular File'"
+        - name: __evidence.process.parent_process.file.size
+          value: "__jamf.parent_binary.size"
+        - name: __evidence.process.parent_process.file.created_time
+          value: "__jamf.parent_binary.created * 1000"
+        - name: __evidence.process.parent_process.file.modified_time
+          value: "__jamf.parent_binary.modified * 1000"
+        - name: __evidence.process.parent_process.file.accessed_time
+          value: "__jamf.parent_binary.accessed * 1000"
+        - name: __evidence.process.parent_process.file.hashes
+          value: >-
+            [{algorithm_id: 2, algorithm: 'SHA-1', value: __jamf.parent_binary.sha1hex},
+            {algorithm_id: 3, algorithm: 'SHA-256', value: __jamf.parent_binary.sha256hex}]
+        - name: __evidence.process.parent_process.file.signatures
+          value: >-
+            [__jamf.parent_binary.signingInfo.status === 0
+            ? {algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid'}
+            : {algorithm_id: 0, algorithm: 'Unknown', state_id: 99, state: __jamf.parent_binary.signingInfo.statusMessage}]
+
+  - id: eval
+    filter: "__jamf.binary"
+    description: "observables: add the SHA-256 of the alert process binary."
+    conf:
+      add:
+        - name: observables
+          value: >-
+            observables.concat([{name: 'evidences.process.file.hashes.value', type_id: 8, type: 'Hash',
+            value: __jamf.binary.sha256hex}])
+
+  - id: eval
+    filter: "__jamf.parent_binary"
+    description: "observables: add the SHA-256 of the parent process binary."
+    conf:
+      add:
+        - name: observables
+          value: >-
+            observables.concat([{name: 'evidences.process.parent_process.file.hashes.value', type_id: 8,
+            type: 'Hash', value: __jamf.parent_binary.sha256hex}])

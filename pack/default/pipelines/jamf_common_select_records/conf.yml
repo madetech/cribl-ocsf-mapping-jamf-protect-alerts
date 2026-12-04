@@ -13,10 +13,15 @@ functions:
         Code function. The Code function only selects records from the alert into __jamf.
         Every OCSF field is set by Eval functions in the other pipelines.
 
-        __jamf.process         related.processes entry with uuid == match.event.process, else the first entry
+        __jamf.process         the related.processes entry for the alert:
+                               uuid == match.event.process, else pid == match.event.pid, else the first entry
         __jamf.binary          related.binaries entry with the same path as __jamf.process
         __jamf.user            related.users entry with the same uid as __jamf.process, else the first entry
         __jamf.group           related.groups entry with the same gid as __jamf.process, else the first entry
+        __jamf.parent_process  related.processes entry with pid == __jamf.process.ppid (can be undefined)
+        __jamf.parent_binary   related.binaries entry with the same path as __jamf.parent_process
+        __jamf.parent_user     related.users entry with the same uid as __jamf.parent_process, else the first entry
+        __jamf.parent_group    related.groups entry with the same gid as __jamf.parent_process, else the first entry
         __jamf.prevented       true when match.actions has an action named "Prevented"
         __jamf.display_message parameters.message of the "DisplayMessage" action in match.actions
         __jamf.last_fact       the last entry in match.facts (the analytic that decided the alert)
@@ -40,16 +45,28 @@ functions:
         const users = related.users || [];
         const groups = related.groups || [];
 
-        const matchedProcess = processes.find(p => p.uuid === event.process) || processes[0] || {};
+        const byUuid = event.process ? processes.find(p => p.uuid === event.process) : undefined;
+        const byPid = event.pid !== undefined ? processes.find(p => p.pid === event.pid) : undefined;
+        const matchedProcess = byUuid || byPid || processes[0] || {};
+        const parentProcess = processes.find(p => p !== matchedProcess && p.pid === matchedProcess.ppid);
+
+        const binaryOf = p => (p ? binaries.find(b => b.path === p.path) : undefined);
+        const userOf = p => (p ? users.find(u => u.uid === p.uid) || users[0] : undefined);
+        const groupOf = p => (p ? groups.find(g => g.gid === p.gid) || groups[0] : undefined);
+
         const displayMessage = actions.find(a => a.name === 'DisplayMessage');
         const envelope = __e.jamf_envelope || {};
         const identity = (envelope.context || {}).identity || {};
 
         __e.__jamf = {
           process: matchedProcess,
-          binary: binaries.find(b => b.path === matchedProcess.path),
-          user: users.find(u => u.uid === matchedProcess.uid) || users[0],
-          group: groups.find(g => g.gid === matchedProcess.gid) || groups[0],
+          binary: binaryOf(matchedProcess),
+          user: userOf(matchedProcess),
+          group: groupOf(matchedProcess),
+          parent_process: parentProcess,
+          parent_binary: binaryOf(parentProcess),
+          parent_user: userOf(parentProcess),
+          parent_group: groupOf(parentProcess),
           prevented: actions.some(a => a.name === 'Prevented'),
           display_message: displayMessage && displayMessage.parameters ? displayMessage.parameters.message : undefined,
           last_fact: facts[facts.length - 1] || {},

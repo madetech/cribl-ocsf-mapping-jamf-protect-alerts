@@ -70,7 +70,48 @@
         "name": "mount_apfs",
         "created_time": 1699370523000,
         "parent_process": {
-          "pid": 55874
+          "uid": "ce6c6f9c-c509-472b-a851-a078844099c6",
+          "pid": 55874,
+          "name": "mount",
+          "created_time": 1699370523000,
+          "user": {
+            "uid": "0",
+            "groups": [
+              {
+                "uid": "0"
+              }
+            ]
+          },
+          "file": {
+            "name": "mount",
+            "path": "/sbin/mount",
+            "type_id": 1,
+            "type": "Regular File",
+            "size": 135968,
+            "created_time": 1697861922000,
+            "modified_time": 1697861922000,
+            "accessed_time": 1697861922000,
+            "hashes": [
+              {
+                "algorithm_id": 2,
+                "algorithm": "SHA-1",
+                "value": "64a5af94d39c01ee9727d95ec45cdc4d703a31ad"
+              },
+              {
+                "algorithm_id": 3,
+                "algorithm": "SHA-256",
+                "value": "a74e5807f212f437e07df56280ea092ccbae42bb33750660c513380c6576ebd3"
+              }
+            ],
+            "signatures": [
+              {
+                "algorithm_id": 0,
+                "algorithm": "Unknown",
+                "state_id": 1,
+                "state": "Valid"
+              }
+            ]
+          }
         },
         "user": {
           "uid": "0",
@@ -146,6 +187,12 @@
       "type_id": 8,
       "type": "Hash",
       "value": "ad3415158ab040b14dfa424056b75ca969564a83b45ee804bead3606e16d5712"
+    },
+    {
+      "name": "evidences.process.parent_process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "a74e5807f212f437e07df56280ea092ccbae42bb33750660c513380c6576ebd3"
     }
   ]
 }
