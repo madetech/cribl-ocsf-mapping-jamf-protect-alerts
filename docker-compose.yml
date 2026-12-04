@@ -1,13 +1,38 @@
 # Local Cribl Stream single instance for the pack tests. Start with `make cribl-up`.
-# The admin password comes from CRIBL_PASSWORD in .env (copy .env.example).
+#
+# Network: the Cribl container is only on the `cribl-internal` network, which Docker marks
+# `internal`: it has no route to the internet, so Cribl (including its AI features, telemetry and
+# update checks) cannot send data out. Docker does not publish ports from an internal-only
+# container, so the `cribl-port` service (socat) joins both networks and forwards
+# localhost:${CRIBL_PORT:-9000} on this computer to cribl:9000. socat only forwards that one port.
+#
+# Settings come from .env (copy .env.example): CRIBL_PASSWORD, CRIBL_REGISTRATION_EMAIL.
 services:
   cribl:
     image: cribl/cribl:${CRIBL_VERSION:-4.21.0}
     container_name: cribl-jamf-ocsf-test
-    ports:
-      - "${CRIBL_PORT:-9000}:9000"
+    networks:
+      - cribl-internal
     environment:
       CRIBL_ADMIN_PASSWORD: ${CRIBL_PASSWORD:?Set CRIBL_PASSWORD in .env. Run make setup to create .env from .env.example.}
-      CRIBL_AFTER_START_CMD_1: bash /opt/cribl-local/set_admin_password.sh
+      CRIBL_REGISTRATION_EMAIL: ${CRIBL_REGISTRATION_EMAIL:-local-test@example.invalid}
+      CRIBL_AFTER_START_CMD_1: bash /opt/cribl-local/after_start.sh
     volumes:
-      - ./scripts/cribl_set_admin_password.sh:/opt/cribl-local/set_admin_password.sh:ro
+      - ./scripts/cribl_after_start.sh:/opt/cribl-local/after_start.sh:ro
+
+  cribl-port:
+    image: alpine/socat:1.8.1.1
+    container_name: cribl-jamf-ocsf-test-port
+    command: tcp-listen:9000,fork,reuseaddr tcp-connect:cribl:9000
+    depends_on:
+      - cribl
+    networks:
+      - cribl-internal
+      - host-access
+    ports:
+      - "127.0.0.1:${CRIBL_PORT:-9000}:9000"
+
+networks:
+  cribl-internal:
+    internal: true
+  host-access: {}

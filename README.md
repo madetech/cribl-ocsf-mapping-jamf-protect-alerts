@@ -33,7 +33,12 @@ make cribl-down   # stop the Cribl container
 make cribl-reset  # recreate the Cribl container
 ```
 
-To see the pack in the Cribl UI after `make test`, open http://localhost:9000. Log in as `admin` with the `CRIBL_PASSWORD` value from `.env`. A fresh Cribl container starts with `admin`/`admin`; `scripts/cribl_set_admin_password.sh` (run by `CRIBL_AFTER_START_CMD_1` in `docker-compose.yml`) sets the `.env` password through the API, so the UI does not ask for a new password. If the UI password was changed by hand, run `make cribl-reset`. Go to **Processing → Packs → cc-jamf-protect-ocsf**, open a pipeline, and use the pack samples in **Data Preview**.
+To see the pack in the Cribl UI after `make test`, open http://localhost:9000. Log in as `admin` with the `CRIBL_PASSWORD` value from `.env`. Go to **Processing → Packs → cc-jamf-protect-ocsf**, open a pipeline, and use the pack samples in **Data Preview**.
+
+The local Cribl container:
+- **Has no internet access.** It is only on a Docker `internal` network, so Cribl (including its AI features, telemetry and update checks) cannot send data out. A `socat` container (`cribl-port`) forwards `127.0.0.1:9000` on this computer to Cribl; it forwards only that port.
+- **Needs no first-login steps.** A fresh container starts with `admin`/`admin`, forces a password change, and shows a registration form. `scripts/cribl_after_start.sh` (run by `CRIBL_AFTER_START_CMD_1`) sets the `.env` password and registers the free licence with `CRIBL_REGISTRATION_EMAIL` through the local API. The registration form in the UI would send your name and email from the browser to Cribl; the API call stores the email only in the container. Running the script means accepting the Cribl free licence for this local container.
+- **Keeps nothing.** It has no volume. `make cribl-reset` starts it again from new; this also fixes a password changed by hand in the UI.
 
 ## How the pack works
 
