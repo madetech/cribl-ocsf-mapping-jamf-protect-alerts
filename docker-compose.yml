@@ -1,7 +1,13 @@
 # Local Cribl Stream single instance for the pack tests. Start with `make cribl-up`.
+# The admin password comes from CRIBL_PASSWORD in .env (copy .env.example).
 services:
   cribl:
     image: cribl/cribl:${CRIBL_VERSION:-4.21.0}
     container_name: cribl-jamf-ocsf-test
     ports:
       - "${CRIBL_PORT:-9000}:9000"
+    environment:
+      CRIBL_ADMIN_PASSWORD: ${CRIBL_PASSWORD:?Set CRIBL_PASSWORD in .env. Run make setup to create .env from .env.example.}
+      CRIBL_AFTER_START_CMD_1: bash /opt/cribl-local/set_admin_password.sh
+    volumes:
+      - ./scripts/cribl_set_admin_password.sh:/opt/cribl-local/set_admin_password.sh:ro

@@ -14,15 +14,16 @@ The pack has no sources, destinations or event breaking. Put it on a route that 
 Requirements: Docker, [uv](https://docs.astral.sh/uv/), `make`.
 
 ```sh
-make setup        # install the Python environment
+make setup        # install the Python environment and create .env from .env.example
 make test-static  # unit and static tests, no Docker
 make test         # start Cribl 4.21.0 in Docker, install the pack, run every test
 make pack         # write dist/cc-jamf-protect-ocsf-<version>.crbl
 make mapping-docs # write docs/mapping/<pipeline>.md, one mapping table per event type
 make cribl-down   # stop the Cribl container
+make cribl-reset  # recreate the Cribl container
 ```
 
-To see the pack in the Cribl UI after `make test`, open http://localhost:9000 (user `admin`, password `admin`). Go to **Processing → Packs → cc-jamf-protect-ocsf**, open a pipeline, and use the pack samples in **Data Preview**.
+To see the pack in the Cribl UI after `make test`, open http://localhost:9000. Log in as `admin` with the `CRIBL_PASSWORD` value from `.env`. A fresh Cribl container starts with `admin`/`admin`; `scripts/cribl_set_admin_password.sh` (run by `CRIBL_AFTER_START_CMD_1` in `docker-compose.yml`) sets the `.env` password through the API, so the UI does not ask for a new password. If the UI password was changed by hand, run `make cribl-reset`. Go to **Processing → Packs → cc-jamf-protect-ocsf**, open a pipeline, and use the pack samples in **Data Preview**.
 
 ## How the pack works
 

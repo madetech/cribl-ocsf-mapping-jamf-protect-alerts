@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# Wait until the local Cribl container returns HTTP 200 from /api/v1/health.
+# Wait until the local Cribl container is healthy and its admin password is set
+# (scripts/cribl_set_admin_password.sh writes the marker file).
 set -euo pipefail
 
-URL="${CRIBL_URL:-http://localhost:9000}/api/v1/health"
-for _ in $(seq 1 60); do
-  if curl -sf -o /dev/null "$URL"; then
-    echo "Cribl is healthy at $URL"
+CONTAINER="cribl-jamf-ocsf-test"
+for _ in $(seq 1 90); do
+  if docker exec "$CONTAINER" test -f /tmp/admin-password-set 2>/dev/null; then
+    echo "Cribl is ready at ${CRIBL_URL:-http://localhost:9000}"
     exit 0
   fi
   sleep 2
 done
-echo "ERROR: $URL did not return HTTP 200 after 120 seconds" >&2
+echo "ERROR: Cribl did not set the admin password after 180 seconds. Read: docker logs $CONTAINER" >&2
 exit 1

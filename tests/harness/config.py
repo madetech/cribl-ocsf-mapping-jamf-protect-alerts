@@ -15,6 +15,20 @@ OCSF_VERSION = "1.10.0"
 OCSF_PROFILES = frozenset({"host", "security_control"})
 OCSF_SCHEMA_FILE = REPO_ROOT / "reference" / "ocsf" / OCSF_VERSION / "detection_finding.json"
 
-CRIBL_URL = os.environ.get("CRIBL_URL", "http://localhost:9000")
-CRIBL_USERNAME = os.environ.get("CRIBL_USERNAME", "admin")
-CRIBL_PASSWORD = os.environ.get("CRIBL_PASSWORD", "admin")
+
+
+def _local_settings() -> dict[str, str]:
+    """KEY=VALUE lines from .env (see .env.example). Environment variables win over .env."""
+    path = REPO_ROOT / ".env"
+    if not path.exists():
+        return {}
+    pairs = (line.split("=", 1) for line in path.read_text().splitlines() if "=" in line and not line.startswith("#"))
+    return {key.strip(): value.strip() for key, value in pairs}
+
+
+_SETTINGS = {**_local_settings(), **os.environ}
+
+CRIBL_URL = _SETTINGS.get("CRIBL_URL", "http://localhost:9000")
+CRIBL_USERNAME = "admin"
+# None when neither the environment nor .env sets it. The Cribl gateway then fails with a clear message.
+CRIBL_PASSWORD = _SETTINGS.get("CRIBL_PASSWORD")

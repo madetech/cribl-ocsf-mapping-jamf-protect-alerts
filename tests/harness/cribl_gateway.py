@@ -15,7 +15,7 @@ class CriblError(Exception):
 
 
 class CriblGateway:
-    def __init__(self, base_url: str, username: str, password: str, timeout_seconds: float = 30):
+    def __init__(self, base_url: str, username: str, password: str | None, timeout_seconds: float = 30):
         self._api = f"{base_url.rstrip('/')}/api/v1"
         self._username = username
         self._password = password
@@ -33,6 +33,8 @@ class CriblGateway:
         raise CriblError(f"{self._api}/health did not return 200. Start Cribl with `make cribl-up`.")
 
     def log_in(self) -> None:
+        if not self._password:
+            raise CriblError("CRIBL_PASSWORD is not set. Run `make setup` to create .env from .env.example.")
         body = self._call("POST", "/auth/login", json={"username": self._username, "password": self._password})
         self._session.headers["Authorization"] = f"Bearer {body['token']}"
 
