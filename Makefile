@@ -9,7 +9,7 @@ export
 .PHONY: help setup sync-skills fetch-reference pack pack-samples mapping-docs cribl-up cribl-down cribl-reset test-unit test-static test
 
 help: ## Show the targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
+	@grep -h -E '^[a-z-]+:.*## ' Makefile | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
 
 setup: ## Install the Python environment with uv and create .env from .env.example
 	uv sync
@@ -30,7 +30,7 @@ pack-samples: ## Write the pack's Data Preview samples from tests/cases/
 mapping-docs: ## Write docs/mapping/<pipeline>.md mapping tables for review
 	uv run python scripts/render_mapping.py
 
-cribl-up: ## Start the local Cribl container and wait until the admin password from .env is set
+cribl-up: ## Start the local Cribl container and wait until it is set up (password, licence)
 	docker compose up -d
 	scripts/wait_for_cribl.sh
 
