@@ -2,12 +2,12 @@ id: default
 groups: {}
 comments: []
 routes:
-  - id: default
-    name: default
+  - id: jamf_protect_alerts
+    name: Jamf Protect alerts
     final: true
     disabled: false
-    pipeline: passthru
-    description: Placeholder until the dispatcher pipeline exists.
+    pipeline: jamf_protect_dispatch
+    description: Send every event to the dispatcher. The dispatcher lists the supported Jamf event types.
     clones: []
     enableOutputExpression: false
     outputExpression: null

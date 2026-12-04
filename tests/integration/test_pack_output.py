@@ -26,3 +26,11 @@ def test_pack_output_is_valid_ocsf(cribl_with_pack, case):
 
     errors = wiring.validate_ocsf_event().execute(output)["errors"]
     assert errors == [], "pack output is not valid OCSF:\n  " + describe_errors(errors)
+
+
+def test_an_alert_with_an_unsupported_event_type_passes_through_flagged(cribl_with_pack):
+    raw = (config.REPO_ROOT / "reference/jamfprotect/alerts/samples/GPClickEvent.json").read_text()
+
+    (output,) = cribl_with_pack.run_through_pack(config.PACK_ID, [{"_raw": raw}])
+
+    assert output == {"_raw": raw, "jamf_ocsf_unsupported": True}

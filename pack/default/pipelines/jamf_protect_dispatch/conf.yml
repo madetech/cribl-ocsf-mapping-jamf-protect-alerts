@@ -1,0 +1,56 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Entry point. Parses the Jamf Protect alert and chains to one pipeline per Jamf eventType.
+  Read this pipeline to see which event types the pack supports.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        Jamf Protect alert to OCSF 1.10.0.
+        1. Parse the alert JSON in _raw.
+        2. Remove the forwarding envelope {caid, certid, input, ...} if it is present.
+        3. Chain to the pipeline for the alert's eventType.
+        4. Flag alerts with an eventType that has no pipeline. These pass through unchanged.
+
+  - id: serde
+    filter: "true"
+    description: Parse the alert JSON in _raw into __parsed.
+    conf:
+      mode: extract
+      type: json
+      srcField: _raw
+      dstField: __parsed
+
+  - id: eval
+    filter: "true"
+    description: "Source fields: jamf = the alert, jamf_envelope = the forwarding envelope (only when present)."
+    conf:
+      add:
+        - name: jamf_envelope
+          value: "__parsed.input ? __parsed : undefined"
+        - name: jamf
+          value: "__parsed.input || __parsed"
+      remove: [__parsed]
+
+  # ---- One Chain per supported Jamf eventType ----
+
+  - id: chain
+    filter: "jamf.eventType == 'auth-mount'"
+    description: "auth-mount: Device Control mount check (for example a blocked USB storage device)."
+    conf:
+      processor: jamf_auth_mount_to_ocsf_2004
+
+  # ---- Unsupported eventType ----
+
+  - id: eval
+    filter: "!class_uid"
+    description: No pipeline matched. Pass the original event through with a flag.
+    conf:
+      add:
+        - name: jamf_ocsf_unsupported
+          value: "true"
+      remove: [jamf, jamf_envelope]

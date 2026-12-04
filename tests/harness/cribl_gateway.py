@@ -76,6 +76,11 @@ class CriblGateway:
             )
         finally:
             self._call("DELETE", f"/system/samples/{sample['id']}")
+        # A function that fails to load or throws does not stop the preview: the event passes the
+        # function unchanged and the error is only in stderr. Treat every error line as a failure.
+        errors = _error_lines(body.get("stderr", ""))
+        if errors:
+            raise CriblError("Cribl reported pipeline errors:\n  " + "\n  ".join(errors))
         return [_without_internal_fields(event) for event in body["items"]]
 
     def _installed_pack_ids(self) -> set[str]:
@@ -89,6 +94,20 @@ class CriblGateway:
             return response.json()
         except json.JSONDecodeError as error:
             raise CriblError(f"{method} {path} did not return JSON: {response.text[:500]}") from error
+
+
+def _error_lines(stderr: str) -> list[str]:
+    lines = []
+    for line in stderr.splitlines():
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if entry.get("level") == "error":
+            error = entry.get("error", {})
+            detail = error.get("message", "") if isinstance(error, dict) else str(error)
+            lines.append(f"{entry.get('channel')}: {entry.get('message')}: {detail}")
+    return lines
 
 
 def _without_internal_fields(event: dict) -> dict:

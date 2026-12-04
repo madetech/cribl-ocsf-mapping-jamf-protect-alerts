@@ -1,0 +1,158 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  OCSF Detection Finding (2004) fields that are the same for every Jamf Protect alert type.
+  Reads jamf, jamf_envelope and __jamf. Each Eval sets one OCSF object.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        Fields common to every Jamf Protect alert. Each Eval function below sets one OCSF object.
+        The event pipeline (for example jamf_auth_mount_to_ocsf_2004) chains here first, then adds
+        the fields for its event type.
+
+  - id: chain
+    filter: "true"
+    description: Select the source records into __jamf.
+    conf:
+      processor: jamf_common_select_records
+
+  - id: eval
+    filter: "true"
+    description: "Class: Detection Finding (2004), activity Create (1), status New (1)."
+    conf:
+      add:
+        - name: class_uid
+          value: "2004"
+        - name: class_name
+          value: "'Detection Finding'"
+        - name: category_uid
+          value: "2"
+        - name: category_name
+          value: "'Findings'"
+        - name: activity_id
+          value: "1"
+        - name: activity_name
+          value: "'Create'"
+        - name: type_uid
+          value: "class_uid * 100 + activity_id"
+        - name: type_name
+          value: "class_name + ': ' + activity_name"
+        - name: status_id
+          value: "1"
+        - name: status
+          value: "'New'"
+
+  - id: eval
+    filter: "true"
+    description: "Time and severity. Jamf timestamps are epoch seconds; OCSF uses epoch milliseconds."
+    conf:
+      add:
+        - name: time
+          value: "jamf.match.event.timestamp * 1000"
+        - name: severity_id
+          value: "({0: 1, 1: 2, 2: 3, 3: 4})[jamf.match.severity] || 0"
+        - name: severity
+          value: "({0: 'Informational', 1: 'Low', 2: 'Medium', 3: 'High'})[jamf.match.severity] || 'Unknown'"
+
+  - id: eval
+    filter: "true"
+    description: "Action and disposition (security_control profile): Prevented gives Denied/Blocked, otherwise Observed/Detected."
+    conf:
+      add:
+        - name: action_id
+          value: "__jamf.prevented ? 2 : 3"
+        - name: action
+          value: "__jamf.prevented ? 'Denied' : 'Observed'"
+        - name: disposition_id
+          value: "__jamf.prevented ? 2 : 15"
+        - name: disposition
+          value: "__jamf.prevented ? 'Blocked' : 'Detected'"
+        - name: message
+          value: "__jamf.display_message || __jamf.last_fact.human"
+
+  - id: eval
+    filter: "true"
+    description: "metadata: OCSF version and profiles, Jamf product, event and log identifiers."
+    conf:
+      add:
+        - name: metadata
+          value: "{}"
+        - name: metadata.version
+          value: "'1.10.0'"
+        - name: metadata.profiles
+          value: "['security_control']"
+        - name: metadata.uid
+          value: "jamf.match.event.uuid"
+        - name: metadata.logged_time
+          value: "jamf_envelope ? jamf_envelope.timestamp : undefined"
+        - name: metadata.product
+          value: "({vendor_name: 'Jamf', name: 'Jamf Protect', version: jamf.host.protectVersion})"
+
+  - id: eval
+    filter: "true"
+    description: "finding_info: the Jamf alert, titled by the last analytic in match.facts."
+    conf:
+      add:
+        - name: finding_info
+          value: "{}"
+        - name: finding_info.uid
+          value: "jamf.match.uuid"
+        - name: finding_info.title
+          value: "__jamf.last_fact.name"
+        - name: finding_info.desc
+          value: "__jamf.last_fact.human"
+        - name: finding_info.types
+          value: "[jamf.eventType].concat(jamf.match.tags || [])"
+        - name: finding_info.analytic
+          value: >-
+            ({uid: __jamf.last_fact.uuid, name: __jamf.last_fact.name, type_id: 1, type: 'Rule',
+            version: String(__jamf.last_fact.version)})
+
+  - id: eval
+    filter: "true"
+    description: "device: the Mac that raised the alert (jamf.host)."
+    conf:
+      add:
+        - name: device
+          value: "{}"
+        - name: device.hostname
+          value: "jamf.host.hostname"
+        - name: device.ip
+          value: "(jamf.host.ips || [])[0]"
+        - name: device.type_id
+          value: "0"
+        - name: device.type
+          value: "'Unknown'"
+        - name: device.uid
+          value: "jamf.host.provisioningUDID"
+        - name: device.uid_alt
+          value: "jamf.host.serial"
+        - name: device.hw_info
+          value: "({serial_number: jamf.host.serial})"
+        - name: device.os
+          value: "({name: 'macOS', type_id: 300, type: 'macOS', version: jamf.host.os})"
+
+  - id: eval
+    filter: "true"
+    description: "observables: device hostname and IP. Event pipelines add their own observables after these."
+    conf:
+      add:
+        - name: observables
+          value: >-
+            [{name: 'device.hostname', type_id: 1, type: 'Hostname', value: device.hostname},
+            {name: 'device.ip', type_id: 2, type: 'IP Address', value: device.ip}]
+
+  - id: eval
+    filter: "jamf_envelope || jamf.host.planId"
+    description: "unmapped: forwarding envelope fields and host.planId. Only when present."
+    conf:
+      add:
+        - name: unmapped
+          value: >-
+            ({caid: (jamf_envelope || {}).caid, certid: (jamf_envelope || {}).certid,
+            queue: (jamf_envelope || {}).queue, topicType: (jamf_envelope || {}).topicType,
+            planId: jamf.host.planId, context_hd: __jamf.claims.hd, context_clientid: __jamf.claims.clientid})

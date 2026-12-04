@@ -140,7 +140,14 @@ When starting any long-running background job — a subagent, a background shell
 
 - `pack/` holds exactly what ships in the `.crbl`. Nothing else goes in `pack/`.
 - Pack logic is Cribl YAML. `pack/default/pipelines/route.yml` sends every event to the `jamf_protect_dispatch` pipeline. The dispatcher has one Chain per Jamf `eventType` to a pipeline named `jamf_<eventType>_to_ocsf_<class_uid>`.
-- Do not use Cribl Code functions. Use Eval functions, one Eval per OCSF object, each with a description. Use object literals for small enums. Use a CSV lookup only for tables that users must edit.
+- Set OCSF fields only with Eval functions: one Eval per OCSF object, each with a description. Use object literals for small enums. Use a CSV lookup only for tables that users must edit.
+- The only Code function is in `jamf_common_select_records`. It selects source records from arrays into `__jamf`, because Eval cannot search arrays. It sets no OCSF fields.
+- Cribl 4.21 expression limits (the static tests in `tests/static/test_pack_structure.py` check them):
+  - Eval rejects `=>`, `?.`, `??` and spread `...`. Code accepts `=>` but rejects `?.` and `??`. Code cannot use the name `process`.
+  - In Eval, `map[field]` with a bare field name gives `undefined`. Use a dotted path: `map[jamf.match.severity]`.
+  - A dotted Eval name such as `device.hostname` needs its parent: set `device` to `{}` in an earlier row.
+  - An expression that gives `undefined` leaves the field out of the output. `null` stays in the output.
+  - A function that fails to load does not stop the event. The harness fails the test on every `level: error` line in the preview `stderr`.
 - Target OCSF 1.10.0. Alerts map to Detection Finding (2004).
 - Tooling is Python 3, uv and pytest. Use `make` targets as the entry points. Do not add npm packages.
 - Golden cases live in `tests/cases/<eventType>/<case>/input.json` and `expected.json`. The pack output must equal `expected.json` exactly. `expected.json` must be valid OCSF.

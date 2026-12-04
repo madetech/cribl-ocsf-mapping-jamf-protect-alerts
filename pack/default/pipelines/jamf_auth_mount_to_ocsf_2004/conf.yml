@@ -1,0 +1,144 @@
+output: default
+streamtags: [jamf, ocsf]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect auth-mount alert to OCSF Detection Finding (2004).
+  Golden cases: tests/cases/auth-mount/.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        auth-mount: the macOS Endpoint Security mount check matched a Jamf analytic. In the known
+        cases a Device Control policy stopped a USB storage device from mounting.
+        Jamf sample: reference/jamfprotect/alerts/samples/auth-mount.json
+        Mapping rules: tests/cases/auth-mount/README.md
+
+        1. Chain to jamf_common_detection_finding for the fields every alert has.
+        2. Add the USB device as a resource (only when match.event.device is present).
+        3. Add the mounting process, its binary and the mount details as evidence.
+        4. Chain to jamf_common_finalise.
+
+  - id: chain
+    filter: "true"
+    description: Fields common to every Jamf Protect alert.
+    conf:
+      processor: jamf_common_detection_finding
+
+  - id: eval
+    filter: "jamf.match.event.device"
+    description: "resources: the storage device from match.event.device."
+    conf:
+      add:
+        - name: __device
+          value: "jamf.match.event.device"
+        - name: resources
+          value: >-
+            [{name: __device.volumeName, type: 'USB Storage',
+            uid: String(__device.serialNumber).replace(/[\x00-\x1f]/g, ''),
+            data: {vendor_name: __device.vendorName, vendor_id: __device.vendorId,
+            product_name: __device.productName, product_id: __device.productId,
+            protocol: __device.protocol, bsd_name: __device.bsdName, volume_kind: __device.volumeKind,
+            size_bytes: __device.size, is_encrypted: __device.isEncrypted, is_removable: __device.isRemovable}}]
+
+  - id: eval
+    filter: "true"
+    description: "evidences[0].process: the mounting process (__jamf.process) and its user and group."
+    conf:
+      add:
+        - name: __evidence
+          value: "{}"
+        - name: __evidence.process
+          value: "{}"
+        - name: __evidence.process.uid
+          value: "__jamf.process.uuid"
+        - name: __evidence.process.pid
+          value: "__jamf.process.pid"
+        - name: __evidence.process.name
+          value: "__jamf.process.name"
+        - name: __evidence.process.cmd_line
+          value: "(__jamf.process.args || []).length ? __jamf.process.args.join(' ') : undefined"
+        - name: __evidence.process.created_time
+          value: "__jamf.process.startTimestamp * 1000"
+        - name: __evidence.process.parent_process
+          value: "({pid: __jamf.process.ppid})"
+        - name: __evidence.process.user
+          value: >-
+            __jamf.user ? {name: __jamf.user.name || undefined, uid: String(__jamf.user.uid),
+            groups: __jamf.group ? [{name: __jamf.group.name || undefined, uid: String(__jamf.group.gid)}] : undefined}
+            : undefined
+
+  - id: eval
+    filter: "__jamf.binary"
+    description: "evidences[0].process.file: the process binary (__jamf.binary). Jamf file times are epoch seconds."
+    conf:
+      add:
+        - name: __evidence.process.file
+          value: "{}"
+        - name: __evidence.process.file.name
+          value: "__jamf.binary.path.split('/').pop()"
+        - name: __evidence.process.file.path
+          value: "__jamf.binary.path"
+        - name: __evidence.process.file.type_id
+          value: "1"
+        - name: __evidence.process.file.type
+          value: "'Regular File'"
+        - name: __evidence.process.file.size
+          value: "__jamf.binary.size"
+        - name: __evidence.process.file.created_time
+          value: "__jamf.binary.created * 1000"
+        - name: __evidence.process.file.modified_time
+          value: "__jamf.binary.modified * 1000"
+        - name: __evidence.process.file.accessed_time
+          value: "__jamf.binary.accessed * 1000"
+        - name: __evidence.process.file.hashes
+          value: >-
+            [{algorithm_id: 2, algorithm: 'SHA-1', value: __jamf.binary.sha1hex},
+            {algorithm_id: 3, algorithm: 'SHA-256', value: __jamf.binary.sha256hex}]
+        - name: __evidence.process.file.signatures
+          value: >-
+            [__jamf.binary.signingInfo.status === 0
+            ? {algorithm_id: 0, algorithm: 'Unknown', state_id: 1, state: 'Valid'}
+            : {algorithm_id: 0, algorithm: 'Unknown', state_id: 99, state: __jamf.binary.signingInfo.statusMessage}]
+
+  - id: eval
+    filter: "true"
+    description: "evidences[0].data: mount details, the analytics that matched, and the process code signature."
+    conf:
+      add:
+        - name: __evidence.data
+          value: "{}"
+        - name: __evidence.data.mount_from
+          value: "jamf.match.event.mntFromName"
+        - name: __evidence.data.mount_on
+          value: "jamf.match.event.mntOnName"
+        - name: __evidence.data.fs_type
+          value: "jamf.match.event.fsTypeName"
+        - name: __evidence.data.is_read_only
+          value: "jamf.match.event.isReadOnly"
+        - name: __evidence.data.facts
+          value: "__jamf.fact_names"
+        - name: __evidence.data.signing_info
+          value: >-
+            __jamf.process.signingInfo ? {appid: __jamf.process.signingInfo.appid,
+            cdhash: __jamf.process.signingInfo.cdhash, authorities: __jamf.process.signingInfo.authorities}
+            : undefined
+        - name: evidences
+          value: "[__evidence]"
+
+  - id: eval
+    filter: "__jamf.binary"
+    description: "observables: add the SHA-256 of the process binary."
+    conf:
+      add:
+        - name: observables
+          value: >-
+            observables.concat([{name: 'evidences.process.file.hashes.value', type_id: 8, type: 'Hash',
+            value: __jamf.binary.sha256hex}])
+
+  - id: chain
+    filter: "true"
+    description: Remove the source and working fields.
+    conf:
+      processor: jamf_common_finalise
