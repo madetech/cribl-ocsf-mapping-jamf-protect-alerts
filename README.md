@@ -7,6 +7,7 @@ The pack has no sources, destinations or event breaking. Put it on a route that 
 | Jamf `eventType` | OCSF class | Pipeline | Status |
 |---|---|---|---|
 | `auth-mount` | Detection Finding (2004) | `jamf_auth_mount_to_ocsf_2004` | Supported |
+| `GPProcessEvent` | Detection Finding (2004) | `jamf_gp_process_event_to_ocsf_2004` | Supported |
 | Other types | — | — | Pass through unchanged with `jamf_ocsf_unsupported: true` |
 
 ## Quick start
@@ -29,18 +30,22 @@ To see the pack in the Cribl UI after `make test`, open http://localhost:9000. L
 
 ```
 route.yml ──► jamf_protect_dispatch            parse _raw, remove the forwarding envelope
-                 │ Chain when eventType == 'auth-mount'
+                 │ Chain when eventType == 'auth-mount'       ─► jamf_auth_mount_to_ocsf_2004
+                 │ Chain when eventType == 'GPProcessEvent'   ─► jamf_gp_process_event_to_ocsf_2004
                  ▼
-              jamf_auth_mount_to_ocsf_2004
+              jamf_<eventType>_to_ocsf_2004
                  ├─ Chain ► jamf_common_detection_finding   fields every alert has
-                 │            └─ Chain ► jamf_common_select_records   select process, binary, user, actions, facts
-                 ├─ Eval: resources (USB device), evidences (process, file, mount), observables
+                 │            ├─ Chain ► jamf_common_select_records   select process, parent, binaries, users, actions, facts
+                 │            └─ Chain ► jamf_common_mitre_attack     finding_info.attacks from ATT&CK tags
+                 ├─ Chain ► jamf_common_process_evidence    evidences[0].process with parent, hash observables
+                 ├─ Eval: event-specific fields (auth-mount: USB device resource, mount details)
                  └─ Chain ► jamf_common_finalise            remove source and working fields
 ```
 
 - `jamf_protect_dispatch` is the list of supported event types. It has one Chain function per Jamf `eventType`.
 - Each Eval function sets one OCSF object and has a description. The field name is the OCSF field and the value is the Jamf source expression.
-- `jamf_common_select_records` has the only Code function. Eval cannot search arrays, so this function selects records (for example, the process with `uuid == match.event.process`) into `__jamf`. It sets no OCSF fields.
+- Eval cannot search or loop over arrays, so two pipelines have one Code function each. `jamf_common_select_records` selects records (for example, the process with `pid == match.event.pid`) into `__jamf`. `jamf_common_mitre_attack` joins the ATT&CK tags to the ATT&CK table. Neither sets OCSF fields; Eval rows do.
+- The MITRE ATT&CK table (v18.1) is the pack global variable `mitre_attack_enterprise` in `pack/default/vars.yml`, one line per technique ID.
 - The mapping rules for each event type are in `tests/cases/<eventType>/README.md`.
 
 ## How to review a mapping
@@ -77,7 +82,7 @@ Read the Cribl expression limits in [CLAUDE.md](CLAUDE.md) (section "Stack rules
 |---|---|
 | `pack/` | The pack. Only these files go into the `.crbl`. |
 | `tests/` | Test harness (`harness/`), golden cases (`cases/`), unit, static and integration tests. |
-| `reference/` | Pinned inputs: Jamf alert samples and schemas, OCSF schema. Only `make fetch-reference` changes them. |
+| `reference/` | Pinned inputs: Jamf alert samples and schemas, OCSF schema, ATT&CK source notes. Only `make fetch-reference` changes them (and `pack/default/vars.yml`). |
 | `scripts/` | Build, sync and render scripts. |
 | `.claude/skills/` | Claude Code skills. Only `make sync-skills` changes the upstream files. |
 
@@ -88,3 +93,4 @@ Read the Cribl expression limits in [CLAUDE.md](CLAUDE.md) (section "Stack rules
 | Cribl Stream (tests) | `cribl/cribl:4.21.0` (`CRIBL_VERSION` in `docker-compose.yml`) |
 | OCSF | 1.10.0, profiles `host`, `security_control` |
 | Jamf samples | `jamf/jamfprotect` @ `999823472492` |
+| MITRE ATT&CK Enterprise | v18.1 (`mitre-attack/attack-stix-data` @ `7ad8a86f41ed`) |

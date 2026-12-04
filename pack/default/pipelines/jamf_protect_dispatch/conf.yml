@@ -44,6 +44,12 @@ functions:
     conf:
       processor: jamf_auth_mount_to_ocsf_2004
 
+  - id: chain
+    filter: "jamf.eventType == 'GPProcessEvent'"
+    description: "GPProcessEvent: a process event matched an analytic (for example launchctl unloading a service)."
+    conf:
+      processor: jamf_gp_process_event_to_ocsf_2004
+
   # ---- Unsupported eventType ----
 
   - id: eval

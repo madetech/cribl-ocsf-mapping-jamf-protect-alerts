@@ -4,7 +4,8 @@
 
 This pack maps Jamf Protect alerts to OCSF 1.10.0 Detection Finding (2004).
 
-- Supported Jamf `eventType` values: `auth-mount`.
+- Supported Jamf `eventType` values: `auth-mount`, `GPProcessEvent`.
+- MITRE ATT&CK IDs in the alert tags become `finding_info.attacks` (ATT&CK Enterprise v18.1).
 - Alerts with another `eventType` pass through unchanged with `jamf_ocsf_unsupported: true`.
 - The pack accepts the alert JSON with or without the Jamf forwarding envelope (`{caid, certid, input, ...}`).
 - The pack has no sources, destinations or event breaking.
@@ -21,6 +22,14 @@ The output event contains only OCSF fields. `_time` is set from the OCSF `time`.
 
 ## Release notes
 
+### Version 0.2.0 - 2026-12-04
+
+- `GPProcessEvent` alerts to Detection Finding (2004).
+- `finding_info.attacks` from MITRE ATT&CK IDs in the alert tags.
+- Full parent process in `evidences[0].process.parent_process` when the parent is in the alert.
+- Alerts without a `Prevented` action: action Allowed, disposition Logged.
+- `finding_info.types` tags in alphabetical order. `time` rounded down to whole milliseconds.
+
 ### Version 0.1.0 - 2026-12-04
 
 - First version: `auth-mount` alerts to Detection Finding (2004).
@@ -32,3 +41,5 @@ See the source repository README for the test suite and the steps to add an even
 ## License
 
 MIT. See LICENSE.
+
+MITRE ATT&CK® data in `default/vars.yml`: © The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.
