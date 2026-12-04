@@ -1,0 +1,233 @@
+{
+  "activity_id": 1,
+  "activity_name": "Create",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1704100000767,
+  "severity_id": 2,
+  "severity": "Low",
+  "status_id": 1,
+  "status": "New",
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 17,
+  "disposition": "Logged",
+  "message": "launchctl unload or bootout stopped a service.",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "A1111111-2222-4333-8444-555555555555",
+    "logged_time": 1704100000849,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2"
+    }
+  },
+  "finding_info": {
+    "uid": "C3333333-4444-4555-8666-777777777777",
+    "title": "Lockdown - Service Unloaded via launchctl",
+    "desc": "launchctl unload or bootout stopped a service.",
+    "types": [
+      "GPProcessEvent",
+      "Lockdown",
+      "T1562.001"
+    ],
+    "analytic": {
+      "uid": "B2222222-3333-4444-8555-666666666666",
+      "name": "Lockdown - Service Unloaded via launchctl",
+      "type_id": 1,
+      "type": "Rule",
+      "version": "0"
+    },
+    "attacks": [
+      {
+        "tactic": {
+          "uid": "TA0005",
+          "name": "Defense Evasion"
+        },
+        "technique": {
+          "uid": "T1562",
+          "name": "Impair Defenses"
+        },
+        "sub_technique": {
+          "uid": "T1562.001",
+          "name": "Disable or Modify Tools"
+        }
+      }
+    ]
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "evidences": [
+    {
+      "process": {
+        "uid": "D4444444-5555-4666-8777-888888888888",
+        "pid": 4654,
+        "name": "launchctl",
+        "cmd_line": "/bin/launchctl unload -w /System/Library/LaunchDaemons/com.apple.smbd.plist",
+        "created_time": 1704100000000,
+        "user": {
+          "name": "root",
+          "uid": "0",
+          "groups": [
+            {
+              "name": "wheel",
+              "uid": "0"
+            }
+          ]
+        },
+        "file": {
+          "name": "launchctl",
+          "path": "/bin/launchctl",
+          "type_id": 1,
+          "type": "Regular File",
+          "size": 363488,
+          "created_time": 1700000000000,
+          "modified_time": 1700000000000,
+          "accessed_time": 1700000000000,
+          "hashes": [
+            {
+              "algorithm_id": 2,
+              "algorithm": "SHA-1",
+              "value": "82f4131bb38f764a1f44110f10f4dfdc1c60d9bb"
+            },
+            {
+              "algorithm_id": 3,
+              "algorithm": "SHA-256",
+              "value": "75366a423ec567808b7d0a0ff41c533f28572ee68aa50c31d7f9351489baffe4"
+            }
+          ],
+          "signatures": [
+            {
+              "algorithm_id": 0,
+              "algorithm": "Unknown",
+              "state_id": 1,
+              "state": "Valid"
+            }
+          ]
+        },
+        "parent_process": {
+          "uid": "E5555555-6666-4777-8888-999999999999",
+          "pid": 4644,
+          "name": "smb-sync-preferences",
+          "cmd_line": "/usr/libexec/smb-sync-preferences",
+          "created_time": 1704100000000,
+          "user": {
+            "name": "root",
+            "uid": "0",
+            "groups": [
+              {
+                "name": "wheel",
+                "uid": "0"
+              }
+            ]
+          },
+          "file": {
+            "name": "smb-sync-preferences",
+            "path": "/usr/libexec/smb-sync-preferences",
+            "type_id": 1,
+            "type": "Regular File",
+            "size": 141632,
+            "created_time": 1700000000000,
+            "modified_time": 1700000000000,
+            "accessed_time": 1700000000000,
+            "hashes": [
+              {
+                "algorithm_id": 2,
+                "algorithm": "SHA-1",
+                "value": "0cbb81cf37cdcdb209b2ec5572daf6f780ddf648"
+              },
+              {
+                "algorithm_id": 3,
+                "algorithm": "SHA-256",
+                "value": "4b6c892f55627f002081c3ea3c4d7237990a54674d482f6c09c4d4b0d31741ca"
+              }
+            ],
+            "signatures": [
+              {
+                "algorithm_id": 0,
+                "algorithm": "Unknown",
+                "state_id": 1,
+                "state": "Valid"
+              }
+            ]
+          }
+        }
+      },
+      "data": {
+        "custom_analytic": true,
+        "exit_code": 0,
+        "event_type": 1,
+        "event_sub_type": 7,
+        "parent_ppid": 1,
+        "signing_info": {
+          "appid": "com.apple.xpc.launchctl",
+          "cdhash": "YRTznL+euy76tq5U3JTm9fmZrQA=",
+          "authorities": [
+            "macOS Software Signing",
+            "Apple Code Signing Certification Authority",
+            "Apple Root CA"
+          ]
+        }
+      }
+    }
+  ],
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-002"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.20"
+    },
+    {
+      "name": "evidences.process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "75366a423ec567808b7d0a0ff41c533f28572ee68aa50c31d7f9351489baffe4"
+    },
+    {
+      "name": "evidences.process.parent_process.file.hashes.value",
+      "type_id": 8,
+      "type": "Hash",
+      "value": "4b6c892f55627f002081c3ea3c4d7237990a54674d482f6c09c4d4b0d31741ca"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "topicType": "alert",
+    "topic": "jpt-iot/example-tenant.protect/2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c/batchable_alert",
+    "region": "us-east-1",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA"
+  }
+}
