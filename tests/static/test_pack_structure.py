@@ -88,3 +88,13 @@ def test_no_function_uses_c_lookup():
     users = [f.label for f in FUNCTIONS if "C.Lookup" in str(f.conf) or "C.Lookup" in f.filter]
 
     assert users == []
+
+
+def test_no_function_sets_final():
+    # A function with final: true sets __final on the event. That stops every remaining function in
+    # every pipeline the event is in: the rest of the pack, and the rest of a customer pipeline that
+    # chains into the pack. The pack output stays correct, so no golden case would show the damage.
+    # route.yml final: true is allowed; it only ends the pack's own route table.
+    finals = [f.label for f in FUNCTIONS if f.final]
+
+    assert finals == []

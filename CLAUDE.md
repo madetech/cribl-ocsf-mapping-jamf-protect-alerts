@@ -149,6 +149,7 @@ When starting any long-running background job — a subagent, a background shell
   - A dotted Eval name such as `device.hostname` needs its parent: set `device` to `{}` in an earlier row.
   - An expression that gives `undefined` leaves the field out of the output. `null` stays in the output.
   - Any `C.Lookup()` call makes every Data Preview wait for its full timeout (about 10 seconds). Use `C.vars` or the Lookup function.
+  - Do not set `final: true` on any function. It sets `__final` on the event and stops every remaining function in every pipeline, including a customer pipeline that chains into the pack. Only `route.yml` may use `final`.
   - A function that fails to load does not stop the event. The harness fails the test on every `level: error` line in the preview `stderr`.
 - Target OCSF 1.10.0. Alerts map to Detection Finding (2004).
 - Tooling is Python 3, uv and pytest. Use `make` targets as the entry points. Do not add npm packages.

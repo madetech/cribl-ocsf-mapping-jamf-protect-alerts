@@ -13,6 +13,7 @@ class PipelineFunction:
     function_id: str
     filter: str
     description: str
+    final: bool
     conf: dict
 
     @property
@@ -43,6 +44,7 @@ class PackConfigGateway:
                         function_id=function["id"],
                         filter=str(function.get("filter", "true")),
                         description=function.get("description", ""),
+                        final=bool(function.get("final", False)),
                         conf=function.get("conf", {}),
                     )
                 )
