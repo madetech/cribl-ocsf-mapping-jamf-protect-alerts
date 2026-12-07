@@ -1,0 +1,73 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect Telemetry V2 tcc-modify event to OCSF Device Config State Change (5019), activity Log (1).
+  Golden cases: tests/cases/telemetry-v2/tcc-modify/. Mapping rules: tests/cases/telemetry-v2/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        tcc-modify: a privacy (TCC) permission was created, changed or deleted (Endpoint Security tcc_modify).
+        Mapping rules: tests/cases/telemetry-v2/README.md (synthetic input).
+
+  - id: eval
+    filter: "true"
+    description: "Class: Device Config State Change (5019), activity Log (1)."
+    conf:
+      add:
+        - name: class_uid
+          value: "5019"
+        - name: class_name
+          value: "'Device Config State Change'"
+        - name: category_uid
+          value: "5"
+        - name: category_name
+          value: "'Discovery'"
+        - name: activity_id
+          value: "1"
+        - name: activity_name
+          value: "'Log'"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every Telemetry V2 event: type, time, metadata, device, unmapped."
+    conf:
+      processor: jamf_tv2_common_base
+
+  - id: eval
+    filter: "true"
+    description: "Actor source: the process that changed the permission (instigator), else the message process."
+    conf:
+      add:
+        - name: __actor_src
+          value: "jamf.event.tcc_modify.instigator"
+
+  - id: chain
+    filter: "true"
+    description: "actor: the process that caused the event, with its user and thread."
+    conf:
+      processor: jamf_tv2_common_actor
+
+  - id: eval
+    filter: "true"
+    description: "message and the TCC change (service, identity, right, reason)."
+    conf:
+      add:
+        - name: message
+          value: >-
+            'TCC ' + ({0: 'unknown change', 1: 'created', 2: 'modified', 3: 'deleted'})[jamf.event.tcc_modify.update_type] + ': '
+            + jamf.event.tcc_modify.service + ' ' + ({0: 'denied', 1: 'unknown', 2: 'allowed', 3: 'limited', 4: 'add/modify added', 5: 'session pid', 6: 'learn more'})[jamf.event.tcc_modify.right]
+            + ' for ' + jamf.event.tcc_modify.identity
+        - name: unmapped.tcc
+          value: >-
+            ({service: jamf.event.tcc_modify.service, identity: jamf.event.tcc_modify.identity, identity_type: jamf.event.tcc_modify.identity_type,
+            update_type: jamf.event.tcc_modify.update_type, right: jamf.event.tcc_modify.right, reason: jamf.event.tcc_modify.reason})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_tv2_common_finalise

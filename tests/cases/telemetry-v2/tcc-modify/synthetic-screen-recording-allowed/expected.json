@@ -1,0 +1,116 @@
+{
+  "class_uid": 5019,
+  "class_name": "Device Config State Change",
+  "category_uid": 5,
+  "category_name": "Discovery",
+  "activity_id": 1,
+  "activity_name": "Log",
+  "type_uid": 501901,
+  "type_name": "Device Config State Change: Log",
+  "time": 1704122100500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000815",
+    "event_code": "tcc-modify",
+    "logged_time": 1704122100900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 147,
+    "tcc": {
+      "service": "kTCCServiceScreenCapture",
+      "identity": "com.example.remoteassist",
+      "identity_type": 0,
+      "update_type": 1,
+      "right": 2,
+      "reason": 2
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 5240,
+      "uid": "5E000000-0000-4000-8000-000000005240",
+      "path": "/System/Applications/System Settings.app/Contents/MacOS/System Settings",
+      "name": "System Settings",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.systempreferences",
+        "cdhash": "2811a3526b4be4986c7174bb5cb046c89d8b0484",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "System Settings",
+        "path": "/System/Applications/System Settings.app/Contents/MacOS/System Settings",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "614e10da20246d2555a0e70613d11c62ed3a198c"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "ff16b14c3e4f91982625562901c4597a45a224a0f5e8863dda9f3a94021ee25e"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 1,
+        "uid": "5E000000-0000-4000-8000-000000000001",
+        "path": "/sbin/launchd",
+        "name": "launchd",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 50015
+    },
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    }
+  },
+  "message": "TCC created: kTCCServiceScreenCapture allowed for com.example.remoteassist"
+}

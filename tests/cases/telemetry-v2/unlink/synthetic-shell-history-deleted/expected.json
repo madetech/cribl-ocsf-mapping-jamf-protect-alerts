@@ -1,0 +1,115 @@
+{
+  "class_uid": 1001,
+  "class_name": "File System Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 4,
+  "activity_name": "Delete",
+  "type_uid": 100104,
+  "type_name": "File System Activity: Delete",
+  "time": 1704121560500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000806",
+    "event_code": "unlink",
+    "logged_time": 1704121560900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 32
+  },
+  "actor": {
+    "process": {
+      "pid": 5130,
+      "uid": "5E000000-0000-4000-8000-000000005130",
+      "path": "/bin/rm",
+      "name": "rm",
+      "cmd_line": "rm /Users/testuser/.zsh_history",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.rm",
+        "cdhash": "90f826bafebe8701983127fa2299e4a68c53b943",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "rm",
+        "path": "/bin/rm",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "d3db4b698443344f511b984f42026989508dc6e3"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "1f49754912c88d61c91e2bbaf1d240f0d4df1bb89eba2fcc8b50abe1e383bfcf"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 5110,
+        "uid": "5E000000-0000-4000-8000-000000005110",
+        "path": "/bin/zsh",
+        "name": "zsh",
+        "user": {
+          "name": "testuser",
+          "uid": "501"
+        }
+      },
+      "tid": 50006
+    },
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    }
+  },
+  "file": {
+    "name": ".zsh_history",
+    "path": "/Users/testuser/.zsh_history",
+    "parent_folder": "/Users/testuser",
+    "type_id": 1,
+    "type": "Regular File"
+  }
+}

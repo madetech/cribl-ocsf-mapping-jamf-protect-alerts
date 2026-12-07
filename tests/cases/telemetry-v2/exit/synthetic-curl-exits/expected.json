@@ -1,0 +1,155 @@
+{
+  "class_uid": 1007,
+  "class_name": "Process Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 2,
+  "activity_name": "Terminate",
+  "type_uid": 100702,
+  "type_name": "Process Activity: Terminate",
+  "time": 1704121320500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000802",
+    "event_code": "exit",
+    "logged_time": 1704121320900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 15
+  },
+  "actor": {
+    "process": {
+      "pid": 5120,
+      "uid": "5E000000-0000-4000-8000-000000005120",
+      "path": "/usr/bin/curl",
+      "name": "curl",
+      "cmd_line": "curl -sO https://downloads.example.net/tool.zip",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.curl",
+        "cdhash": "5c979b3b8943ab3485645a895efbafce516fcf5f",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "curl",
+        "path": "/usr/bin/curl",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "995433709ddfbd5fa9869eeb3c2ca3ece83da28f"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "cb1948c6e139ea39473bc24938d401994bc305e433f9d6328ee033f4b2b629f8"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 5110,
+        "uid": "5E000000-0000-4000-8000-000000005110",
+        "path": "/bin/zsh",
+        "name": "zsh",
+        "user": {
+          "name": "testuser",
+          "uid": "501"
+        }
+      },
+      "tid": 50002
+    },
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    }
+  },
+  "process": {
+    "pid": 5120,
+    "uid": "5E000000-0000-4000-8000-000000005120",
+    "path": "/usr/bin/curl",
+    "name": "curl",
+    "cmd_line": "curl -sO https://downloads.example.net/tool.zip",
+    "created_time": 1704121200001,
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    },
+    "xattributes": {
+      "signing_id": "com.apple.curl",
+      "cdhash": "5c979b3b8943ab3485645a895efbafce516fcf5f",
+      "is_platform_binary": true
+    },
+    "file": {
+      "name": "curl",
+      "path": "/usr/bin/curl",
+      "type_id": 1,
+      "type": "Regular File",
+      "size": 232784,
+      "hashes": [
+        {
+          "algorithm_id": 2,
+          "algorithm": "SHA-1",
+          "value": "995433709ddfbd5fa9869eeb3c2ca3ece83da28f"
+        },
+        {
+          "algorithm_id": 3,
+          "algorithm": "SHA-256",
+          "value": "cb1948c6e139ea39473bc24938d401994bc305e433f9d6328ee033f4b2b629f8"
+        }
+      ]
+    },
+    "parent_process": {
+      "pid": 5110,
+      "uid": "5E000000-0000-4000-8000-000000005110",
+      "path": "/bin/zsh",
+      "name": "zsh",
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      }
+    }
+  },
+  "exit_code": 0
+}

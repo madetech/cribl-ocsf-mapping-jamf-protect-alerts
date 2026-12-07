@@ -1,0 +1,125 @@
+{
+  "class_uid": 1006,
+  "class_name": "Scheduled Job Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 1,
+  "activity_name": "Create",
+  "type_uid": 100601,
+  "type_name": "Scheduled Job Activity: Create",
+  "time": 1704121620500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000807",
+    "event_code": "btm-launch-item-add",
+    "logged_time": 1704121620900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 124,
+    "btm_item": {
+      "item_type": 3,
+      "legacy": true,
+      "managed": false,
+      "executable_path": "/Users/testuser/Library/Application Support/.helper/helper"
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 5150,
+      "uid": "5E000000-0000-4000-8000-000000005150",
+      "path": "/bin/launchctl",
+      "name": "launchctl",
+      "cmd_line": "launchctl load -w /Users/testuser/Library/LaunchAgents/com.example.updater.plist",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.xpc.launchctl",
+        "cdhash": "8ea21e712ed87c4b9cd4e55837aec516cabdaf31",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "launchctl",
+        "path": "/bin/launchctl",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "d272262d3d0b18270d8c9a5453293355776ddad0"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "b9dfb008c41d4843cbfc16524262eb894f930a2edc53e7cbf2f9ac19bd88e5f8"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 5110,
+        "uid": "5E000000-0000-4000-8000-000000005110",
+        "path": "/bin/zsh",
+        "name": "zsh",
+        "user": {
+          "name": "testuser",
+          "uid": "501"
+        }
+      },
+      "tid": 50007
+    },
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    }
+  },
+  "job": {
+    "name": "com.example.updater.plist",
+    "type_id": 4,
+    "type": "Launchd",
+    "file": {
+      "name": "com.example.updater.plist",
+      "path": "/Users/testuser/Library/LaunchAgents/com.example.updater.plist",
+      "type_id": 1,
+      "type": "Regular File"
+    }
+  }
+}

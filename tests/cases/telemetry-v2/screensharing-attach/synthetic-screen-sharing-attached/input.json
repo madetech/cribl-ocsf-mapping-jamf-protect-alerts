@@ -1,0 +1,142 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 10,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704121920900,
+    "timestamp_received_iso": "2024-01-01T15:12:00.900Z",
+    "action": {
+        "result": {
+            "result": {
+                "auth": 0
+            },
+            "result_type": 0
+        }
+    },
+    "action_type": 1,
+    "action_type_name": "notify",
+    "event": {
+        "screensharing_attach": {
+            "success": true,
+            "source_address_type": 1,
+            "source_address": "192.0.2.60",
+            "viewer_appleid": "",
+            "authentication_type": "VNC",
+            "authentication_username": "testuser",
+            "session_username": "testuser",
+            "existing_session": true,
+            "graphical_session_id": 257
+        }
+    },
+    "event_type": 118,
+    "event_type_name": "screensharing-attach",
+    "global_seq_num": 2012,
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "mach_time": 30000000012,
+    "process": {
+        "audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/System/Library/CoreServices/RemoteManagement/screensharingd.bundle/Contents/MacOS/screensharingd",
+            "pid": 5210,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.screensharingd",
+            "uuid": "5E000000-0000-4000-8000-000000005210"
+        },
+        "cdhash": "228ec3503431a2245971b15f6b080c29bd97b2f1",
+        "codesigning_flags": 637631233,
+        "cs_validation_category": 1,
+        "executable": {
+            "path": "/System/Library/CoreServices/RemoteManagement/screensharingd.bundle/Contents/MacOS/screensharingd",
+            "path_truncated": false,
+            "sha1": "c1acc3f6ca8a906f0098e974d727ea0ad6bf1f11",
+            "sha256": "c6089a89305e3ba7b692d65900e5affe00c3b739e206ada5ff04379416abf7b7",
+            "stat": {
+                "st_atimespec": "2023-11-20T02:06:56.000Z",
+                "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                "st_blksize": 4096,
+                "st_blocks": 136,
+                "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                "st_dev": 16777233,
+                "st_flags": 524320,
+                "st_gen": 0,
+                "st_gid": 0,
+                "st_ino": 1152921500312575061,
+                "st_mode": 33261,
+                "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                "st_nlink": 1,
+                "st_rdev": 0,
+                "st_size": 232784,
+                "st_uid": 0
+            }
+        },
+        "group_id": 5210,
+        "is_es_client": false,
+        "is_platform_binary": true,
+        "original_ppid": 1,
+        "parent_audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/sbin/launchd",
+            "pid": 1,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.xpc.launchd",
+            "uuid": "5E000000-0000-4000-8000-000000000001"
+        },
+        "ppid": 1,
+        "responsible_audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/System/Library/CoreServices/RemoteManagement/screensharingd.bundle/Contents/MacOS/screensharingd",
+            "pid": 5210,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.screensharingd",
+            "uuid": "5E000000-0000-4000-8000-000000005210"
+        },
+        "session_id": 5210,
+        "signing_id": "com.apple.screensharingd",
+        "start_time": "2024-01-01T15:00:00.001Z",
+        "team_id": null,
+        "tty": null
+    },
+    "seq_num": 12,
+    "thread": {
+        "thread_id": 50012,
+        "uuid": "5E000000-0000-4000-8000-000000000912"
+    },
+    "time": "2024-01-01T15:12:00.500Z",
+    "uuid": "5E000000-0000-4000-8000-000000000812"
+}

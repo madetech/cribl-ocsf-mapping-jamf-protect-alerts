@@ -99,6 +99,102 @@ functions:
     conf:
       processor: jamf_tv2_log_collection_to_ocsf_5040
 
+  - id: chain
+    filter: "jamf.event_type_name == 'fork'"
+    description: "fork: a process forked a child."
+    conf:
+      processor: jamf_tv2_fork_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'exit'"
+    description: "exit: a process exited."
+    conf:
+      processor: jamf_tv2_exit_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'setuid'"
+    description: "setuid: a process changed its user ID."
+    conf:
+      processor: jamf_tv2_setuid_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'create'"
+    description: "create: a file was created."
+    conf:
+      processor: jamf_tv2_create_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'rename'"
+    description: "rename: a file was renamed or moved."
+    conf:
+      processor: jamf_tv2_rename_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'unlink'"
+    description: "unlink: a file was deleted."
+    conf:
+      processor: jamf_tv2_unlink_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'btm-launch-item-add'"
+    description: "btm-launch-item-add: a launch item was added."
+    conf:
+      processor: jamf_tv2_btm_launch_item_add_to_ocsf_1006
+
+  - id: chain
+    filter: "jamf.event_type_name == 'authentication'"
+    description: "authentication: a user authenticated."
+    conf:
+      processor: jamf_tv2_authentication_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'login-login'"
+    description: "login-login: a user logged in at the console."
+    conf:
+      processor: jamf_tv2_login_login_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'login-logout'"
+    description: "login-logout: a user logged out at the console."
+    conf:
+      processor: jamf_tv2_login_logout_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'openssh-login'"
+    description: "openssh-login: an SSH login was attempted."
+    conf:
+      processor: jamf_tv2_openssh_login_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'screensharing-attach'"
+    description: "screensharing-attach: a screen sharing session attached."
+    conf:
+      processor: jamf_tv2_screensharing_attach_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'xp-malware-detected'"
+    description: "xp-malware-detected: XProtect detected malware."
+    conf:
+      processor: jamf_tv2_xp_malware_detected_to_ocsf_2004
+
+  - id: chain
+    filter: "jamf.event_type_name == 'xp-malware-remediated'"
+    description: "xp-malware-remediated: XProtect remediated malware."
+    conf:
+      processor: jamf_tv2_xp_malware_remediated_to_ocsf_2004
+
+  - id: chain
+    filter: "jamf.event_type_name == 'tcc-modify'"
+    description: "tcc-modify: a privacy (TCC) permission changed."
+    conf:
+      processor: jamf_tv2_tcc_modify_to_ocsf_5019
+
+  - id: chain
+    filter: "jamf.event_type_name == 'profile-add'"
+    description: "profile-add: a configuration profile was installed."
+    conf:
+      processor: jamf_tv2_profile_add_to_ocsf_5019
+
   # ---- Unsupported event_type_name ----
 
   - id: eval

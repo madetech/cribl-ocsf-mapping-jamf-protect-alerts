@@ -1,33 +1,75 @@
+jamf_authentication_synthetic_open_directory_auth_success:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_authentication_synthetic_open_directory_auth_success.json
+  size: 6218
 jamf_bios_uefi_real_firmware_versions:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_bios_uefi_real_firmware_versions.json
   size: 1191
+jamf_btm_launch_item_add_synthetic_launch_agent_added:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_btm_launch_item_add_synthetic_launch_agent_added.json
+  size: 6507
 jamf_btm_launch_item_remove_real_setup_manager_daemon_removed:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_btm_launch_item_remove_real_setup_manager_daemon_removed.json
   size: 3949
+jamf_create_synthetic_launch_agent_plist_created:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_create_synthetic_launch_agent_plist_created.json
+  size: 3933
 jamf_exec_real_xpcproxy_runs_diagnosticd:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_exec_real_xpcproxy_runs_diagnosticd.json
   size: 6134
+jamf_exit_synthetic_curl_exits:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_exit_synthetic_curl_exits.json
+  size: 3332
 jamf_file_collection_real_crash_report:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_file_collection_real_crash_report.json
   size: 18932
+jamf_fork_synthetic_zsh_forks_child:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_fork_synthetic_zsh_forks_child.json
+  size: 5297
 jamf_log_collection_real_install_log:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_log_collection_real_install_log.json
   size: 10605
+jamf_login_login_synthetic_console_login:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_login_login_synthetic_console_login.json
+  size: 3495
+jamf_login_logout_synthetic_console_logout:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_login_logout_synthetic_console_logout.json
+  size: 3422
 jamf_mount_real_chrome_disk_image_mounted:
   created: 0
   isPackOnly: true
@@ -58,15 +100,69 @@ jamf_od_modify_password_real_setup_assistant_sets_password:
   numEvents: 1
   sampleName: jamf_od_modify_password_real_setup_assistant_sets_password.json
   size: 6162
+jamf_openssh_login_synthetic_ssh_password_failure:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_openssh_login_synthetic_ssh_password_failure.json
+  size: 3523
+jamf_profile_add_synthetic_wifi_profile_installed:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_profile_add_synthetic_wifi_profile_installed.json
+  size: 5903
+jamf_rename_synthetic_helper_moved_to_hidden_folder:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_rename_synthetic_helper_moved_to_hidden_folder.json
+  size: 4524
+jamf_screensharing_attach_synthetic_screen_sharing_attached:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_screensharing_attach_synthetic_screen_sharing_attached.json
+  size: 3768
+jamf_setuid_synthetic_sshd_session_sets_uid:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_setuid_synthetic_sshd_session_sets_uid.json
+  size: 3350
 jamf_system_performance_real_task_metrics:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_system_performance_real_task_metrics.json
   size: 4890
+jamf_tcc_modify_synthetic_screen_recording_allowed:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_tcc_modify_synthetic_screen_recording_allowed.json
+  size: 6084
+jamf_unlink_synthetic_shell_history_deleted:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_unlink_synthetic_shell_history_deleted.json
+  size: 4318
 jamf_unmount_real_chrome_disk_image_unmounted:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_unmount_real_chrome_disk_image_unmounted.json
   size: 4878
+jamf_xp_malware_detected_synthetic_adload_detected:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_xp_malware_detected_synthetic_adload_detected.json
+  size: 3803
+jamf_xp_malware_remediated_synthetic_adload_remediated:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_xp_malware_remediated_synthetic_adload_remediated.json
+  size: 3880

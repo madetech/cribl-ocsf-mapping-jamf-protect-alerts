@@ -1,0 +1,237 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 10,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704122160900,
+    "timestamp_received_iso": "2024-01-01T15:16:00.900Z",
+    "action": {
+        "result": {
+            "result": {
+                "auth": 0
+            },
+            "result_type": 0
+        }
+    },
+    "action_type": 1,
+    "action_type_name": "notify",
+    "event": {
+        "profile_add": {
+            "instigator": {
+                "audit_token": {
+                    "asid": 100015,
+                    "auid": 4294967295,
+                    "e_username": "root",
+                    "egid": 0,
+                    "euid": 0,
+                    "exec_path": "/usr/libexec/mdmclient",
+                    "pid": 350,
+                    "pidversion": 1000,
+                    "rgid": 0,
+                    "ruid": 0,
+                    "signing_id": "com.apple.mdmclient",
+                    "uuid": "5E000000-0000-4000-8000-000000000350"
+                },
+                "cdhash": "1ec45cbac4b1487847e76f2155b3b019a354bf60",
+                "codesigning_flags": 637631233,
+                "cs_validation_category": 1,
+                "executable": {
+                    "path": "/usr/libexec/mdmclient",
+                    "path_truncated": false,
+                    "sha1": "9e9450f143347bf970e64f1c9fc3de3edc820e33",
+                    "sha256": "c2125cd5664e4eb24a6ad5e5d9bd8775423a151f3ff1f5dcd1c9555356e3f962",
+                    "stat": {
+                        "st_atimespec": "2023-11-20T02:06:56.000Z",
+                        "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                        "st_blksize": 4096,
+                        "st_blocks": 136,
+                        "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                        "st_dev": 16777233,
+                        "st_flags": 524320,
+                        "st_gen": 0,
+                        "st_gid": 0,
+                        "st_ino": 1152921500312575061,
+                        "st_mode": 33261,
+                        "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                        "st_nlink": 1,
+                        "st_rdev": 0,
+                        "st_size": 232784,
+                        "st_uid": 0
+                    }
+                },
+                "group_id": 350,
+                "is_es_client": false,
+                "is_platform_binary": true,
+                "original_ppid": 1,
+                "parent_audit_token": {
+                    "asid": 100015,
+                    "auid": 4294967295,
+                    "e_username": "root",
+                    "egid": 0,
+                    "euid": 0,
+                    "exec_path": "/sbin/launchd",
+                    "pid": 1,
+                    "pidversion": 1000,
+                    "rgid": 0,
+                    "ruid": 0,
+                    "signing_id": "com.apple.xpc.launchd",
+                    "uuid": "5E000000-0000-4000-8000-000000000001"
+                },
+                "ppid": 1,
+                "responsible_audit_token": {
+                    "asid": 100015,
+                    "auid": 4294967295,
+                    "e_username": "root",
+                    "egid": 0,
+                    "euid": 0,
+                    "exec_path": "/usr/libexec/mdmclient",
+                    "pid": 350,
+                    "pidversion": 1000,
+                    "rgid": 0,
+                    "ruid": 0,
+                    "signing_id": "com.apple.mdmclient",
+                    "uuid": "5E000000-0000-4000-8000-000000000350"
+                },
+                "session_id": 350,
+                "signing_id": "com.apple.mdmclient",
+                "start_time": "2024-01-01T15:00:00.001Z",
+                "team_id": null,
+                "tty": null
+            },
+            "is_update": false,
+            "profile": {
+                "identifier": "com.example.wifi",
+                "uuid": "5E000000-0000-4000-8000-000000007101",
+                "install_source": 0,
+                "organization": "Example Org",
+                "display_name": "Example Wi-Fi",
+                "scope": "System"
+            },
+            "instigator_token": {
+                "asid": 100015,
+                "auid": 4294967295,
+                "e_username": "root",
+                "egid": 0,
+                "euid": 0,
+                "exec_path": "/usr/libexec/mdmclient",
+                "pid": 350,
+                "pidversion": 1000,
+                "rgid": 0,
+                "ruid": 0,
+                "signing_id": "com.apple.mdmclient",
+                "uuid": "5E000000-0000-4000-8000-000000000350"
+            }
+        }
+    },
+    "event_type": 126,
+    "event_type_name": "profile-add",
+    "global_seq_num": 2016,
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "mach_time": 30000000016,
+    "process": {
+        "audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/usr/libexec/ManagedClient.app/Contents/MacOS/ManagedClient",
+            "pid": 355,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.ManagedClient",
+            "uuid": "5E000000-0000-4000-8000-000000000355"
+        },
+        "cdhash": "f9c7a2ea777d15fd3f24785e2c36b9dde4539eb3",
+        "codesigning_flags": 637631233,
+        "cs_validation_category": 1,
+        "executable": {
+            "path": "/usr/libexec/ManagedClient.app/Contents/MacOS/ManagedClient",
+            "path_truncated": false,
+            "sha1": "59813bf35399370e3ebb1635fa7a711b75bdaef6",
+            "sha256": "37ee078322696106bc62c09056c4fe1efa89a5ba608827b382f8648a29d0c223",
+            "stat": {
+                "st_atimespec": "2023-11-20T02:06:56.000Z",
+                "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                "st_blksize": 4096,
+                "st_blocks": 136,
+                "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                "st_dev": 16777233,
+                "st_flags": 524320,
+                "st_gen": 0,
+                "st_gid": 0,
+                "st_ino": 1152921500312575061,
+                "st_mode": 33261,
+                "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                "st_nlink": 1,
+                "st_rdev": 0,
+                "st_size": 232784,
+                "st_uid": 0
+            }
+        },
+        "group_id": 355,
+        "is_es_client": false,
+        "is_platform_binary": true,
+        "original_ppid": 1,
+        "parent_audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/sbin/launchd",
+            "pid": 1,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.xpc.launchd",
+            "uuid": "5E000000-0000-4000-8000-000000000001"
+        },
+        "ppid": 1,
+        "responsible_audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/usr/libexec/ManagedClient.app/Contents/MacOS/ManagedClient",
+            "pid": 355,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.ManagedClient",
+            "uuid": "5E000000-0000-4000-8000-000000000355"
+        },
+        "session_id": 355,
+        "signing_id": "com.apple.ManagedClient",
+        "start_time": "2024-01-01T15:00:00.001Z",
+        "team_id": null,
+        "tty": null
+    },
+    "seq_num": 16,
+    "thread": {
+        "thread_id": 50016,
+        "uuid": "5E000000-0000-4000-8000-000000000916"
+    },
+    "time": "2024-01-01T15:16:00.500Z",
+    "uuid": "5E000000-0000-4000-8000-000000000816"
+}

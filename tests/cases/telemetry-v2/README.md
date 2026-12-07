@@ -47,4 +47,26 @@ A Telemetry V2 event is one Apple Endpoint Security (ES) message, or one Jamf co
 | `file_collection` (9002) | Live Evidence Info 5040 (Query 1) | `query_evidence` = File (2) with the collected file path and size; `query_result_id` 1 Exists. The file contents go to `unmapped.file_collection.contents`. |
 | `log_collection` (9003) | Live Evidence Info 5040 (Query 1) | `query_evidence` = File (2) with the first log path; `query_result_id` 1 Exists. The paths and lines go to `unmapped.log_collection`. |
 
+### Synthetic event types
+
+Input assumptions: [VALIDATION.md](VALIDATION.md).
+
+| `event_type_name` | OCSF class (activity) | Event-specific rules |
+|---|---|---|
+| `fork` | Process Activity 1007 (Launch 1) | `process` = `event.fork.child`; `actor` = the parent (message process). |
+| `exit` | Process Activity 1007 (Terminate 2) | `process` = the message process; `exit_code` = `event.exit.stat`. |
+| `setuid` | Process Activity 1007 (Set User ID 5) | `process` = the message process with `user.uid` = the new `event.setuid.uid`. |
+| `create` | File System Activity 1001 (Create 1) | `file` = `destination.existing_file`, or `destination.new_path` dir + filename. |
+| `rename` | File System Activity 1001 (Rename 5) | `file` = `source`; `file_result` = the destination. |
+| `unlink` | File System Activity 1001 (Delete 4) | `file` = `target`, `parent_folder` = `parent_dir`. |
+| `btm-launch-item-add` | Scheduled Job Activity 1006 (Create 1) | As `btm-launch-item-remove`; `unmapped.btm_item.executable_path`. |
+| `authentication` | Authentication 3002 (Logon 1) | `user.name` = Open Directory `record_name`; `service.name` from `type` (Open Directory, Touch ID, Token, Auto Unlock); status from `success`; actor = the Open Directory instigator. |
+| `login-login` / `login-logout` | Authentication 3002 (Logon 1 / Logoff 2) | `user` = `username`, `uid`; `service` loginwindow; `logon_type_id` 2 Interactive; failure message as `status_detail`. |
+| `openssh-login` | Authentication 3002 (Logon 1) | `service` sshd; `logon_type_id` 10 Remote Interactive; `is_remote`; `src_endpoint.ip` for IPv4/IPv6 sources; `status_code` = `result_type` with its meaning in `status_detail`. |
+| `screensharing-attach` | Authentication 3002 (Logon 1) | `service` Screen Sharing; `user` = authentication user (else session user); remote interactive; source IP; session details in `unmapped.screensharing`. |
+| `xp-malware-detected` | Detection Finding 2004 (Create 1) | `finding_info.uid` = `incident_identifier`, title "XProtect detected …", analytic XProtect (Rule, signature version); `malware`, `evidences[0].file` = the detected path; severity High; status New. |
+| `xp-malware-remediated` | Detection Finding 2004 (Create 1) | As detected, with the remediated path; severity Low and status Resolved when `success`, else High and New. |
+| `tcc-modify` | Device Config State Change 5019 (Log 1) | `message` = "TCC <change>: <service> <right> for <identity>"; the raw TCC fields in `unmapped.tcc`; actor = the instigator. |
+| `profile-add` | Device Config State Change 5019 (Log 1) | `policy` = the profile (`display_name`, `identifier`), which adds the `security_control` profile to `metadata.profiles`; `message` installed/updated; other profile fields in `unmapped.profile`. |
+
 An event with an `event_type_name` that has no pipeline passes through unchanged with `jamf_ocsf_unsupported: true`.
