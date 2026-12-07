@@ -168,6 +168,7 @@ source = { virtual = "." }
 [package.dev-dependencies]
 dev = [
     { name = "jsonschema" },
+    { name = "ocsf-json-schema" },
     { name = "pytest" },
     { name = "pyyaml" },
     { name = "requests" },
@@ -178,6 +179,7 @@ dev = [
 [package.metadata.requires-dev]
 dev = [
     { name = "jsonschema", specifier = ">=4.23" },
+    { name = "ocsf-json-schema", specifier = "==1.4.0" },
     { name = "pytest", specifier = ">=8.3" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "requests", specifier = ">=2.32" },
@@ -226,6 +228,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/19/74/a633ee74eb36c44aa6d1095e7cc5569bebf04342ee146178e2d36600708b/jsonschema_specifications-2025.9.1.tar.gz", hash = "sha256:b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d", size = 32855, upload-time = "2025-09-08T01:34:59.186Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/41/45/1a4ed80516f02155c51f51e8cedb3c1902296743db0bbc66608a0db2814f/jsonschema_specifications-2025.9.1-py3-none-any.whl", hash = "sha256:98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe", size = 18437, upload-time = "2025-09-08T01:34:57.871Z" },
+]
+
+[[package]]
+name = "ocsf-json-schema"
+version = "1.4.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d5/fd/05060fd7d2103d31eb7808c50f977729d254e17ae1d7c59ac4fdaa249caf/ocsf_json_schema-1.4.0.tar.gz", hash = "sha256:f0464aeb1a9438ae7ebabccfdc15f7f0d948a6bd1e2b27fd51c59a8eb1ac5c6b", size = 4206972, upload-time = "2026-11-21T13:31:43.91Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a4/4a/53cc1f11a6e218a1966d14ee4b77d49a944296ad358b10d2f3741407711b/ocsf_json_schema-1.4.0-py3-none-any.whl", hash = "sha256:14f85bd7b4283499942139642aa0de2010a01881382adc14e736bba37477e846", size = 4222757, upload-time = "2026-11-21T13:31:45.9Z" },
 ]
 
 [[package]]

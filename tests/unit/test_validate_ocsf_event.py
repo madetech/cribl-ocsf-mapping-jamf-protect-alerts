@@ -132,3 +132,19 @@ def test_rejects_an_other_id_without_its_name_inside_a_list():
     assert result["errors"] == [
         {"error": "other_id_without_name", "path": "observables[0].type_id", "detail": "type_id is 99, type is empty"}
     ]
+
+
+def test_rejects_a_class_uid_that_is_not_an_ocsf_class():
+    result = validate(changed(class_uid=9999, type_uid=999901))
+
+    assert result["errors"] == [
+        {"error": "unknown_class", "path": "class_uid", "detail": "9999 is not an OCSF 1.10.0 class"}
+    ]
+
+
+def test_builds_the_class_schema_with_the_profiles_the_event_declares():
+    gateway = FakeOcsfSchemaGateway()
+
+    ValidateOcsfEvent(gateway).execute(changed(metadata={"version": "1.10.0", "profiles": ["host"]}))
+
+    assert gateway.schema.requested_profiles == [["host"]]

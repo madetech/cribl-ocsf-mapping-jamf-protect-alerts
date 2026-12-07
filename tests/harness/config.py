@@ -41,9 +41,8 @@ def pack(name: str) -> Pack:
     raise ValueError(f"no pack named {name!r} in packs/ (packs: {', '.join(p.name for p in PACKS)})")
 
 OCSF_VERSION = "1.10.0"
-# Keep in step with OCSF_PROFILES in scripts/fetch_reference.sh.
-OCSF_PROFILES = frozenset({"host", "security_control"})
-OCSF_SCHEMA_FILE = REPO_ROOT / "reference" / "ocsf" / OCSF_VERSION / "detection_finding.json"
+# The full OCSF export (every class, every profile). scripts/fetch_reference.sh downloads it.
+OCSF_SCHEMA_FILE = REPO_ROOT / "reference" / "ocsf" / OCSF_VERSION / "schema.json"
 
 
 

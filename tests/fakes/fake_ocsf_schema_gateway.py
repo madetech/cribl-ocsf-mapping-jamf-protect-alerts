@@ -1,5 +1,3 @@
-from tests.harness.ocsf_schema import OcsfSchema
-
 # A small schema with the same shape as the OCSF server output: draft-07, closed objects.
 MINIMAL_DETECTION_FINDING_SCHEMA = {
     "$schema": "http://json-schema.org/draft-07/schema#",
@@ -34,13 +32,24 @@ MINIMAL_DETECTION_FINDING_SCHEMA = {
 }
 
 
-class FakeOcsfSchemaGateway:
-    def __init__(self, json_schema=None, version="1.10.0", profiles=("host", "security_control")):
-        self._schema = OcsfSchema(
-            json_schema=json_schema or MINIMAL_DETECTION_FINDING_SCHEMA,
-            version=version,
-            profiles=frozenset(profiles),
-        )
+class FakeOcsfSchema:
+    """In-memory stand-in for tests.harness.ocsf_schema.OcsfSchema: one class schema for known classes."""
 
-    def load(self) -> OcsfSchema:
-        return self._schema
+    def __init__(self, json_schema, version, profiles, known_classes):
+        self.version = version
+        self.profiles = frozenset(profiles)
+        self._json_schema = json_schema
+        self._known_classes = known_classes
+        self.requested_profiles = []
+
+    def class_schema(self, class_uid, profiles):
+        self.requested_profiles.append(list(profiles))
+        return self._json_schema if class_uid in self._known_classes else None
+
+
+class FakeOcsfSchemaGateway:
+    def __init__(self, json_schema=None, version="1.10.0", profiles=("host", "security_control"), known_classes=(2004,)):
+        self.schema = FakeOcsfSchema(json_schema or MINIMAL_DETECTION_FINDING_SCHEMA, version, profiles, known_classes)
+
+    def load(self):
+        return self.schema

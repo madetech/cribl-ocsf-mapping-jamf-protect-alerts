@@ -15,10 +15,12 @@ def all_cases() -> list:
     return [case for pack in config.PACKS for case in case_gateway(pack).all()]
 
 
+_OCSF_SCHEMA_GATEWAY = OcsfSchemaFileGateway(config.OCSF_SCHEMA_FILE)
+
+
 def validate_ocsf_event() -> ValidateOcsfEvent:
-    return ValidateOcsfEvent(
-        OcsfSchemaFileGateway(config.OCSF_SCHEMA_FILE, config.OCSF_VERSION, config.OCSF_PROFILES)
-    )
+    # One gateway for the whole test session: the export is 4.8 MB, and class schemas are cached.
+    return ValidateOcsfEvent(_OCSF_SCHEMA_GATEWAY)
 
 
 def cribl_gateway():

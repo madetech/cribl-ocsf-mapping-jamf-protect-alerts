@@ -1,4 +1,4 @@
-from jsonschema import Draft7Validator
+from jsonschema.validators import validator_for
 
 # Top-level attributes that only exist when the event declares the profile in metadata.profiles.
 PROFILE_ATTRIBUTES = {
@@ -14,7 +14,8 @@ MIN_EPOCH_MS = 1_000_000_000_000
 
 
 class ValidateOcsfEvent:
-    """Checks one event against an OCSF class schema plus the OCSF rules that JSON Schema cannot express."""
+    """Checks one event against its OCSF class (from class_uid) with the profiles it declares, plus the
+    OCSF rules that JSON Schema cannot express."""
 
     def __init__(self, schema_gateway):
         self._schema_gateway = schema_gateway
@@ -32,7 +33,10 @@ class ValidateOcsfEvent:
         return {"successful": not errors, "errors": errors}
 
     def _schema_errors(self, schema, event):
-        validator = Draft7Validator(schema.json_schema)
+        class_schema = schema.class_schema(event.get("class_uid"), event.get("metadata", {}).get("profiles", []))
+        if class_schema is None:
+            return [_error("unknown_class", "class_uid", f"{event.get('class_uid')!r} is not an OCSF {schema.version} class")]
+        validator = validator_for(class_schema)(class_schema)
         return [
             _error("schema_violation", _path(e.absolute_path), e.message)
             for e in sorted(validator.iter_errors(event), key=lambda e: list(map(str, e.absolute_path)))
