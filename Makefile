@@ -6,6 +6,9 @@ SHELL := /bin/bash
 -include .env
 export
 
+# PACK=<name> limits pack, pack-samples and mapping-docs to packs/<name>/. Empty: every pack.
+PACK ?=
+
 .PHONY: help setup sync-skills fetch-reference pack pack-samples mapping-docs cribl-up cribl-down cribl-reset test-unit test-static test
 
 help: ## Show the targets
@@ -18,17 +21,17 @@ setup: ## Install the Python environment with uv and create .env from .env.examp
 sync-skills: ## Refresh .claude/skills from the pinned upstream repositories
 	scripts/sync_skills.sh
 
-fetch-reference: ## Refresh reference/ (Jamf samples, OCSF schema) from the pinned upstream sources
+fetch-reference: ## Refresh reference/ (Jamf samples, OCSF schema, ATT&CK) from the pinned upstream sources
 	scripts/fetch_reference.sh
 
-pack: ## Build dist/<pack>-<version>.crbl from pack/ for manual import into Cribl
-	uv run python scripts/build_pack.py
+pack: ## Build dist/<pack id>-<version>.crbl for each pack (or PACK=<name>) for manual import into Cribl
+	uv run python scripts/build_pack.py $(PACK)
 
-pack-samples: ## Write the pack's Data Preview samples from tests/cases/
-	uv run python scripts/build_pack_samples.py
+pack-samples: ## Write each pack's Data Preview samples from tests/cases/<pack>/ (or PACK=<name>)
+	uv run python scripts/build_pack_samples.py $(PACK)
 
-mapping-docs: ## Write docs/mapping/<pipeline>.md mapping tables for review
-	uv run python scripts/render_mapping.py
+mapping-docs: ## Write docs/mapping/<pack>/<pipeline>.md mapping tables for review (or PACK=<name>)
+	uv run python scripts/render_mapping.py $(PACK)
 
 cribl-up: ## Start the local Cribl container and wait until it is set up (password, licence)
 	docker compose up -d
@@ -47,5 +50,5 @@ test-unit: ## Run the unit tests (no Docker)
 test-static: ## Run the unit and static tests (no Docker)
 	uv run pytest -m "not integration"
 
-test: cribl-up ## Run every test, including the pack in the local Cribl container
+test: cribl-up ## Run every test, including every pack in the local Cribl container
 	uv run pytest

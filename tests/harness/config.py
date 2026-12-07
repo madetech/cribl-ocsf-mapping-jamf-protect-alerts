@@ -35,7 +35,10 @@ PACKS = _discover_packs()
 
 
 def pack(name: str) -> Pack:
-    return next(p for p in PACKS if p.name == name)
+    for candidate in PACKS:
+        if candidate.name == name:
+            return candidate
+    raise ValueError(f"no pack named {name!r} in packs/ (packs: {', '.join(p.name for p in PACKS)})")
 
 OCSF_VERSION = "1.10.0"
 # Keep in step with OCSF_PROFILES in scripts/fetch_reference.sh.
