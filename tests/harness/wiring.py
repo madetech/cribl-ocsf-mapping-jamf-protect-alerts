@@ -6,8 +6,13 @@ from tests.harness.ocsf_schema import OcsfSchemaFileGateway
 from tests.harness.validate_ocsf_event import ValidateOcsfEvent
 
 
-def case_gateway() -> CaseFolderGateway:
-    return CaseFolderGateway(config.CASES_DIR)
+def case_gateway(pack: config.Pack) -> CaseFolderGateway:
+    return CaseFolderGateway(pack.name, pack.cases_dir)
+
+
+def all_cases() -> list:
+    """The golden cases of every pack."""
+    return [case for pack in config.PACKS for case in case_gateway(pack).all()]
 
 
 def validate_ocsf_event() -> ValidateOcsfEvent:

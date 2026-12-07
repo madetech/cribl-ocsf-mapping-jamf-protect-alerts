@@ -5,8 +5,9 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class GoldenCase:
-    """One Jamf Protect alert and the exact OCSF event the pack must output for it."""
+    """One Jamf Protect event and the exact OCSF event the pack must output for it."""
 
+    pack: str
     event_type: str
     name: str
     input_alert: dict
@@ -14,13 +15,14 @@ class GoldenCase:
 
     @property
     def id(self) -> str:
-        return f"{self.event_type}/{self.name}"
+        return f"{self.pack}/{self.event_type}/{self.name}"
 
 
 class CaseFolderGateway:
-    """Reads golden cases from <cases_dir>/<eventType>/<case>/{input,expected}.json."""
+    """Reads the golden cases of one pack from <cases_dir>/<eventType>/<case>/{input,expected}.json."""
 
-    def __init__(self, cases_dir: Path):
+    def __init__(self, pack: str, cases_dir: Path):
+        self._pack = pack
         self._cases_dir = cases_dir
 
     def all(self) -> list[GoldenCase]:
@@ -28,6 +30,7 @@ class CaseFolderGateway:
 
     def _read(self, folder: Path) -> GoldenCase:
         return GoldenCase(
+            pack=self._pack,
             event_type=folder.parent.name,
             name=folder.name,
             input_alert=json.loads((folder / "input.json").read_text()),

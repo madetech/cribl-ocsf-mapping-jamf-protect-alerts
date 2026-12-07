@@ -2,13 +2,40 @@
 
 import json
 import os
+from dataclasses import dataclass
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+PACKS_DIR = REPO_ROOT / "packs"
+CASES_ROOT = REPO_ROOT / "tests" / "cases"
 
-PACK_DIR = REPO_ROOT / "packs" / "alerts"
-PACK_ID = json.loads((PACK_DIR / "package.json").read_text())["name"]
-CASES_DIR = REPO_ROOT / "tests" / "cases" / "alerts"
+
+@dataclass(frozen=True)
+class Pack:
+    """One Cribl pack in packs/<name>/ and its golden cases in tests/cases/<name>/."""
+
+    name: str
+    dir: Path
+    id: str
+    version: str
+    cases_dir: Path
+
+
+def _discover_packs() -> tuple[Pack, ...]:
+    """Every packs/<name>/ folder with a package.json is a pack. A folder without one is a placeholder."""
+    packs = []
+    for package_json in sorted(PACKS_DIR.glob("*/package.json")):
+        package = json.loads(package_json.read_text())
+        name = package_json.parent.name
+        packs.append(Pack(name, package_json.parent, package["name"], package["version"], CASES_ROOT / name))
+    return tuple(packs)
+
+
+PACKS = _discover_packs()
+
+
+def pack(name: str) -> Pack:
+    return next(p for p in PACKS if p.name == name)
 
 OCSF_VERSION = "1.10.0"
 # Keep in step with OCSF_PROFILES in scripts/fetch_reference.sh.

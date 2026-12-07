@@ -4,11 +4,19 @@ from tests.harness import config, wiring
 from tests.harness.pack_samples import sample_files
 from tests.harness.validate_ocsf_event import describe_errors
 
-CASES = wiring.case_gateway().all()
+CASES = wiring.all_cases()
 
 
-def test_there_is_at_least_one_case():
-    assert CASES
+@pytest.mark.parametrize("pack", config.PACKS, ids=lambda p: p.name)
+def test_every_pack_has_golden_cases(pack):
+    assert wiring.case_gateway(pack).all(), f"no cases in {pack.cases_dir.relative_to(config.REPO_ROOT)}"
+
+
+def test_every_case_folder_belongs_to_a_pack():
+    # tests/cases/<name>/ may hold only a README until packs/<name>/package.json exists.
+    folders_with_cases = {p.parents[2].name for p in config.CASES_ROOT.glob("*/*/*/input.json")}
+
+    assert folders_with_cases - {pack.name for pack in config.PACKS} == set()
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c.id)
@@ -25,11 +33,12 @@ def test_input_is_filed_under_its_event_type(case):
     assert alert["eventType"] == case.event_type
 
 
-def test_pack_samples_match_the_golden_cases():
+@pytest.mark.parametrize("pack", config.PACKS, ids=lambda p: p.name)
+def test_pack_samples_match_the_golden_cases(pack):
     stale = [
         relative
-        for relative, text in sample_files(CASES).items()
-        if not (config.PACK_DIR / relative).exists() or (config.PACK_DIR / relative).read_text() != text
+        for relative, text in sample_files(wiring.case_gateway(pack).all()).items()
+        if not (pack.dir / relative).exists() or (pack.dir / relative).read_text() != text
     ]
 
     assert stale == [], "run `make pack-samples`"

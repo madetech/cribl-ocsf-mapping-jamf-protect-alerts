@@ -6,7 +6,7 @@ from tests.harness.validate_ocsf_event import describe_errors
 
 pytestmark = pytest.mark.integration
 
-CASES = wiring.case_gateway().all()
+CASES = wiring.all_cases()
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c.id)
@@ -26,12 +26,12 @@ def test_pack_output_is_valid_ocsf(pack_output, case):
     assert errors == [], "pack output is not valid OCSF:\n  " + describe_errors(errors)
 
 
-def test_an_alert_with_an_unsupported_event_type_passes_through_flagged(cribl_with_pack):
+def test_an_alert_with_an_unsupported_event_type_passes_through_flagged(cribl_with_packs):
     # Every Jamf sample type is supported, so the test changes the eventType of one sample.
     sample = (config.REPO_ROOT / "reference/jamfprotect/alerts/samples/GPClickEvent.json").read_text()
     raw = sample.replace('"eventType": "GPClickEvent"', '"eventType": "GPExampleNewEvent"')
     assert raw != sample
 
-    (output,) = cribl_with_pack.run_through_pack(config.PACK_ID, [{"_raw": raw}])
+    (output,) = cribl_with_packs.run_through_pack(config.pack("alerts").id, [{"_raw": raw}])
 
     assert output == {"_raw": raw, "jamf_ocsf_unsupported": True}
