@@ -21,3 +21,6 @@ docs/mapping/
 
 # Local settings (copy of .env.example)
 .env
+
+# Sample folders handed over for sanitising and conversion into golden cases. Never commit.
+*-do-not-commit/
