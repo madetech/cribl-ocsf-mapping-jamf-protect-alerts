@@ -16,8 +16,10 @@ services:
     environment:
       CRIBL_ADMIN_PASSWORD: ${CRIBL_PASSWORD:?Set CRIBL_PASSWORD in .env. Run make setup to create .env from .env.example.}
       CRIBL_REGISTRATION_EMAIL: ${CRIBL_REGISTRATION_EMAIL:-local-test@example.invalid}
+      CRIBL_BEFORE_START_CMD_1: bash /opt/cribl-local/before_start.sh
       CRIBL_AFTER_START_CMD_1: bash /opt/cribl-local/after_start.sh
     volumes:
+      - ./scripts/cribl_before_start.sh:/opt/cribl-local/before_start.sh:ro
       - ./scripts/cribl_after_start.sh:/opt/cribl-local/after_start.sh:ro
 
   cribl-port:
