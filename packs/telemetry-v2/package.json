@@ -1,0 +1,14 @@
+{
+  "name": "cc-jamf-protect-telemetry-v2-ocsf",
+  "version": "0.1.0",
+  "displayName": "Jamf Protect Telemetry V2 to OCSF",
+  "author": "Made Tech",
+  "description": "Maps Jamf Protect Telemetry V2 events (macOS Endpoint Security and Jamf collection events) to OCSF 1.10.0 activity and discovery classes. No sources, destinations or event breaking.",
+  "minLogStreamVersion": "4.21.0",
+  "tags": {
+    "dataType": ["json"],
+    "domain": ["security"],
+    "streamtags": ["jamf", "jamf-protect", "telemetry", "ocsf"],
+    "technology": ["jamf"]
+  }
+}

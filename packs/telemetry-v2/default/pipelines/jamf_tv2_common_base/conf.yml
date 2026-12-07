@@ -1,0 +1,88 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  OCSF fields that are the same for every Telemetry V2 event: type, time, severity, metadata, device,
+  unmapped envelope fields. The event pipeline sets class_uid, class_name, category_uid,
+  category_name, activity_id and activity_name before it chains here.
+functions:
+  - id: eval
+    filter: "true"
+    description: "type_uid and type_name from the class and activity that the event pipeline set."
+    conf:
+      add:
+        - name: type_uid
+          value: "class_uid * 100 + activity_id"
+        - name: type_name
+          value: "class_name + ': ' + activity_name"
+
+  - id: eval
+    filter: "true"
+    description: "time (epoch ms, from the ISO time field) and severity (telemetry is Informational)."
+    conf:
+      add:
+        - name: time
+          value: "Date.parse(jamf.time)"
+        - name: severity_id
+          value: "1"
+        - name: severity
+          value: "'Informational'"
+
+  - id: eval
+    filter: "true"
+    description: "metadata: OCSF version and profile, Jamf product and feature, event and log identifiers."
+    conf:
+      add:
+        - name: metadata
+          value: "{}"
+        - name: metadata.version
+          value: "'1.10.0'"
+        - name: metadata.profiles
+          value: "['host']"
+        - name: metadata.uid
+          value: "jamf.uuid"
+        - name: metadata.event_code
+          value: "jamf.event_type_name"
+        - name: metadata.logged_time
+          value: "jamf.timestamp"
+        - name: metadata.product
+          value: >-
+            ({vendor_name: 'Jamf', name: 'Jamf Protect', version: jamf.host.protectVersion,
+            feature: {name: 'Telemetry V2'}})
+
+  - id: eval
+    filter: "true"
+    description: "device: the Mac that sent the event (jamf.host)."
+    conf:
+      add:
+        - name: device
+          value: "{}"
+        - name: device.hostname
+          value: "jamf.host.hostname"
+        - name: device.ip
+          value: "(jamf.host.ips || [])[0]"
+        - name: device.type_id
+          value: "0"
+        - name: device.type
+          value: "'Unknown'"
+        - name: device.uid
+          value: "jamf.host.provisioningUDID"
+        - name: device.uid_alt
+          value: "jamf.host.serial"
+        - name: device.hw_info
+          value: "({serial_number: jamf.host.serial})"
+        - name: device.os
+          value: "({name: 'macOS', type_id: 300, type: 'macOS', version: jamf.host.os})"
+
+  - id: eval
+    filter: "true"
+    description: "unmapped: forwarding envelope fields, host.planId and the Jamf event type number."
+    conf:
+      add:
+        - name: unmapped
+          value: >-
+            ({caid: jamf.caid, certid: jamf.certid, planId: jamf.host.planId,
+            context_hd: ((jamf.context || {}).identity || {claims: {}}).claims.hd,
+            context_clientid: ((jamf.context || {}).identity || {claims: {}}).claims.clientid,
+            event_type: jamf.event_type})

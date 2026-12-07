@@ -1,0 +1,16 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Last step for every Telemetry V2 event: set _time from the OCSF time and remove the source and
+  working fields, so only OCSF fields remain.
+functions:
+  - id: eval
+    filter: "true"
+    description: "Set _time (epoch seconds) from time. Remove _raw, the Jamf source fields and the __ working fields."
+    conf:
+      add:
+        - name: _time
+          value: "time / 1000"
+      remove: [_raw, jamf, __proc_src, __proc, __actor_src, __item_path]

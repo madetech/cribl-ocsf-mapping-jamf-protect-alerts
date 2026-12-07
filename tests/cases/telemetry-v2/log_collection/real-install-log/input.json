@@ -1,0 +1,121 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704119686847,
+    "timestamp_received_iso": "2024-01-01T14:34:46.847Z",
+    "event": {
+        "log_collection": {
+            "path": [
+                "/var/log/install.log"
+            ],
+            "texts": [
+                "2024-01-01 18:26:43-07 MacBook-Air installer[650]:   Operation      Elapsed time",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[650]: -----------------------------",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[650]:        disk      0.00 seconds",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[650]:      script      0.00 seconds",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[650]:        zero      0.00 seconds",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[650]:     install      1.01 seconds",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[650]:     -total-      1.01 seconds",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[650]: ",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Product archive /private/var/run/InstallBundle/Applications/694-33878-A/AppExtras_MacAppContent/MAContent10_AssetPack_0324_AppleLoopsBluesGarage.pkg trustLevel=501",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: -[IFDInstallController(Private) _buildInstallPlanReturningError:]: location = file://localhost",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: -[IFDInstallController(Private) _buildInstallPlanReturningError:]: file://localhost/private/var/run/InstallBundle/Applications/694-33878-A/AppExtras_MacAppContent/MAContent10_AssetPack_0324_AppleLoopsBluesGarage.pkg#MAContent10_AssetPack_0324_AppleLoopsBluesGarage.pkg",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Set authorization level to root for session",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Authorization is being checked, waiting until authorization arrives.",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Administrator authorization granted.",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Packages have been authorized for installation.",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Will use PK session",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Using authorization level of root for IFPKInstallElement",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Starting installation:",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Configuring volume \"Macintosh HD\"",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Preparing disk for local booted install.",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Free space on \"Macintosh HD\": 198.42 GB (198419374080 bytes).",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: Create temporary directory \"/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/T//Install.653Test01\"",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: IFPKInstallElement (1 packages)",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: PackageKit: Adding client PKInstallDaemonClient pid=653, uid=0 (/usr/sbin/installer)",
+                "2024-01-01 18:26:43-07 MacBook-Air installer[653]: PackageKit: Enqueuing install with framework-specified quality of service (utility)",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: PackageKit: Set reponsibility for install to 510",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: PackageKit: ----- Begin install -----",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: PackageKit: request=PKInstallRequest <1 packages, destination=/>",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: PackageKit: packages=(",
+                "\t    \"PKLeopardPackage <id=com.apple.pkg.MAContent10_AssetPack_0324_AppleLoopsBluesGarage, version=2.0.0.0.1.1601920555, url=file://localhost/private/var/run/InstallBundle/Applications/694-33878-A/AppExtras_MacAppContent/MAContent10_AssetPack_0324_AppleLoopsBluesGarage.pkg#MAContent10_AssetPack_0324_AppleLoopsBluesGarage.pkg>\"",
+                "\t)",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: PackageKit: Extracting file://localhost/private/var/run/InstallBundle/Applications/694-33878-A/AppExtras_MacAppContent/MAContent10_AssetPack_0324_AppleLoopsBluesGarage.pkg#MAContent10_AssetPack_0324_AppleLoopsBluesGarage.pkg (destination=/Library/Apple/System/Library/InstallerSandboxes/.PKInstallSandboxManager-SystemSoftware/B0A1BB33-6C0E-5956-8337-86E6BCC374EE.activeSandbox/Root, uid=0)",
+                "2024-01-01 18:26:43-07 MacBook-Air Language Chooser[174]: no reachability flags returned",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: PackageKit: prevent user idle system sleep",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: PackageKit: suspending backupd",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: PackageKit: Using system content trashcan path /Library/Apple/System/Library/InstallerSandboxes/.PKInstallSandboxManager-SystemSoftware/B0A1BB33-6C0E-5956-8337-86E6BCC374EE.activeSandbox/Trashes for sandbox /Library/Apple/System/Library/InstallerSandboxes/.PKInstallSandboxManager-SystemSoftware/B0A1BB33-6C0E-5956-8337-86E6BCC374EE.activeSandbox",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: PackageKit: Shoving /Library/Apple/System/Library/InstallerSandboxes/.PKInstallSandboxManager-SystemSoftware/B0A1BB33-6C0E-5956-8337-86E6BCC374EE.activeSandbox/Root (1 items) to /",
+                "2024-01-01 18:26:43-07 MacBook-Air install_monitor[654]: Temporarily excluding: /Applications, /Library, /System, /bin, /private, /sbin, /usr",
+                "2024-01-01 18:26:43-07 MacBook-Air shove[655]: [src=restricted,nounlink] /: unable to restore flags 0x80000 (error 30)",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: PackageKit: Writing system content receipt for com.apple.pkg.MAContent10_AssetPack_0324_AppleLoopsBluesGarage to /",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: Installed \"MAContent10_AssetPack_0324_AppleLoopsBluesGarage\" (2.0.0.0)",
+                "2024-01-01 18:26:43-07 MacBook-Air system_installd[583]: Successfully wrote install history to /Library/Receipts/InstallHistory.plist",
+                "2024-01-01 18:26:43-07 MacBook-Air install_monitor[654]: Re-included: /Applications, /Library, /System, /bin, /private, /sbin, /usr",
+                "2024-01-01 18:26:44-07 MacBook-Air system_installd[583]: PackageKit: releasing backupd",
+                "2024-01-01 18:26:44-07 MacBook-Air system_installd[583]: PackageKit: allow user idle system sleep",
+                "2024-01-01 18:26:44-07 MacBook-Air system_installd[583]: PackageKit: ----- End install -----",
+                "2024-01-01 18:26:44-07 MacBook-Air system_installd[583]: PackageKit: 0.9s elapsed install time",
+                "2024-01-01 18:26:44-07 MacBook-Air system_installd[583]: PackageKit: Cleared responsibility for install from 653.",
+                "2024-01-01 18:26:44-07 MacBook-Air system_installd[583]: PackageKit: Running idle tasks",
+                "2024-01-01 18:26:44-07 MacBook-Air system_installd[583]: PackageKit: Removing client PKInstallDaemonClient pid=653, uid=0 (/usr/sbin/installer)",
+                "2024-01-01 18:26:44-07 MacBook-Air system_installd[583]: PackageKit: Done with sandbox removals",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]: Running install actions",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]: Removing temporary directory \"/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/T//Install.653Test01\"",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]: Finalize disk \"Macintosh HD\"",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]: Notifying system of updated components",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]: ",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]: **** Summary Information ****",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]:   Operation      Elapsed time",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]: -----------------------------",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]:        disk      0.00 seconds",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]:      script      0.00 seconds",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]:        zero      0.00 seconds",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]:     install      1.01 seconds",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]:     -total-      1.01 seconds",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[653]: ",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[656]: Product archive /private/var/run/InstallBundle/Applications/694-33878-A/AppExtras_MacAppContent/MAContent10_AssetPack_0325_AppleLoopsGarageBand1.pkg trustLevel=501",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[656]: -[IFDInstallController(Private) _buildInstallPlanReturningError:]: location = file://localhost",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[656]: -[IFDInstallController(Private) _buildInstallPlanReturningError:]: file://localhost/private/var/run/InstallBundle/Applications/694-33878-A/AppExtras_MacAppContent/MAContent10_AssetPack_0325_AppleLoopsGarageBand1.pkg#MAContent10_AssetPack_0325_AppleLoopsGarageBand1.pkg",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[656]: Set authorization level to root for session",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[656]: Authorization is being checked, waiting until authorization arrives.",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[656]: Administrator authorization granted.",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[656]: Packages have been authorized for installation.",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[656]: Will use PK session",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[656]: Using authorization level of root for IFPKInstallElement",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[656]: Starting installation:",
+                "2024-01-01 18:26:44-07 MacBook-Air installer[656]: Configuring volume \"Macintosh HD\""
+            ]
+        }
+    },
+    "event_type": 9003,
+    "event_type_name": "log_collection",
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "metadata": {
+        "product": "Device Telemetry Stream",
+        "schemaVersion": "1.0",
+        "vendor": "Jamf"
+    },
+    "time": "2024-01-01T14:34:45.873Z",
+    "uuid": "4441DE12-B8C6-57FE-8864-AFC9FE5810DC"
+}

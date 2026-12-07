@@ -1,0 +1,60 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect Telemetry V2 log_collection event to OCSF Live Evidence Info (5040), activity Query (1).
+  Golden cases: tests/cases/telemetry-v2/log_collection/. Mapping rules: tests/cases/telemetry-v2/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        log_collection: Jamf collected lines from a log file (Jamf collection event 9003).
+        Mapping rules: tests/cases/telemetry-v2/README.md (real input).
+
+  - id: eval
+    filter: "true"
+    description: "Class: Live Evidence Info (5040), activity Query (1)."
+    conf:
+      add:
+        - name: class_uid
+          value: "5040"
+        - name: class_name
+          value: "'Live Evidence Info'"
+        - name: category_uid
+          value: "5"
+        - name: category_name
+          value: "'Discovery'"
+        - name: activity_id
+          value: "1"
+        - name: activity_name
+          value: "'Query'"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every Telemetry V2 event: type, time, metadata, device, unmapped."
+    conf:
+      processor: jamf_tv2_common_base
+
+  - id: eval
+    filter: "true"
+    description: "query_evidence: the log file. The collected lines go to unmapped.log_collection."
+    conf:
+      add:
+        - name: query_evidence
+          value: >-
+            ({query_type_id: 2, query_type: 'File',
+            file: {name: (jamf.event.log_collection.path || [])[0].split('/').pop(), path: (jamf.event.log_collection.path || [])[0], type_id: 1, type: 'Regular File'}})
+        - name: query_result_id
+          value: "1"
+        - name: query_result
+          value: "'Exists'"
+        - name: unmapped.log_collection
+          value: "({paths: jamf.event.log_collection.path, lines: jamf.event.log_collection.texts})"
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_tv2_common_finalise

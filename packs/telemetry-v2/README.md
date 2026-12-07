@@ -1,19 +1,41 @@
-# Jamf Protect Telemetry V2 to OCSF (planned)
+# Jamf Protect Telemetry V2 to OCSF
 
-This folder is a placeholder. The pack does not exist yet.
+## About this pack
 
-- Pack ID: `cc-jamf-protect-telemetry-v2-ocsf`
-- Source data: Jamf Protect Telemetry V2: Endpoint Security events from macOS (for example process exec and fork, file create and rename, authentication, login, XProtect, launch items, mounts).
-- Likely OCSF classes: Several OCSF classes, one per event type: for example Process Activity (1007), File System Activity (1001), Authentication (3002), Account Change (3001).
+This pack maps Jamf Protect **Telemetry V2** events to OCSF 1.10.0. Telemetry V2 events are Apple Endpoint Security (ES) messages from macOS, plus Jamf's own collection events.
 
-## Before the pack starts
+| Event types | OCSF class |
+|---|---|
+| `exec` | Process Activity (1007) |
+| `mount`, `unmount` | File System Activity (1001) |
+| `btm-launch-item-remove` | Scheduled Job Activity (1006) |
+| `od-create-user`, `od-modify-password`, `od-attribute-set` | Account Change (3001) |
+| `od-group-add` | Group Management (3006) |
+| `bios_uefi`, `system_performance` | Device Inventory Info (5001) |
+| `file_collection`, `log_collection` | Live Evidence Info (5040) |
 
-- Jamf publishes no Telemetry V2 samples. `reference/jamfprotect/telemetry/` holds the **legacy** telemetry format (BSM audit events, `AUE_*`), which is different. Real, sanitised Telemetry V2 events are needed before the pack starts.
-- The OCSF validator checks only Detection Finding (2004) today. Switch it to the full OCSF 1.10.0 export before the first case of another class.
+- Events with another `event_type_name` pass through unchanged with `jamf_ocsf_unsupported: true`.
+- The pack has no sources, destinations or event breaking.
+- Start with the `jamf_tv2_dispatch` pipeline. It lists the supported event types and the pipeline for each one.
 
-## To create the pack
+## Deployment
 
-1. Add `package.json` (`"name": "cc-jamf-protect-telemetry-v2-ocsf"`). The test harness treats `packs/telemetry-v2/` as a pack as soon as `package.json` exists, and then needs at least one golden case in `tests/cases/telemetry-v2/`.
-2. Add `default/pipelines/route.yml` and a dispatcher pipeline with one Chain per event type, like `packs/alerts/`.
-3. Each pack is self-contained: a Chain can target only pipelines of the same pack. Copy shared pipelines from `packs/alerts/` where needed.
-4. Run `make pack-samples` and `make test`.
+1. Install the pack.
+2. Create a route with a filter that selects Jamf Protect Telemetry V2 events. Set its pipeline to `pack:cc-jamf-protect-telemetry-v2-ocsf`.
+3. Make sure each event has one telemetry JSON document in `_raw`.
+
+Do not send Jamf Protect alerts or unified logs to this pack. Use `cc-jamf-protect-alerts-ocsf` for alerts.
+
+## Release notes
+
+### Version 0.1.0 - 2026-12-07
+
+- First version: 12 Telemetry V2 event types, checked against real events.
+
+## Contributing
+
+See the source repository README for the test suite. The mapping rules are in `tests/cases/telemetry-v2/README.md`.
+
+## License
+
+MIT. See LICENSE.

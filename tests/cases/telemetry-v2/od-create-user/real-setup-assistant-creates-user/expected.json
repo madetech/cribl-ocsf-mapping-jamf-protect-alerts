@@ -1,0 +1,117 @@
+{
+  "class_uid": 3001,
+  "class_name": "Account Change",
+  "category_uid": 3,
+  "category_name": "Identity & Access Management",
+  "activity_id": 1,
+  "activity_name": "Create",
+  "type_uid": 300101,
+  "type_name": "Account Change: Create",
+  "time": 1704119771279,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "E3E5AA7D-4066-5967-80ED-7FB13F875EE9",
+    "event_code": "od-create-user",
+    "logged_time": 1704119771895,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 141,
+    "open_directory": {
+      "node_name": "/Local/Default",
+      "db_path": "/var/db/dslocal/nodes/Default"
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 718,
+      "uid": "850EE889-8F17-5F70-8B43-1DD1A211B974",
+      "path": "/System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbsystemadministration",
+      "name": "mbsystemadministration",
+      "created_time": 1704119029001,
+      "user": {
+        "name": "root",
+        "uid": "0"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.mbsystemadministration",
+        "cdhash": "e25f1189d326140c4fce27458fced6140dba18c7",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "mbsystemadministration",
+        "path": "/System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbsystemadministration",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 689136,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "e27baf44e6a247a568ee2db70a0690832464df7a"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "b017fa0f67417ea8763eae2fccdaf7a9fe86d0793af40dbce0ca3a27763c59a4"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 1,
+        "uid": "39483F8B-A382-5239-9828-7FA93DEBBA93",
+        "path": "/sbin/launchd",
+        "name": "launchd",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 34760
+    },
+    "user": {
+      "name": "root",
+      "uid": "0"
+    }
+  },
+  "status_id": 1,
+  "status": "Success",
+  "status_code": "0",
+  "user": {
+    "name": "jane.doe"
+  }
+}

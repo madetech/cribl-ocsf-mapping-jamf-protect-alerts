@@ -1,0 +1,67 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Builds one OCSF process object in __proc from one Endpoint Security process in __proc_src.
+  The calling pipeline sets __proc_src, chains here, then assigns __proc (for example to actor.process).
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        __proc_src is an Endpoint Security process as Jamf writes it: audit_token, executable,
+        signing_id, team_id, cdhash, start_time, ppid, parent_audit_token, ...
+        Every run sets __proc to a new object, so an earlier __proc that the caller assigned is not changed.
+
+  - id: eval
+    filter: "__proc_src"
+    description: "process: pid, uid, path, name, command line, start time, user, Apple code-signing details."
+    conf:
+      add:
+        - name: __proc
+          value: "{}"
+        - name: __proc.pid
+          value: "__proc_src.audit_token.pid"
+        - name: __proc.uid
+          value: "__proc_src.audit_token.uuid"
+        - name: __proc.path
+          value: "(__proc_src.executable || {}).path || __proc_src.audit_token.exec_path"
+        - name: __proc.name
+          value: "__proc.path ? __proc.path.split('/').pop() : undefined"
+        - name: __proc.cmd_line
+          value: "__proc_src.audit_token.command_line || undefined"
+        - name: __proc.created_time
+          value: "__proc_src.start_time ? Date.parse(__proc_src.start_time) : undefined"
+        - name: __proc.user
+          value: >-
+            ({name: __proc_src.audit_token.e_username || undefined, uid: String(__proc_src.audit_token.euid)})
+        - name: __proc.xattributes
+          value: >-
+            ({signing_id: __proc_src.signing_id || undefined, team_id: __proc_src.team_id || undefined,
+            cdhash: __proc_src.cdhash || undefined, is_platform_binary: __proc_src.is_platform_binary})
+
+  - id: eval
+    filter: "__proc_src && __proc_src.executable"
+    description: "process.file: the executable, its size and its SHA-1 and SHA-256 hashes."
+    conf:
+      add:
+        - name: __proc.file
+          value: >-
+            ({name: __proc_src.executable.path.split('/').pop(), path: __proc_src.executable.path,
+            type_id: 1, type: 'Regular File', size: (__proc_src.executable.stat || {}).st_size,
+            hashes: [{algorithm_id: 2, algorithm: 'SHA-1', value: __proc_src.executable.sha1},
+            {algorithm_id: 3, algorithm: 'SHA-256', value: __proc_src.executable.sha256}]})
+
+  - id: eval
+    filter: "__proc_src && __proc_src.parent_audit_token"
+    description: "process.parent_process: pid, uid, path, name and user from the parent audit token."
+    conf:
+      add:
+        - name: __proc.parent_process
+          value: >-
+            ({pid: __proc_src.parent_audit_token.pid, uid: __proc_src.parent_audit_token.uuid,
+            path: __proc_src.parent_audit_token.exec_path || undefined,
+            name: __proc_src.parent_audit_token.exec_path ? __proc_src.parent_audit_token.exec_path.split('/').pop() : undefined,
+            cmd_line: __proc_src.parent_audit_token.command_line || undefined,
+            user: {name: __proc_src.parent_audit_token.e_username || undefined, uid: String(__proc_src.parent_audit_token.euid)}})

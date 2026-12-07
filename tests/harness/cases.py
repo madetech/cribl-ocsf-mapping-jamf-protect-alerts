@@ -14,6 +14,13 @@ class GoldenCase:
     expected_event: dict
 
     @property
+    def source_event_type(self) -> str:
+        """The event type named in the input: alerts use eventType (inside the optional forwarding
+        wrapper input), Telemetry V2 uses event_type_name."""
+        event = self.input_alert.get("input", self.input_alert)
+        return event.get("eventType") or event.get("event_type_name")
+
+    @property
     def id(self) -> str:
         return f"{self.pack}/{self.event_type}/{self.name}"
 

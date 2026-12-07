@@ -1,0 +1,123 @@
+{
+  "class_uid": 1006,
+  "class_name": "Scheduled Job Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 3,
+  "activity_name": "Delete",
+  "type_uid": 100603,
+  "type_name": "Scheduled Job Activity: Delete",
+  "time": 1704119739906,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "B762BE9A-B27B-5DDB-B53A-257731CB0682",
+    "event_code": "btm-launch-item-remove",
+    "logged_time": 1704119771895,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 125,
+    "btm_item": {
+      "item_type": 4,
+      "legacy": true,
+      "managed": true
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 536,
+      "uid": "10487B30-1577-5BA8-93E6-063FCDC21908",
+      "path": "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd",
+      "name": "backgroundtaskmanagementd",
+      "created_time": 1704119021000,
+      "user": {
+        "name": "root",
+        "uid": "0"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.backgroundtaskmanagementd",
+        "cdhash": "c28854a0d6b8aa4e999ca7fa72a6385171738f71",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "backgroundtaskmanagementd",
+        "path": "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 759888,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "add84a5b1b15387e8d4576b389e1481af5f1b88b"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "2bf34c3b718154151cbdb9f26cb409d4ce7015511475e370b37c2fb305af7836"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 1,
+        "uid": "39483F8B-A382-5239-9828-7FA93DEBBA93",
+        "path": "/sbin/launchd",
+        "name": "launchd",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 34742
+    },
+    "user": {
+      "name": "root",
+      "uid": "0"
+    }
+  },
+  "job": {
+    "name": "com.jamf.setupmanager.plist",
+    "type_id": 4,
+    "type": "Launchd",
+    "file": {
+      "name": "com.jamf.setupmanager.plist",
+      "path": "/Library/LaunchDaemons/com.jamf.setupmanager.plist",
+      "type_id": 1,
+      "type": "Regular File"
+    }
+  }
+}

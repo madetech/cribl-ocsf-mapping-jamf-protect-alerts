@@ -28,9 +28,7 @@ def test_expected_output_is_valid_ocsf(case):
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c.id)
 def test_input_is_filed_under_its_event_type(case):
-    alert = case.input_alert.get("input", case.input_alert)
-
-    assert alert["eventType"] == case.event_type
+    assert case.source_event_type == case.event_type
 
 
 @pytest.mark.parametrize("pack", config.PACKS, ids=lambda p: p.name)

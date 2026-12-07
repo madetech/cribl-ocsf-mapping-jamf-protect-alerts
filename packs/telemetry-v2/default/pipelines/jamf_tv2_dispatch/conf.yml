@@ -1,0 +1,111 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Entry point. Parses the Telemetry V2 event and chains to one pipeline per Jamf event_type_name.
+  Read this pipeline to see which telemetry event types the pack supports.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        Jamf Protect Telemetry V2 to OCSF 1.10.0.
+        1. Parse the event JSON in _raw into jamf. Telemetry has no forwarding wrapper: the envelope
+           fields (caid, certid, context, timestamp) are at the top level next to the event.
+        2. Chain to the pipeline for the event's event_type_name.
+        3. Flag events with an event_type_name that has no pipeline. These pass through unchanged.
+
+  - id: serde
+    filter: "true"
+    description: Parse the event JSON in _raw into jamf.
+    conf:
+      mode: extract
+      type: json
+      srcField: _raw
+      dstField: jamf
+
+  # ---- One Chain per supported event_type_name ----
+
+  - id: chain
+    filter: "jamf.event_type_name == 'exec'"
+    description: "exec: a process ran a new executable."
+    conf:
+      processor: jamf_tv2_exec_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'mount'"
+    description: "mount: a file system was mounted."
+    conf:
+      processor: jamf_tv2_mount_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'unmount'"
+    description: "unmount: a file system was unmounted."
+    conf:
+      processor: jamf_tv2_unmount_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'btm-launch-item-remove'"
+    description: "btm-launch-item-remove: a launch item was removed."
+    conf:
+      processor: jamf_tv2_btm_launch_item_remove_to_ocsf_1006
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-create-user'"
+    description: "od-create-user: a local user account was created."
+    conf:
+      processor: jamf_tv2_od_create_user_to_ocsf_3001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-modify-password'"
+    description: "od-modify-password: an account password was changed."
+    conf:
+      processor: jamf_tv2_od_modify_password_to_ocsf_3001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-attribute-set'"
+    description: "od-attribute-set: an account attribute was set."
+    conf:
+      processor: jamf_tv2_od_attribute_set_to_ocsf_3001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-group-add'"
+    description: "od-group-add: a member was added to a group."
+    conf:
+      processor: jamf_tv2_od_group_add_to_ocsf_3006
+
+  - id: chain
+    filter: "jamf.event_type_name == 'bios_uefi'"
+    description: "bios_uefi: firmware versions were collected."
+    conf:
+      processor: jamf_tv2_bios_uefi_to_ocsf_5001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'system_performance'"
+    description: "system_performance: performance metrics were collected."
+    conf:
+      processor: jamf_tv2_system_performance_to_ocsf_5001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'file_collection'"
+    description: "file_collection: a file was collected."
+    conf:
+      processor: jamf_tv2_file_collection_to_ocsf_5040
+
+  - id: chain
+    filter: "jamf.event_type_name == 'log_collection'"
+    description: "log_collection: log lines were collected."
+    conf:
+      processor: jamf_tv2_log_collection_to_ocsf_5040
+
+  # ---- Unsupported event_type_name ----
+
+  - id: eval
+    filter: "!class_uid"
+    description: No pipeline matched. Pass the original event through with a flag.
+    conf:
+      add:
+        - name: jamf_ocsf_unsupported
+          value: "true"
+      remove: [jamf]

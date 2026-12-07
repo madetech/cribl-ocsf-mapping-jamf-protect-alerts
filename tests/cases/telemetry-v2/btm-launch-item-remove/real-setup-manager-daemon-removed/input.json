@@ -1,0 +1,150 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 10,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704119771895,
+    "timestamp_received_iso": "2024-01-01T14:36:11.895Z",
+    "action": {
+        "result": {
+            "result": {
+                "auth": 0
+            },
+            "result_type": 0
+        }
+    },
+    "action_type": 1,
+    "action_type_name": "notify",
+    "event": {
+        "btm_launch_item_remove": {
+            "app": null,
+            "app_token": null,
+            "instigator": null,
+            "instigator_token": null,
+            "item": {
+                "app_url": "",
+                "item_type": 4,
+                "item_url": "file:///Library/LaunchDaemons/com.jamf.setupmanager.plist",
+                "legacy": true,
+                "managed": true,
+                "uid": 4294967294
+            }
+        }
+    },
+    "event_type": 125,
+    "event_type_name": "btm-launch-item-remove",
+    "global_seq_num": 880,
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "mach_time": 18524658678,
+    "metadata": {
+        "product": "Device Telemetry Stream",
+        "schemaVersion": "1.0",
+        "vendor": "Jamf"
+    },
+    "process": {
+        "audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd",
+            "pid": 536,
+            "pidversion": 1286,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.backgroundtaskmanagementd",
+            "uuid": "10487B30-1577-5BA8-93E6-063FCDC21908"
+        },
+        "cdhash": "c28854a0d6b8aa4e999ca7fa72a6385171738f71",
+        "codesigning_flags": 637631233,
+        "cs_validation_category": 1,
+        "executable": {
+            "path": "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd",
+            "path_truncated": false,
+            "sha1": "add84a5b1b15387e8d4576b389e1481af5f1b88b",
+            "sha256": "2bf34c3b718154151cbdb9f26cb409d4ce7015511475e370b37c2fb305af7836",
+            "stat": {
+                "st_atimespec": "2023-11-20T02:06:56.000Z",
+                "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                "st_blksize": 4096,
+                "st_blocks": 576,
+                "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                "st_dev": 16777233,
+                "st_flags": 524320,
+                "st_gen": 0,
+                "st_gid": 0,
+                "st_ino": 1152921500312262638,
+                "st_mode": 33261,
+                "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                "st_nlink": 1,
+                "st_rdev": 0,
+                "st_size": 759888,
+                "st_uid": 0
+            }
+        },
+        "group_id": 536,
+        "is_es_client": false,
+        "is_platform_binary": true,
+        "original_ppid": 1,
+        "parent_audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/sbin/launchd",
+            "pid": 1,
+            "pidversion": 716,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.xpc.launchd",
+            "uuid": "39483F8B-A382-5239-9828-7FA93DEBBA93"
+        },
+        "ppid": 1,
+        "responsible_audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd",
+            "pid": 536,
+            "pidversion": 1286,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.backgroundtaskmanagementd",
+            "uuid": "10487B30-1577-5BA8-93E6-063FCDC21908"
+        },
+        "session_id": 536,
+        "signing_id": "com.apple.backgroundtaskmanagementd",
+        "start_time": "2024-01-01T14:23:41.000Z",
+        "team_id": null,
+        "tty": null
+    },
+    "seq_num": 1,
+    "thread": {
+        "thread_id": 34742,
+        "uuid": "E5D55D43-574E-56CB-8A8F-3014604CBCC0"
+    },
+    "time": "2024-01-01T14:35:39.906Z",
+    "uuid": "B762BE9A-B27B-5DDB-B53A-257731CB0682"
+}

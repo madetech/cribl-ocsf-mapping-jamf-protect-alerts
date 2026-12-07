@@ -1,0 +1,123 @@
+{
+  "class_uid": 1001,
+  "class_name": "File System Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 13,
+  "activity_name": "Unmount",
+  "type_uid": 100113,
+  "type_name": "File System Activity: Unmount",
+  "time": 1704119676024,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "EB36AD06-561E-588A-A7EF-91C712840120",
+    "event_code": "unmount",
+    "logged_time": 1704119677499,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "MacBook Air",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 23,
+    "mount": {
+      "mounted_from": "/dev/disk6s2",
+      "fs_type": "hfs",
+      "device_model": "Disk Image",
+      "media_name": "DiscRecording 9.0.3d5",
+      "protocol": "Virtual Interface",
+      "is_removable": true,
+      "is_network_volume": false
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 401,
+      "uid": "574307E9-5CB7-5174-B3ED-A32AC0ACC37A",
+      "path": "/usr/libexec/diskarbitrationd",
+      "name": "diskarbitrationd",
+      "created_time": 1704119019001,
+      "user": {
+        "name": "root",
+        "uid": "0"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.diskarbitrationd",
+        "cdhash": "99d66cd3b4d2008a0ac5008a944b949fcf41439b",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "diskarbitrationd",
+        "path": "/usr/libexec/diskarbitrationd",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 494736,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "d4b78984991b1e98e11fd1235e9b5655c23b72ce"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "47931f2e9e1e81186c7c1aa0e8e8538ebf8332c09d1e8ce3886a1e10813a4ade"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 1,
+        "uid": "39483F8B-A382-5239-9828-7FA93DEBBA93",
+        "path": "/sbin/launchd",
+        "name": "launchd",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 31294
+    },
+    "user": {
+      "name": "root",
+      "uid": "0"
+    }
+  },
+  "file": {
+    "name": "mount",
+    "path": "/private/tmp/install-chrome.Test01/mount",
+    "type_id": 2,
+    "type": "Folder",
+    "volume": "Google Chrome"
+  }
+}

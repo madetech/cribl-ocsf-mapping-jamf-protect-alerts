@@ -1,0 +1,61 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect Telemetry V2 bios_uefi event to OCSF Device Inventory Info (5001), activity Collect (2).
+  Golden cases: tests/cases/telemetry-v2/bios_uefi/. Mapping rules: tests/cases/telemetry-v2/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        bios_uefi: Jamf collected the firmware versions of the Mac (Jamf collection event 9004).
+        Mapping rules: tests/cases/telemetry-v2/README.md (real input).
+
+  - id: eval
+    filter: "true"
+    description: "Class: Device Inventory Info (5001), activity Collect (2)."
+    conf:
+      add:
+        - name: class_uid
+          value: "5001"
+        - name: class_name
+          value: "'Device Inventory Info'"
+        - name: category_uid
+          value: "5"
+        - name: category_name
+          value: "'Discovery'"
+        - name: activity_id
+          value: "2"
+        - name: activity_name
+          value: "'Collect'"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every Telemetry V2 event: type, time, metadata, device, unmapped."
+    conf:
+      processor: jamf_tv2_common_base
+
+  - id: eval
+    filter: "true"
+    description: "device.hw_info: firmware version and CPU architecture."
+    conf:
+      add:
+        - name: device.hw_info.bios_ver
+          value: "jamf.event.bios_uefi.bios['system-firmware-version']"
+        - name: device.hw_info.cpu_architecture_id
+          value: >-
+            jamf.event.bios_uefi.architecture == 'arm64' ? 2 : (jamf.event.bios_uefi.architecture == 'x86_64' ? 1 : 99)
+        - name: device.hw_info.cpu_architecture
+          value: >-
+            jamf.event.bios_uefi.architecture == 'arm64' ? 'ARM' : (jamf.event.bios_uefi.architecture == 'x86_64' ? 'x86' : jamf.event.bios_uefi.architecture)
+        - name: unmapped.bios_uefi
+          value: >-
+            ({firmware_version: jamf.event.bios_uefi.bios['firmware-version'], architecture: jamf.event.bios_uefi.architecture})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_tv2_common_finalise

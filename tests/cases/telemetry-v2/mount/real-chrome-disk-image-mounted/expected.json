@@ -1,0 +1,125 @@
+{
+  "class_uid": 1001,
+  "class_name": "File System Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 12,
+  "activity_name": "Mount",
+  "type_uid": 100112,
+  "type_name": "File System Activity: Mount",
+  "time": 1704119653773,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "932F13F6-AC62-53F9-951E-25295F7DEFDA",
+    "event_code": "mount",
+    "logged_time": 1704119654755,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "MacBook Air",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 22,
+    "mount": {
+      "mounted_from": "/dev/disk6s2",
+      "fs_type": "hfs",
+      "device_model": "Disk Image",
+      "media_name": "DiscRecording 9.0.3d5",
+      "protocol": "Virtual Interface",
+      "is_removable": true,
+      "is_network_volume": false
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 4087,
+      "uid": "09F27FDD-11B7-531D-8709-C6ACDF19B092",
+      "path": "/System/Library/Filesystems/hfs.fs/Contents/Resources/mount_hfs",
+      "name": "mount_hfs",
+      "cmd_line": "/sbin/mount_hfs -u 99 -g 99 -m 755 -o nodev -o noowners -o nosuid -o rdonly -o nobrowse -o nofollow /dev/disk6s2 /private/tmp/install-chrome.Test01/mount",
+      "created_time": 1704119653001,
+      "user": {
+        "name": "root",
+        "uid": "0"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.mount_hfs",
+        "cdhash": "45eb3e73b6462745cd4536f4e475b85c3e932ab5",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "mount_hfs",
+        "path": "/System/Library/Filesystems/hfs.fs/Contents/Resources/mount_hfs",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 137392,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "a7447bc721354e6db88823557306d14df6c19613"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "ac6f3cf6f2e53e88f3ebeb1d7951cad096cbe87961e5c70d92666f58d70ff688"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 4086,
+        "uid": "569A08D5-2A2D-5DA3-BDAD-5DCA1F07D375",
+        "path": "/sbin/mount",
+        "name": "mount",
+        "cmd_line": "/sbin/mount -t hfs -k -o -u=99,-g=99,-m=755,nodev,noowners,nosuid,rdonly,nobrowse /dev/disk6s2 /private/tmp/install-chrome.Test01/mount",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 30892
+    },
+    "user": {
+      "name": "root",
+      "uid": "0"
+    }
+  },
+  "file": {
+    "name": "mount",
+    "path": "/private/tmp/install-chrome.Test01/mount",
+    "type_id": 2,
+    "type": "Folder",
+    "volume": "Google Chrome"
+  }
+}

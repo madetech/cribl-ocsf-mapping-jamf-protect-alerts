@@ -1,0 +1,72 @@
+jamf_bios_uefi_real_firmware_versions:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_bios_uefi_real_firmware_versions.json
+  size: 1191
+jamf_btm_launch_item_remove_real_setup_manager_daemon_removed:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_btm_launch_item_remove_real_setup_manager_daemon_removed.json
+  size: 3949
+jamf_exec_real_xpcproxy_runs_diagnosticd:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_exec_real_xpcproxy_runs_diagnosticd.json
+  size: 6134
+jamf_file_collection_real_crash_report:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_file_collection_real_crash_report.json
+  size: 18932
+jamf_log_collection_real_install_log:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_log_collection_real_install_log.json
+  size: 10605
+jamf_mount_real_chrome_disk_image_mounted:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_mount_real_chrome_disk_image_mounted.json
+  size: 5287
+jamf_od_attribute_set_real_setup_assistant_sets_real_name:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_attribute_set_real_setup_assistant_sets_real_name.json
+  size: 6247
+jamf_od_create_user_real_setup_assistant_creates_user:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_create_user_real_setup_assistant_creates_user.json
+  size: 6130
+jamf_od_group_add_real_user_added_to_admin:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_group_add_real_user_added_to_admin.json
+  size: 6190
+jamf_od_modify_password_real_setup_assistant_sets_password:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_modify_password_real_setup_assistant_sets_password.json
+  size: 6162
+jamf_system_performance_real_task_metrics:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_system_performance_real_task_metrics.json
+  size: 4890
+jamf_unmount_real_chrome_disk_image_unmounted:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_unmount_real_chrome_disk_image_unmounted.json
+  size: 4878

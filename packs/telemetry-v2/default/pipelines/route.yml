@@ -1,0 +1,15 @@
+id: default
+groups: {}
+comments: []
+routes:
+  - id: jamf_protect_telemetry_v2
+    name: Jamf Protect Telemetry V2
+    final: true
+    disabled: false
+    pipeline: jamf_tv2_dispatch
+    description: Send every event to the dispatcher. The dispatcher lists the supported telemetry event types.
+    clones: []
+    enableOutputExpression: false
+    outputExpression: null
+    filter: "true"
+    output: default

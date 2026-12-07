@@ -1,0 +1,56 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect Telemetry V2 system_performance event to OCSF Device Inventory Info (5001), activity Collect (2).
+  Golden cases: tests/cases/telemetry-v2/system_performance/. Mapping rules: tests/cases/telemetry-v2/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        system_performance: Jamf collected performance metrics of the Mac and its busiest tasks (Jamf collection event 9001).
+        Mapping rules: tests/cases/telemetry-v2/README.md (real input).
+
+  - id: eval
+    filter: "true"
+    description: "Class: Device Inventory Info (5001), activity Collect (2)."
+    conf:
+      add:
+        - name: class_uid
+          value: "5001"
+        - name: class_name
+          value: "'Device Inventory Info'"
+        - name: category_uid
+          value: "5"
+        - name: category_name
+          value: "'Discovery'"
+        - name: activity_id
+          value: "2"
+        - name: activity_name
+          value: "'Collect'"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every Telemetry V2 event: type, time, metadata, device, unmapped."
+    conf:
+      processor: jamf_tv2_common_base
+
+  - id: eval
+    filter: "true"
+    description: "device.model and the performance metrics (one page of tasks)."
+    conf:
+      add:
+        - name: device.model
+          value: "jamf.event.system_performance.metrics.hw_model"
+        - name: unmapped.system_performance
+          value: >-
+            ({page: (jamf.event.system_performance.page_info || {}).page, pages: (jamf.event.system_performance.page_info || {}).total,
+            tasks: jamf.event.system_performance.metrics.tasks})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_tv2_common_finalise

@@ -1,0 +1,62 @@
+{
+  "class_uid": 5001,
+  "class_name": "Device Inventory Info",
+  "category_uid": 5,
+  "category_name": "Discovery",
+  "activity_id": 2,
+  "activity_name": "Collect",
+  "type_uid": 500102,
+  "type_name": "Device Inventory Info: Collect",
+  "time": 1704119627079,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "7AAEE958-ED48-5E53-B820-071AF9696C99",
+    "event_code": "bios_uefi",
+    "logged_time": 1704119632796,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "MacBook Air",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002",
+      "bios_ver": "mBoot-20457.41.3",
+      "cpu_architecture_id": 2,
+      "cpu_architecture": "ARM"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 9004,
+    "bios_uefi": {
+      "firmware_version": "mBoot-18000.161.10.701.1",
+      "architecture": "arm64"
+    }
+  }
+}

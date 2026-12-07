@@ -1,0 +1,155 @@
+{
+  "class_uid": 1007,
+  "class_name": "Process Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 1,
+  "activity_name": "Launch",
+  "type_uid": 100701,
+  "type_name": "Process Activity: Launch",
+  "time": 1704119625847,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "3D951B96-B813-50C7-9ADC-CAE0B45F2C57",
+    "event_code": "exec",
+    "logged_time": 1704119632674,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "MacBook Air",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 9
+  },
+  "actor": {
+    "process": {
+      "pid": 4059,
+      "uid": "D9724070-3CE6-58FB-94FF-7DC56A942E71",
+      "path": "/usr/libexec/xpcproxy",
+      "name": "xpcproxy",
+      "cmd_line": "xpcproxy com.apple.diagnosticd",
+      "created_time": 1704119625001,
+      "user": {
+        "name": "root",
+        "uid": "0"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.xpc.proxy",
+        "cdhash": "4c461acf7e397355ee00cc969cc888a7b0d35b44",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "xpcproxy",
+        "path": "/usr/libexec/xpcproxy",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232736,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "e8eb2d5764b8a095bfa00440c73a1c71b4d6ef09"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "14cc49dee312fcf241eb7b1892c7665fe01cc40c2f6bb74fd9654342b2291fe1"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 1,
+        "uid": "39483F8B-A382-5239-9828-7FA93DEBBA93",
+        "path": "/sbin/launchd",
+        "name": "launchd",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 30118
+    },
+    "user": {
+      "name": "root",
+      "uid": "0"
+    }
+  },
+  "process": {
+    "pid": 4059,
+    "uid": "52CDDDCD-2E5D-5A0C-827E-06D80C9F4AF1",
+    "path": "/usr/libexec/diagnosticd",
+    "name": "diagnosticd",
+    "cmd_line": "/usr/libexec/diagnosticd",
+    "created_time": 1704119625001,
+    "user": {
+      "name": "root",
+      "uid": "0"
+    },
+    "xattributes": {
+      "signing_id": "com.apple.diagnosticd",
+      "cdhash": "0d41508818de832a8949d0dee6cc19020b1723a5",
+      "is_platform_binary": true
+    },
+    "file": {
+      "name": "diagnosticd",
+      "path": "/usr/libexec/diagnosticd",
+      "type_id": 1,
+      "type": "Regular File",
+      "size": 232784,
+      "hashes": [
+        {
+          "algorithm_id": 2,
+          "algorithm": "SHA-1",
+          "value": "ac154c90e02a87d99eb290a275a79f7748c3fb5a"
+        },
+        {
+          "algorithm_id": 3,
+          "algorithm": "SHA-256",
+          "value": "944570ff1b3411c10ad3df21b905e43f88acbcfb1251b30751a4ec4b1d97d38f"
+        }
+      ]
+    },
+    "parent_process": {
+      "pid": 1,
+      "uid": "39483F8B-A382-5239-9828-7FA93DEBBA93",
+      "path": "/sbin/launchd",
+      "name": "launchd",
+      "user": {
+        "name": "root",
+        "uid": "0"
+      }
+    },
+    "working_directory": "/"
+  }
+}

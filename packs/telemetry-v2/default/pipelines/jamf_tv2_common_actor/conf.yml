@@ -1,0 +1,31 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  actor: the process that caused the event. __actor_src when the event pipeline sets it (for example
+  an Open Directory instigator), else the Endpoint Security process of the message (jamf.process).
+functions:
+  - id: eval
+    filter: "true"
+    description: "Select the actor process."
+    conf:
+      add:
+        - name: __proc_src
+          value: "__actor_src || jamf.process"
+
+  - id: chain
+    filter: "true"
+    description: "Build the actor process object."
+    conf:
+      processor: jamf_tv2_common_process_object
+
+  - id: eval
+    filter: "__proc"
+    description: "actor: the process, its user, and the thread id from the message."
+    conf:
+      add:
+        - name: actor
+          value: "({process: __proc, user: __proc.user})"
+        - name: actor.process.tid
+          value: "(jamf.thread || {}).thread_id"
