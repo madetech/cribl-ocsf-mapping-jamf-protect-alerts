@@ -1,0 +1,124 @@
+{
+  "class_uid": 3002,
+  "class_name": "Authentication",
+  "category_uid": 3,
+  "category_name": "Identity & Access Management",
+  "activity_id": 2,
+  "activity_name": "Logoff",
+  "type_uid": 300202,
+  "type_name": "Authentication: Logoff",
+  "time": 1704125160500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000905",
+    "event_code": "screensharing-detach",
+    "logged_time": 1704121500900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 119
+  },
+  "actor": {
+    "process": {
+      "pid": 5210,
+      "uid": "5E000000-0000-4000-8000-000000005210",
+      "path": "/System/Library/CoreServices/RemoteManagement/screensharingd.bundle/Contents/MacOS/screensharingd",
+      "name": "screensharingd",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "root",
+        "uid": "0"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.screensharingd",
+        "cdhash": "228ec3503431a2245971b15f6b080c29bd97b2f1",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "screensharingd",
+        "path": "/System/Library/CoreServices/RemoteManagement/screensharingd.bundle/Contents/MacOS/screensharingd",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "c1acc3f6ca8a906f0098e974d727ea0ad6bf1f11"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "c6089a89305e3ba7b692d65900e5affe00c3b739e206ada5ff04379416abf7b7"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 1,
+        "uid": "5E000000-0000-4000-8000-000000000001",
+        "path": "/sbin/launchd",
+        "name": "launchd",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 50105
+    },
+    "user": {
+      "name": "root",
+      "uid": "0"
+    }
+  },
+  "user": {
+    "name": "unknown"
+  },
+  "service": {
+    "name": "Screen Sharing"
+  },
+  "logon_type_id": 10,
+  "logon_type": "Remote Interactive",
+  "is_remote": true,
+  "src_endpoint": {
+    "ip": "192.0.2.60"
+  },
+  "session": {
+    "uid": "257"
+  },
+  "status_id": 1,
+  "status": "Success"
+}

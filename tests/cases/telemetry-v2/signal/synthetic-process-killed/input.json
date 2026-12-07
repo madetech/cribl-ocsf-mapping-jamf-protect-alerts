@@ -1,0 +1,300 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 10,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704123420900,
+    "timestamp_received_iso": "2024-01-01T15:37:00.900Z",
+    "action": {
+        "result": {
+            "result": {
+                "auth": 0
+            },
+            "result_type": 0
+        }
+    },
+    "action_type": 1,
+    "action_type_name": "notify",
+    "event": {
+        "signal": {
+            "sig": 9,
+            "target": {
+                "audit_token": {
+                    "asid": 100015,
+                    "auid": 501,
+                    "e_username": "testuser",
+                    "egid": 20,
+                    "euid": 501,
+                    "exec_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+                    "pid": 6090,
+                    "pidversion": 1000,
+                    "rgid": 20,
+                    "ruid": 501,
+                    "signing_id": "com.apple.Safari",
+                    "uuid": "5E000000-0000-4000-8000-000000006090"
+                },
+                "cdhash": "9d830877a5c8290dca70d30183345ab194c0c584",
+                "codesigning_flags": 637631233,
+                "cs_validation_category": 1,
+                "executable": {
+                    "path": "/Applications/Safari.app/Contents/MacOS/Safari",
+                    "path_truncated": false,
+                    "sha1": "8615d10684fb64430fe32ffcb6c9af7f49a22687",
+                    "sha256": "5ee0c4e3bfba9cd86980fc890b9c3d461ad33817cd0cec0f7af612d1b6b0b5a3",
+                    "stat": {
+                        "st_atimespec": "2023-11-20T02:06:56.000Z",
+                        "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                        "st_blksize": 4096,
+                        "st_blocks": 136,
+                        "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                        "st_dev": 16777233,
+                        "st_flags": 524320,
+                        "st_gen": 0,
+                        "st_gid": 0,
+                        "st_ino": 1152921500312575061,
+                        "st_mode": 33261,
+                        "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                        "st_nlink": 1,
+                        "st_rdev": 0,
+                        "st_size": 232784,
+                        "st_uid": 0
+                    }
+                },
+                "group_id": 6090,
+                "is_es_client": false,
+                "is_platform_binary": true,
+                "original_ppid": 1,
+                "parent_audit_token": {
+                    "asid": 100015,
+                    "auid": 4294967295,
+                    "e_username": "root",
+                    "egid": 0,
+                    "euid": 0,
+                    "exec_path": "/sbin/launchd",
+                    "pid": 1,
+                    "pidversion": 1000,
+                    "rgid": 0,
+                    "ruid": 0,
+                    "signing_id": "com.apple.xpc.launchd",
+                    "uuid": "5E000000-0000-4000-8000-000000000001"
+                },
+                "ppid": 1,
+                "responsible_audit_token": {
+                    "asid": 100015,
+                    "auid": 501,
+                    "e_username": "testuser",
+                    "egid": 20,
+                    "euid": 501,
+                    "exec_path": "/Applications/Safari.app/Contents/MacOS/Safari",
+                    "pid": 6090,
+                    "pidversion": 1000,
+                    "rgid": 20,
+                    "ruid": 501,
+                    "signing_id": "com.apple.Safari",
+                    "uuid": "5E000000-0000-4000-8000-000000006090"
+                },
+                "session_id": 6090,
+                "signing_id": "com.apple.Safari",
+                "start_time": "2024-01-01T15:00:00.001Z",
+                "team_id": null,
+                "tty": null
+            },
+            "instigator": {
+                "audit_token": {
+                    "asid": 100015,
+                    "auid": 501,
+                    "e_username": "testuser",
+                    "egid": 20,
+                    "euid": 501,
+                    "exec_path": "/bin/kill",
+                    "pid": 6110,
+                    "pidversion": 1000,
+                    "rgid": 20,
+                    "ruid": 501,
+                    "signing_id": "com.apple.kill",
+                    "uuid": "5E000000-0000-4000-8000-000000006110",
+                    "command_line": "kill -9 6090"
+                },
+                "cdhash": "0c73c56ccc6cef8694a105614909f533fd6cee95",
+                "codesigning_flags": 637631233,
+                "cs_validation_category": 1,
+                "executable": {
+                    "path": "/bin/kill",
+                    "path_truncated": false,
+                    "sha1": "1f56fbc0d4f9af972e1fcd5f749d435f6af8bf5a",
+                    "sha256": "2e1f05f387ddd42752d67fe1d522d09a46dc767246df5610f98188227765ada0",
+                    "stat": {
+                        "st_atimespec": "2023-11-20T02:06:56.000Z",
+                        "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                        "st_blksize": 4096,
+                        "st_blocks": 136,
+                        "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                        "st_dev": 16777233,
+                        "st_flags": 524320,
+                        "st_gen": 0,
+                        "st_gid": 0,
+                        "st_ino": 1152921500312575061,
+                        "st_mode": 33261,
+                        "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                        "st_nlink": 1,
+                        "st_rdev": 0,
+                        "st_size": 232784,
+                        "st_uid": 0
+                    }
+                },
+                "group_id": 6110,
+                "is_es_client": false,
+                "is_platform_binary": true,
+                "original_ppid": 5110,
+                "parent_audit_token": {
+                    "asid": 100015,
+                    "auid": 501,
+                    "e_username": "testuser",
+                    "egid": 20,
+                    "euid": 501,
+                    "exec_path": "/bin/zsh",
+                    "pid": 5110,
+                    "pidversion": 1000,
+                    "rgid": 20,
+                    "ruid": 501,
+                    "signing_id": "com.apple.kill",
+                    "uuid": "5E000000-0000-4000-8000-000000005110"
+                },
+                "ppid": 5110,
+                "responsible_audit_token": {
+                    "asid": 100015,
+                    "auid": 501,
+                    "e_username": "testuser",
+                    "egid": 20,
+                    "euid": 501,
+                    "exec_path": "/bin/kill",
+                    "pid": 6110,
+                    "pidversion": 1000,
+                    "rgid": 20,
+                    "ruid": 501,
+                    "signing_id": "com.apple.kill",
+                    "uuid": "5E000000-0000-4000-8000-000000006110",
+                    "command_line": "kill -9 6090"
+                },
+                "session_id": 6110,
+                "signing_id": "com.apple.kill",
+                "start_time": "2024-01-01T15:00:00.001Z",
+                "team_id": null,
+                "tty": null
+            }
+        }
+    },
+    "event_type": 31,
+    "event_type_name": "signal",
+    "global_seq_num": 2137,
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "mach_time": 30000000137,
+    "process": {
+        "audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/bin/kill",
+            "pid": 6110,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.kill",
+            "uuid": "5E000000-0000-4000-8000-000000006110",
+            "command_line": "kill -9 6090"
+        },
+        "cdhash": "0c73c56ccc6cef8694a105614909f533fd6cee95",
+        "codesigning_flags": 637631233,
+        "cs_validation_category": 1,
+        "executable": {
+            "path": "/bin/kill",
+            "path_truncated": false,
+            "sha1": "1f56fbc0d4f9af972e1fcd5f749d435f6af8bf5a",
+            "sha256": "2e1f05f387ddd42752d67fe1d522d09a46dc767246df5610f98188227765ada0",
+            "stat": {
+                "st_atimespec": "2023-11-20T02:06:56.000Z",
+                "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                "st_blksize": 4096,
+                "st_blocks": 136,
+                "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                "st_dev": 16777233,
+                "st_flags": 524320,
+                "st_gen": 0,
+                "st_gid": 0,
+                "st_ino": 1152921500312575061,
+                "st_mode": 33261,
+                "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                "st_nlink": 1,
+                "st_rdev": 0,
+                "st_size": 232784,
+                "st_uid": 0
+            }
+        },
+        "group_id": 6110,
+        "is_es_client": false,
+        "is_platform_binary": true,
+        "original_ppid": 5110,
+        "parent_audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/bin/zsh",
+            "pid": 5110,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.kill",
+            "uuid": "5E000000-0000-4000-8000-000000005110"
+        },
+        "ppid": 5110,
+        "responsible_audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/bin/kill",
+            "pid": 6110,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.kill",
+            "uuid": "5E000000-0000-4000-8000-000000006110",
+            "command_line": "kill -9 6090"
+        },
+        "session_id": 6110,
+        "signing_id": "com.apple.kill",
+        "start_time": "2024-01-01T15:00:00.001Z",
+        "team_id": null,
+        "tty": null
+    },
+    "seq_num": 137,
+    "thread": {
+        "thread_id": 50137,
+        "uuid": "5E000000-0000-4000-8000-000000001037"
+    },
+    "time": "2024-01-01T16:38:00.500Z",
+    "uuid": "5E000000-0000-4000-8000-000000000937"
+}

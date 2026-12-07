@@ -1,0 +1,122 @@
+{
+  "class_uid": 1001,
+  "class_name": "File System Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 1,
+  "activity_name": "Create",
+  "type_uid": 100101,
+  "type_name": "File System Activity: Create",
+  "time": 1704127380500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000942",
+    "event_code": "copyfile",
+    "logged_time": 1704123720900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 110
+  },
+  "actor": {
+    "process": {
+      "pid": 6120,
+      "uid": "5E000000-0000-4000-8000-000000006120",
+      "path": "/bin/cp",
+      "name": "cp",
+      "cmd_line": "cp /Users/testuser/Downloads/tool /usr/local/bin/tool",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.cp",
+        "cdhash": "280edbd3ef759567c35d3b5811c220b92e641141",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "cp",
+        "path": "/bin/cp",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "2ff4a88e656cba9c9d57e55050c4daba2ea1e705"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "5b4373aa8a1a70d800c77d15243cf373683122b1dddb20960ddc84bcd1657c5c"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 5110,
+        "uid": "5E000000-0000-4000-8000-000000005110",
+        "path": "/bin/zsh",
+        "name": "zsh",
+        "user": {
+          "name": "testuser",
+          "uid": "501"
+        }
+      },
+      "tid": 50142
+    },
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    }
+  },
+  "file": {
+    "name": "tool",
+    "path": "/Users/testuser/Downloads/tool",
+    "parent_folder": "/Users/testuser/Downloads",
+    "type_id": 1,
+    "type": "Regular File"
+  },
+  "file_result": {
+    "name": "tool",
+    "path": "/usr/local/bin/tool",
+    "parent_folder": "/usr/local/bin",
+    "type_id": 1,
+    "type": "Regular File"
+  }
+}

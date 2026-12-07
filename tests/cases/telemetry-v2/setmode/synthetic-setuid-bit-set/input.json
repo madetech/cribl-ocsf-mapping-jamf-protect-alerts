@@ -1,0 +1,158 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 10,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704123900900,
+    "timestamp_received_iso": "2024-01-01T15:45:00.900Z",
+    "action": {
+        "result": {
+            "result": {
+                "auth": 0
+            },
+            "result_type": 0
+        }
+    },
+    "action_type": 1,
+    "action_type_name": "notify",
+    "event": {
+        "setmode": {
+            "mode": 2541,
+            "target": {
+                "path": "/usr/local/bin/tool",
+                "path_truncated": false,
+                "stat": {
+                    "st_atimespec": "2023-11-20T02:06:56.000Z",
+                    "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                    "st_blksize": 4096,
+                    "st_blocks": 136,
+                    "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                    "st_dev": 16777233,
+                    "st_flags": 524320,
+                    "st_gen": 0,
+                    "st_gid": 0,
+                    "st_ino": 1152921500312575061,
+                    "st_mode": 33261,
+                    "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                    "st_nlink": 1,
+                    "st_rdev": 0,
+                    "st_size": 232784,
+                    "st_uid": 0
+                }
+            }
+        }
+    },
+    "event_type": 29,
+    "event_type_name": "setmode",
+    "global_seq_num": 2145,
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "mach_time": 30000000145,
+    "process": {
+        "audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/bin/chmod",
+            "pid": 6130,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.chmod",
+            "uuid": "5E000000-0000-4000-8000-000000006130",
+            "command_line": "chmod 4755 /usr/local/bin/tool"
+        },
+        "cdhash": "4cb699e1bc9634137a9aaf904aa03e5c84944d29",
+        "codesigning_flags": 637631233,
+        "cs_validation_category": 1,
+        "executable": {
+            "path": "/bin/chmod",
+            "path_truncated": false,
+            "sha1": "69acbc9d9efd406b7c8a0918a52d9cbcc2fce9e1",
+            "sha256": "0fe5261cac7cbb3b34020551d87790bd7798841fdad4fa15a0c236fda43ea7c5",
+            "stat": {
+                "st_atimespec": "2023-11-20T02:06:56.000Z",
+                "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                "st_blksize": 4096,
+                "st_blocks": 136,
+                "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                "st_dev": 16777233,
+                "st_flags": 524320,
+                "st_gen": 0,
+                "st_gid": 0,
+                "st_ino": 1152921500312575061,
+                "st_mode": 33261,
+                "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                "st_nlink": 1,
+                "st_rdev": 0,
+                "st_size": 232784,
+                "st_uid": 0
+            }
+        },
+        "group_id": 6130,
+        "is_es_client": false,
+        "is_platform_binary": true,
+        "original_ppid": 5110,
+        "parent_audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/bin/zsh",
+            "pid": 5110,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.chmod",
+            "uuid": "5E000000-0000-4000-8000-000000005110"
+        },
+        "ppid": 5110,
+        "responsible_audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/bin/chmod",
+            "pid": 6130,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.chmod",
+            "uuid": "5E000000-0000-4000-8000-000000006130",
+            "command_line": "chmod 4755 /usr/local/bin/tool"
+        },
+        "session_id": 6130,
+        "signing_id": "com.apple.chmod",
+        "start_time": "2024-01-01T15:00:00.001Z",
+        "team_id": null,
+        "tty": null
+    },
+    "seq_num": 145,
+    "thread": {
+        "thread_id": 50145,
+        "uuid": "5E000000-0000-4000-8000-000000001045"
+    },
+    "time": "2024-01-01T16:46:00.500Z",
+    "uuid": "5E000000-0000-4000-8000-000000000945"
+}

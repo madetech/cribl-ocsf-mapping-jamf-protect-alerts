@@ -1,0 +1,238 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 10,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704122400900,
+    "timestamp_received_iso": "2024-01-01T15:20:00.900Z",
+    "action": {
+        "result": {
+            "result": {
+                "auth": 0
+            },
+            "result_type": 0
+        }
+    },
+    "action_type": 1,
+    "action_type_name": "notify",
+    "event": {
+        "od_attribute_value_remove": {
+            "instigator": {
+                "audit_token": {
+                    "asid": 100015,
+                    "auid": 4294967295,
+                    "e_username": "root",
+                    "egid": 0,
+                    "euid": 0,
+                    "exec_path": "/usr/bin/dscl",
+                    "pid": 6040,
+                    "pidversion": 1000,
+                    "rgid": 0,
+                    "ruid": 0,
+                    "signing_id": "com.apple.dscl",
+                    "uuid": "5E000000-0000-4000-8000-000000006040",
+                    "command_line": "dscl . -delete /Users/olduser"
+                },
+                "cdhash": "9f70f67a0bfb4baf2c5d62448deba357dea22512",
+                "codesigning_flags": 637631233,
+                "cs_validation_category": 1,
+                "executable": {
+                    "path": "/usr/bin/dscl",
+                    "path_truncated": false,
+                    "sha1": "3a0aed23d005acafe5f1b00adab91a8f4439a216",
+                    "sha256": "9fd28bde39e370a4c8b8214550ff0058baf2940694c036e70723172f53f5bcec",
+                    "stat": {
+                        "st_atimespec": "2023-11-20T02:06:56.000Z",
+                        "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                        "st_blksize": 4096,
+                        "st_blocks": 136,
+                        "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                        "st_dev": 16777233,
+                        "st_flags": 524320,
+                        "st_gen": 0,
+                        "st_gid": 0,
+                        "st_ino": 1152921500312575061,
+                        "st_mode": 33261,
+                        "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                        "st_nlink": 1,
+                        "st_rdev": 0,
+                        "st_size": 232784,
+                        "st_uid": 0
+                    }
+                },
+                "group_id": 6040,
+                "is_es_client": false,
+                "is_platform_binary": true,
+                "original_ppid": 5110,
+                "parent_audit_token": {
+                    "asid": 100015,
+                    "auid": 4294967295,
+                    "e_username": "root",
+                    "egid": 0,
+                    "euid": 0,
+                    "exec_path": "/bin/zsh",
+                    "pid": 5110,
+                    "pidversion": 1000,
+                    "rgid": 0,
+                    "ruid": 0,
+                    "signing_id": "com.apple.dscl",
+                    "uuid": "5E000000-0000-4000-8000-000000005110"
+                },
+                "ppid": 5110,
+                "responsible_audit_token": {
+                    "asid": 100015,
+                    "auid": 4294967295,
+                    "e_username": "root",
+                    "egid": 0,
+                    "euid": 0,
+                    "exec_path": "/usr/bin/dscl",
+                    "pid": 6040,
+                    "pidversion": 1000,
+                    "rgid": 0,
+                    "ruid": 0,
+                    "signing_id": "com.apple.dscl",
+                    "uuid": "5E000000-0000-4000-8000-000000006040",
+                    "command_line": "dscl . -delete /Users/olduser"
+                },
+                "session_id": 6040,
+                "signing_id": "com.apple.dscl",
+                "start_time": "2024-01-01T15:00:00.001Z",
+                "team_id": null,
+                "tty": null
+            },
+            "error_code": 0,
+            "node_name": "/Local/Default",
+            "db_path": "/var/db/dslocal/nodes/Default",
+            "instigator_token": {
+                "asid": 100015,
+                "auid": 4294967295,
+                "e_username": "root",
+                "egid": 0,
+                "euid": 0,
+                "exec_path": "/usr/bin/dscl",
+                "pid": 6040,
+                "pidversion": 1000,
+                "rgid": 0,
+                "ruid": 0,
+                "signing_id": "com.apple.dscl",
+                "uuid": "5E000000-0000-4000-8000-000000006040",
+                "command_line": "dscl . -delete /Users/olduser"
+            },
+            "record_type": 0,
+            "record_name": "testuser",
+            "attribute_name": "dsAttrTypeStandard:AuthenticationAuthority",
+            "attribute_value": ";SecureToken;"
+        }
+    },
+    "event_type": 139,
+    "event_type_name": "od-attribute-value-remove",
+    "global_seq_num": 2120,
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "mach_time": 30000000120,
+    "process": {
+        "audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/usr/libexec/opendirectoryd",
+            "pid": 120,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.opendirectoryd",
+            "uuid": "5E000000-0000-4000-8000-000000000120"
+        },
+        "cdhash": "807112952f7031aa4f496329281ecadfbca93ba4",
+        "codesigning_flags": 637631233,
+        "cs_validation_category": 1,
+        "executable": {
+            "path": "/usr/libexec/opendirectoryd",
+            "path_truncated": false,
+            "sha1": "9282afb8ba427f5783891f728bf561f0e92712fc",
+            "sha256": "64339440d6d19ff4e9dc8ae80d3a6bbdef94cd1b21627508ab9533313c5a803a",
+            "stat": {
+                "st_atimespec": "2023-11-20T02:06:56.000Z",
+                "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                "st_blksize": 4096,
+                "st_blocks": 136,
+                "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                "st_dev": 16777233,
+                "st_flags": 524320,
+                "st_gen": 0,
+                "st_gid": 0,
+                "st_ino": 1152921500312575061,
+                "st_mode": 33261,
+                "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                "st_nlink": 1,
+                "st_rdev": 0,
+                "st_size": 232784,
+                "st_uid": 0
+            }
+        },
+        "group_id": 120,
+        "is_es_client": false,
+        "is_platform_binary": true,
+        "original_ppid": 1,
+        "parent_audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/sbin/launchd",
+            "pid": 1,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.xpc.launchd",
+            "uuid": "5E000000-0000-4000-8000-000000000001"
+        },
+        "ppid": 1,
+        "responsible_audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/usr/libexec/opendirectoryd",
+            "pid": 120,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.opendirectoryd",
+            "uuid": "5E000000-0000-4000-8000-000000000120"
+        },
+        "session_id": 120,
+        "signing_id": "com.apple.opendirectoryd",
+        "start_time": "2024-01-01T15:00:00.001Z",
+        "team_id": null,
+        "tty": null
+    },
+    "seq_num": 120,
+    "thread": {
+        "thread_id": 50120,
+        "uuid": "5E000000-0000-4000-8000-000000001020"
+    },
+    "time": "2024-01-01T16:21:00.500Z",
+    "uuid": "5E000000-0000-4000-8000-000000000920"
+}

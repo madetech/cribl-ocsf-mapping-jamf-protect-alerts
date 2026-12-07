@@ -1,0 +1,118 @@
+{
+  "class_uid": 3001,
+  "class_name": "Account Change",
+  "category_uid": 3,
+  "category_name": "Identity & Access Management",
+  "activity_id": 5,
+  "activity_name": "Disable",
+  "type_uid": 300105,
+  "type_name": "Account Change: Disable",
+  "time": 1704125880500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000917",
+    "event_code": "od-disable-user",
+    "logged_time": 1704122220900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 136,
+    "open_directory": {
+      "node_name": "/Local/Default",
+      "db_path": "/var/db/dslocal/nodes/Default"
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 6040,
+      "uid": "5E000000-0000-4000-8000-000000006040",
+      "path": "/usr/bin/dscl",
+      "name": "dscl",
+      "cmd_line": "dscl . -delete /Users/olduser",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "root",
+        "uid": "0"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.dscl",
+        "cdhash": "9f70f67a0bfb4baf2c5d62448deba357dea22512",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "dscl",
+        "path": "/usr/bin/dscl",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "3a0aed23d005acafe5f1b00adab91a8f4439a216"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "9fd28bde39e370a4c8b8214550ff0058baf2940694c036e70723172f53f5bcec"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 5110,
+        "uid": "5E000000-0000-4000-8000-000000005110",
+        "path": "/bin/zsh",
+        "name": "zsh",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 50117
+    },
+    "user": {
+      "name": "root",
+      "uid": "0"
+    }
+  },
+  "status_id": 1,
+  "status": "Success",
+  "status_code": "0",
+  "user": {
+    "name": "olduser"
+  }
+}

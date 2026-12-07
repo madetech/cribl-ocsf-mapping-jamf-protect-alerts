@@ -195,6 +195,348 @@ functions:
     conf:
       processor: jamf_tv2_profile_add_to_ocsf_5019
 
+  - id: chain
+    filter: "jamf.event_type_name == 'lw-session-login'"
+    description: "lw-session-login: a user logged in to a graphical session."
+    conf:
+      processor: jamf_tv2_lw_session_login_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'lw-session-logout'"
+    description: "lw-session-logout: a user logged out of a graphical session."
+    conf:
+      processor: jamf_tv2_lw_session_logout_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'lw-session-lock'"
+    description: "lw-session-lock: a graphical session was locked."
+    conf:
+      processor: jamf_tv2_lw_session_lock_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'lw-session-unlock'"
+    description: "lw-session-unlock: a graphical session was unlocked."
+    conf:
+      processor: jamf_tv2_lw_session_unlock_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'openssh-logout'"
+    description: "openssh-logout: an SSH session ended."
+    conf:
+      processor: jamf_tv2_openssh_logout_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'screensharing-detach'"
+    description: "screensharing-detach: a screen sharing viewer detached."
+    conf:
+      processor: jamf_tv2_screensharing_detach_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'su'"
+    description: "su: a user switched account with su."
+    conf:
+      processor: jamf_tv2_su_to_ocsf_3002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'sudo'"
+    description: "sudo: a command ran with sudo."
+    conf:
+      processor: jamf_tv2_sudo_to_ocsf_3003
+
+  - id: chain
+    filter: "jamf.event_type_name == 'authorization-petition'"
+    description: "authorization-petition: a process asked for authorization rights."
+    conf:
+      processor: jamf_tv2_authorization_petition_to_ocsf_3003
+
+  - id: chain
+    filter: "jamf.event_type_name == 'authorization-judgement'"
+    description: "authorization-judgement: authorization rights were granted or denied."
+    conf:
+      processor: jamf_tv2_authorization_judgement_to_ocsf_3003
+
+  - id: chain
+    filter: "jamf.event_type_name == 'setgid'"
+    description: "setgid: a process changed its group ID."
+    conf:
+      processor: jamf_tv2_setgid_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'seteuid'"
+    description: "seteuid: a process changed its effective user ID."
+    conf:
+      processor: jamf_tv2_seteuid_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'setegid'"
+    description: "setegid: a process changed its effective group ID."
+    conf:
+      processor: jamf_tv2_setegid_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'setreuid'"
+    description: "setreuid: a process changed its real and effective user IDs."
+    conf:
+      processor: jamf_tv2_setreuid_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'setregid'"
+    description: "setregid: a process changed its real and effective group IDs."
+    conf:
+      processor: jamf_tv2_setregid_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-group-remove'"
+    description: "od-group-remove: a member was removed from a group."
+    conf:
+      processor: jamf_tv2_od_group_remove_to_ocsf_3006
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-group-set'"
+    description: "od-group-set: the members of a group were replaced."
+    conf:
+      processor: jamf_tv2_od_group_set_to_ocsf_3006
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-disable-user'"
+    description: "od-disable-user: a user account was disabled."
+    conf:
+      processor: jamf_tv2_od_disable_user_to_ocsf_3001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-enable-user'"
+    description: "od-enable-user: a user account was enabled."
+    conf:
+      processor: jamf_tv2_od_enable_user_to_ocsf_3001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-attribute-value-add'"
+    description: "od-attribute-value-add: a value was added to an account attribute."
+    conf:
+      processor: jamf_tv2_od_attribute_value_add_to_ocsf_3001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-attribute-value-remove'"
+    description: "od-attribute-value-remove: a value was removed from an account attribute."
+    conf:
+      processor: jamf_tv2_od_attribute_value_remove_to_ocsf_3001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-create-group'"
+    description: "od-create-group: a group was created."
+    conf:
+      processor: jamf_tv2_od_create_group_to_ocsf_3006
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-delete-user'"
+    description: "od-delete-user: a user account was deleted."
+    conf:
+      processor: jamf_tv2_od_delete_user_to_ocsf_3001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'od-delete-group'"
+    description: "od-delete-group: a group was deleted."
+    conf:
+      processor: jamf_tv2_od_delete_group_to_ocsf_3006
+
+  - id: chain
+    filter: "jamf.event_type_name == 'profile-remove'"
+    description: "profile-remove: a configuration profile was removed."
+    conf:
+      processor: jamf_tv2_profile_remove_to_ocsf_5019
+
+  - id: chain
+    filter: "jamf.event_type_name == 'gatekeeper-user-override'"
+    description: "gatekeeper-user-override: a user overrode Gatekeeper for a file."
+    conf:
+      processor: jamf_tv2_gatekeeper_user_override_to_ocsf_5019
+
+  - id: chain
+    filter: "jamf.event_type_name == 'settime'"
+    description: "settime: the system time was changed."
+    conf:
+      processor: jamf_tv2_settime_to_ocsf_5019
+
+  - id: chain
+    filter: "jamf.event_type_name == 'cs-invalidated'"
+    description: "cs-invalidated: a process's code signature became invalid."
+    conf:
+      processor: jamf_tv2_cs_invalidated_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'kextload'"
+    description: "kextload: a kernel extension was loaded."
+    conf:
+      processor: jamf_tv2_kextload_to_ocsf_1002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'kextunload'"
+    description: "kextunload: a kernel extension was unloaded."
+    conf:
+      processor: jamf_tv2_kextunload_to_ocsf_1002
+
+  - id: chain
+    filter: "jamf.event_type_name == 'get-task'"
+    description: "get-task: a process got the control port of another process."
+    conf:
+      processor: jamf_tv2_get_task_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'get-task-name'"
+    description: "get-task-name: a process got the name port of another process."
+    conf:
+      processor: jamf_tv2_get_task_name_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'get-task-read'"
+    description: "get-task-read: a process got the read port of another process."
+    conf:
+      processor: jamf_tv2_get_task_read_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'get-task-inspect'"
+    description: "get-task-inspect: a process got the inspect port of another process."
+    conf:
+      processor: jamf_tv2_get_task_inspect_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'remote-thread-create'"
+    description: "remote-thread-create: a thread was created in another process."
+    conf:
+      processor: jamf_tv2_remote_thread_create_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'trace'"
+    description: "trace: a process attached to another process to trace it."
+    conf:
+      processor: jamf_tv2_trace_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'proc-suspend-resume'"
+    description: "proc-suspend-resume: a process suspended or resumed another process."
+    conf:
+      processor: jamf_tv2_proc_suspend_resume_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'signal'"
+    description: "signal: a process sent a signal to another process."
+    conf:
+      processor: jamf_tv2_signal_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'pty-grant'"
+    description: "pty-grant: a pseudo-terminal was granted."
+    conf:
+      processor: jamf_tv2_pty_grant_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'pty-close'"
+    description: "pty-close: a pseudo-terminal was closed."
+    conf:
+      processor: jamf_tv2_pty_close_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'write'"
+    description: "write: a file was written."
+    conf:
+      processor: jamf_tv2_write_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'truncate'"
+    description: "truncate: a file was truncated."
+    conf:
+      processor: jamf_tv2_truncate_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'link'"
+    description: "link: a hard link was created."
+    conf:
+      processor: jamf_tv2_link_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'copyfile'"
+    description: "copyfile: a file was copied."
+    conf:
+      processor: jamf_tv2_copyfile_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'clone'"
+    description: "clone: a file was cloned."
+    conf:
+      processor: jamf_tv2_clone_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'setmode'"
+    description: "setmode: file permissions were changed."
+    conf:
+      processor: jamf_tv2_setmode_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'setowner'"
+    description: "setowner: a file owner was changed."
+    conf:
+      processor: jamf_tv2_setowner_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'setacl'"
+    description: "setacl: a file ACL was set or cleared."
+    conf:
+      processor: jamf_tv2_setacl_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'setflags'"
+    description: "setflags: file flags were changed."
+    conf:
+      processor: jamf_tv2_setflags_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'setextattr'"
+    description: "setextattr: an extended attribute was set."
+    conf:
+      processor: jamf_tv2_setextattr_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'deleteextattr'"
+    description: "deleteextattr: an extended attribute was deleted."
+    conf:
+      processor: jamf_tv2_deleteextattr_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'exchangedata'"
+    description: "exchangedata: two files exchanged their data."
+    conf:
+      processor: jamf_tv2_exchangedata_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'remount'"
+    description: "remount: a file system was remounted."
+    conf:
+      processor: jamf_tv2_remount_to_ocsf_1001
+
+  - id: chain
+    filter: "jamf.event_type_name == 'chroot'"
+    description: "chroot: a process changed its root folder."
+    conf:
+      processor: jamf_tv2_chroot_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'xpc-connect'"
+    description: "xpc-connect: a process connected to an XPC service."
+    conf:
+      processor: jamf_tv2_xpc_connect_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'uipc-bind'"
+    description: "uipc-bind: a process bound a UNIX domain socket."
+    conf:
+      processor: jamf_tv2_uipc_bind_to_ocsf_1007
+
+  - id: chain
+    filter: "jamf.event_type_name == 'uipc-connect'"
+    description: "uipc-connect: a process connected to a UNIX domain socket."
+    conf:
+      processor: jamf_tv2_uipc_connect_to_ocsf_1007
+
   # ---- Unsupported event_type_name ----
 
   - id: eval

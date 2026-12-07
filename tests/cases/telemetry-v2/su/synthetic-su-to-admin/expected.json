@@ -1,0 +1,122 @@
+{
+  "class_uid": 3002,
+  "class_name": "Authentication",
+  "category_uid": 3,
+  "category_name": "Identity & Access Management",
+  "activity_id": 7,
+  "activity_name": "Account Switch",
+  "type_uid": 300207,
+  "type_name": "Authentication: Account Switch",
+  "time": 1704125220500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000906",
+    "event_code": "su",
+    "logged_time": 1704121560900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 128,
+    "su": {
+      "from_username": "testuser",
+      "from_uid": 501,
+      "shell": "/bin/zsh"
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 6000,
+      "uid": "5E000000-0000-4000-8000-000000006000",
+      "path": "/usr/bin/su",
+      "name": "su",
+      "cmd_line": "su - admin",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.su",
+        "cdhash": "0a849cc92230c89d808e329fe9216676a3ce980c",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "su",
+        "path": "/usr/bin/su",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "8a0a2c22627475486082c8d4abc9cd09a45fb727"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "71eb1135ff2f5f523ca17bb45edfa0fece578ce1beec630c78b841ce53fcff02"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 5110,
+        "uid": "5E000000-0000-4000-8000-000000005110",
+        "path": "/bin/zsh",
+        "name": "zsh",
+        "user": {
+          "name": "testuser",
+          "uid": "501"
+        }
+      },
+      "tid": 50106
+    },
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    }
+  },
+  "user": {
+    "name": "admin",
+    "uid": "502"
+  },
+  "service": {
+    "name": "su"
+  },
+  "status_id": 1,
+  "status": "Success"
+}

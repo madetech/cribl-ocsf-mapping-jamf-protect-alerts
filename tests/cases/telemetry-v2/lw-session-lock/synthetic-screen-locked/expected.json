@@ -1,0 +1,118 @@
+{
+  "class_uid": 3002,
+  "class_name": "Authentication",
+  "category_uid": 3,
+  "category_name": "Identity & Access Management",
+  "activity_id": 99,
+  "activity_name": "Lock",
+  "type_uid": 300299,
+  "type_name": "Authentication: Lock",
+  "time": 1704124980500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000902",
+    "event_code": "lw-session-lock",
+    "logged_time": 1704121320900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 116
+  },
+  "actor": {
+    "process": {
+      "pid": 160,
+      "uid": "5E000000-0000-4000-8000-000000000160",
+      "path": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+      "name": "loginwindow",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "root",
+        "uid": "0"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.loginwindow",
+        "cdhash": "5c60e7b478baac85cf833a8e338336964b44471b",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "loginwindow",
+        "path": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "54b54fe4b52862de2e8b6116b1239cde4e1ca3f4"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "076666ad7263bf542bc028bc580ebeacf13bf4f551b069fa910eecb2953d7433"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 1,
+        "uid": "5E000000-0000-4000-8000-000000000001",
+        "path": "/sbin/launchd",
+        "name": "launchd",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 50102
+    },
+    "user": {
+      "name": "root",
+      "uid": "0"
+    }
+  },
+  "user": {
+    "name": "testuser"
+  },
+  "service": {
+    "name": "loginwindow"
+  },
+  "session": {
+    "uid": "257"
+  },
+  "status_id": 1,
+  "status": "Success"
+}

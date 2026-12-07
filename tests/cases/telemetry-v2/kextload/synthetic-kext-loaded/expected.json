@@ -1,0 +1,114 @@
+{
+  "class_uid": 1002,
+  "class_name": "Kernel Extension Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 1,
+  "activity_name": "Load",
+  "type_uid": 100201,
+  "type_name": "Kernel Extension Activity: Load",
+  "time": 1704126540500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000928",
+    "event_code": "kextload",
+    "logged_time": 1704122880900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 17
+  },
+  "actor": {
+    "process": {
+      "pid": 6080,
+      "uid": "5E000000-0000-4000-8000-000000006080",
+      "path": "/usr/libexec/kernelmanagerd",
+      "name": "kernelmanagerd",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "root",
+        "uid": "0"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.kernelmanagerd",
+        "cdhash": "71a8c195e559e87453a2d831daf20ce704181a03",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "kernelmanagerd",
+        "path": "/usr/libexec/kernelmanagerd",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "05b1c6f98d8d966f0a24df202d12f0cb09513642"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "f1320fe10bd252384c536c25d5561de8eb5194f79286a0e153a97e63c97f98b0"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 1,
+        "uid": "5E000000-0000-4000-8000-000000000001",
+        "path": "/sbin/launchd",
+        "name": "launchd",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 50128
+    },
+    "user": {
+      "name": "root",
+      "uid": "0"
+    }
+  },
+  "driver": {
+    "file": {
+      "name": "com.example.driver",
+      "type_id": 0,
+      "type": "Unknown"
+    }
+  }
+}

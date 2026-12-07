@@ -1,0 +1,108 @@
+{
+  "class_uid": 5019,
+  "class_name": "Device Config State Change",
+  "category_uid": 5,
+  "category_name": "Discovery",
+  "activity_id": 1,
+  "activity_name": "Log",
+  "type_uid": 501901,
+  "type_name": "Device Config State Change: Log",
+  "time": 1704126420500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000926",
+    "event_code": "settime",
+    "logged_time": 1704122760900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 75
+  },
+  "actor": {
+    "process": {
+      "pid": 6060,
+      "uid": "5E000000-0000-4000-8000-000000006060",
+      "path": "/usr/libexec/timed",
+      "name": "timed",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "root",
+        "uid": "0"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.timed",
+        "cdhash": "5590c5a8303002d528c9e3be22f3d0d1d8672a50",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "timed",
+        "path": "/usr/libexec/timed",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "db8c7fec024889bfa837af1f3df5eb179b6b35c0"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "08a83d7209ab498dd7b5507ee2ee1783be2151eccbf051458a28a3c252781f62"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 1,
+        "uid": "5E000000-0000-4000-8000-000000000001",
+        "path": "/sbin/launchd",
+        "name": "launchd",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 50126
+    },
+    "user": {
+      "name": "root",
+      "uid": "0"
+    }
+  },
+  "message": "System time changed"
+}

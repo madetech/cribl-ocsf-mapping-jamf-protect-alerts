@@ -1,0 +1,58 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect Telemetry V2 kextunload event to OCSF Kernel Extension Activity (1002), activity Unload (2).
+  Golden cases: tests/cases/telemetry-v2/kextunload/. Mapping rules: tests/cases/telemetry-v2/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        kextunload: a kernel extension was unloaded (Endpoint Security kextunload).
+        Mapping rules: tests/cases/telemetry-v2/README.md (synthetic input).
+
+  - id: eval
+    filter: "true"
+    description: "Class: Kernel Extension Activity (1002), activity Unload (2)."
+    conf:
+      add:
+        - name: class_uid
+          value: "1002"
+        - name: class_name
+          value: "'Kernel Extension Activity'"
+        - name: category_uid
+          value: "1"
+        - name: category_name
+          value: "'System Activity'"
+        - name: activity_id
+          value: "2"
+        - name: activity_name
+          value: "'Unload'"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every Telemetry V2 event: type, time, metadata, device, unmapped."
+    conf:
+      processor: jamf_tv2_common_base
+
+  - id: chain
+    filter: "true"
+    description: "actor: the process that caused the event, with its user and thread."
+    conf:
+      processor: jamf_tv2_common_actor
+
+  - id: eval
+    filter: "true"
+    description: "driver: the kernel extension bundle identifier."
+    conf:
+      add:
+        - name: driver
+          value: "({file: {name: jamf.event.kextunload.identifier, type_id: 0, type: 'Unknown'}})"
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_tv2_common_finalise

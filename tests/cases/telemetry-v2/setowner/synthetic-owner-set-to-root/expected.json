@@ -1,0 +1,121 @@
+{
+  "class_uid": 1001,
+  "class_name": "File System Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 7,
+  "activity_name": "Set Security",
+  "type_uid": 100107,
+  "type_name": "File System Activity: Set Security",
+  "time": 1704127620500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000946",
+    "event_code": "setowner",
+    "logged_time": 1704123960900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 30,
+    "file_change": {
+      "gid": 0
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 6140,
+      "uid": "5E000000-0000-4000-8000-000000006140",
+      "path": "/usr/sbin/chown",
+      "name": "chown",
+      "cmd_line": "chown root /usr/local/bin/tool",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "root",
+        "uid": "0"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.chown",
+        "cdhash": "0bfe99dfdb7c39b2be807e46eb7675280a9e1723",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "chown",
+        "path": "/usr/sbin/chown",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "fafc45e24bbfb5fd962e29512be6cc0625c4b523"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "9bab5ac9c0f0c13928e8bb28695c39684d5b88725ac2bca054181c638b6518d0"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 5110,
+        "uid": "5E000000-0000-4000-8000-000000005110",
+        "path": "/bin/zsh",
+        "name": "zsh",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 50146
+    },
+    "user": {
+      "name": "root",
+      "uid": "0"
+    }
+  },
+  "file": {
+    "name": "tool",
+    "path": "/usr/local/bin/tool",
+    "parent_folder": "/usr/local/bin",
+    "type_id": 1,
+    "type": "Regular File",
+    "owner": {
+      "uid": "0"
+    }
+  }
+}

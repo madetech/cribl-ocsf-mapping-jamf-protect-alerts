@@ -1,0 +1,79 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect Telemetry V2 authorization-judgement event to OCSF Authorize Session (3003), activity Assign Privileges (1).
+  Golden cases: tests/cases/telemetry-v2/authorization-judgement/. Mapping rules: tests/cases/telemetry-v2/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        authorization-judgement: the Security framework decided on authorization rights (Endpoint Security authorization_judgement).
+        Mapping rules: tests/cases/telemetry-v2/README.md (synthetic input).
+
+  - id: eval
+    filter: "true"
+    description: "Class: Authorize Session (3003), activity Assign Privileges (1)."
+    conf:
+      add:
+        - name: class_uid
+          value: "3003"
+        - name: class_name
+          value: "'Authorize Session'"
+        - name: category_uid
+          value: "3"
+        - name: category_name
+          value: "'Identity & Access Management'"
+        - name: activity_id
+          value: "1"
+        - name: activity_name
+          value: "'Assign Privileges'"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every Telemetry V2 event: type, time, metadata, device, unmapped."
+    conf:
+      processor: jamf_tv2_common_base
+
+  - id: eval
+    filter: "true"
+    description: "Actor source: the process that asked (instigator)."
+    conf:
+      add:
+        - name: __actor_src
+          value: "jamf.event.authorization_judgement.instigator"
+
+  - id: chain
+    filter: "true"
+    description: "actor: the process that caused the event, with its user and thread."
+    conf:
+      processor: jamf_tv2_common_actor
+
+  - id: eval
+    filter: "true"
+    description: "user: the petitioner's user. status from return_code. privileges: the right_name of each result (read from the JSON text, because Eval cannot loop). The per-right results in unmapped.authorization."
+    conf:
+      add:
+        - name: user
+          value: >-
+            ({name: jamf.event.authorization_judgement.petitioner.audit_token.e_username, uid: String(jamf.event.authorization_judgement.petitioner.audit_token.euid)})
+        - name: status_id
+          value: "jamf.event.authorization_judgement.return_code === 0 ? 1 : 2"
+        - name: status
+          value: "jamf.event.authorization_judgement.return_code === 0 ? 'Success' : 'Failure'"
+        - name: status_code
+          value: "String(jamf.event.authorization_judgement.return_code)"
+        - name: privileges
+          value: >-
+            JSON.parse('[' + (JSON.stringify(jamf.event.authorization_judgement.results || []).match(/"right_name":"(?:[^"\\]|\\.)*"/g) || []).join(',').replace(/"right_name":/g, '') + ']')
+        - name: unmapped.authorization
+          value: >-
+            ({results: jamf.event.authorization_judgement.results, petitioner: jamf.event.authorization_judgement.petitioner.executable.path})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_tv2_common_finalise

@@ -1,0 +1,127 @@
+{
+  "class_uid": 3003,
+  "class_name": "Authorize Session",
+  "category_uid": 3,
+  "category_name": "Identity & Access Management",
+  "activity_id": 1,
+  "activity_name": "Assign Privileges",
+  "type_uid": 300301,
+  "type_name": "Authorize Session: Assign Privileges",
+  "time": 1704125400500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000909",
+    "event_code": "authorization-judgement",
+    "logged_time": 1704121740900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 130,
+    "authorization": {
+      "results": [
+        {
+          "right_name": "system.install.software",
+          "rule_class": 1,
+          "granted": true
+        }
+      ],
+      "petitioner": "/System/Library/CoreServices/Installer.app/Contents/MacOS/Installer"
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 6020,
+      "uid": "5E000000-0000-4000-8000-000000006020",
+      "path": "/System/Library/CoreServices/Installer.app/Contents/MacOS/Installer",
+      "name": "Installer",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.installer",
+        "cdhash": "82b46a2690eee81bbe744b4d98600b550b796019",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "Installer",
+        "path": "/System/Library/CoreServices/Installer.app/Contents/MacOS/Installer",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "f45b4d82ca8674f9230a27a28dae7ff33054a2f1"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "0d60c4a24d4a64b86228505e3b2de3d768638a94bfefbc4abf2e001e2326476d"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 1,
+        "uid": "5E000000-0000-4000-8000-000000000001",
+        "path": "/sbin/launchd",
+        "name": "launchd",
+        "user": {
+          "name": "root",
+          "uid": "0"
+        }
+      },
+      "tid": 50109
+    },
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    }
+  },
+  "user": {
+    "name": "testuser",
+    "uid": "501"
+  },
+  "status_id": 1,
+  "status": "Success",
+  "status_code": "0",
+  "privileges": [
+    "system.install.software"
+  ]
+}

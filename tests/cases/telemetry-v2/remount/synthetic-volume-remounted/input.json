@@ -1,0 +1,140 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 10,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704124320900,
+    "timestamp_received_iso": "2024-01-01T15:52:00.900Z",
+    "action": {
+        "result": {
+            "result": {
+                "auth": 0
+            },
+            "result_type": 0
+        }
+    },
+    "action_type": 1,
+    "action_type_name": "notify",
+    "event": {
+        "remount": {
+            "statfs": {
+                "f_mntonname": "/Volumes/Data",
+                "f_mntfromname": "/dev/disk3s5",
+                "f_fstypename": "apfs"
+            },
+            "remount_flags": 1,
+            "disposition": 0
+        }
+    },
+    "event_type": 99,
+    "event_type_name": "remount",
+    "global_seq_num": 2152,
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "mach_time": 30000000152,
+    "process": {
+        "audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/usr/libexec/diskarbitrationd",
+            "pid": 6160,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.diskarbitrationd",
+            "uuid": "5E000000-0000-4000-8000-000000006160"
+        },
+        "cdhash": "b1ac2c90add04af73764ba9bb2b493b96afd109a",
+        "codesigning_flags": 637631233,
+        "cs_validation_category": 1,
+        "executable": {
+            "path": "/usr/libexec/diskarbitrationd",
+            "path_truncated": false,
+            "sha1": "85a24a15ad97a0bc5a394179cb6c05f1b7229cf2",
+            "sha256": "cabea7f2dceed081e088c8e0ccb54b543252d75011d146636efb5868cb732f30",
+            "stat": {
+                "st_atimespec": "2023-11-20T02:06:56.000Z",
+                "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                "st_blksize": 4096,
+                "st_blocks": 136,
+                "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                "st_dev": 16777233,
+                "st_flags": 524320,
+                "st_gen": 0,
+                "st_gid": 0,
+                "st_ino": 1152921500312575061,
+                "st_mode": 33261,
+                "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                "st_nlink": 1,
+                "st_rdev": 0,
+                "st_size": 232784,
+                "st_uid": 0
+            }
+        },
+        "group_id": 6160,
+        "is_es_client": false,
+        "is_platform_binary": true,
+        "original_ppid": 1,
+        "parent_audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/sbin/launchd",
+            "pid": 1,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.xpc.launchd",
+            "uuid": "5E000000-0000-4000-8000-000000000001"
+        },
+        "ppid": 1,
+        "responsible_audit_token": {
+            "asid": 100015,
+            "auid": 4294967295,
+            "e_username": "root",
+            "egid": 0,
+            "euid": 0,
+            "exec_path": "/usr/libexec/diskarbitrationd",
+            "pid": 6160,
+            "pidversion": 1000,
+            "rgid": 0,
+            "ruid": 0,
+            "signing_id": "com.apple.diskarbitrationd",
+            "uuid": "5E000000-0000-4000-8000-000000006160"
+        },
+        "session_id": 6160,
+        "signing_id": "com.apple.diskarbitrationd",
+        "start_time": "2024-01-01T15:00:00.001Z",
+        "team_id": null,
+        "tty": null
+    },
+    "seq_num": 152,
+    "thread": {
+        "thread_id": 50152,
+        "uuid": "5E000000-0000-4000-8000-000000001052"
+    },
+    "time": "2024-01-01T16:53:00.500Z",
+    "uuid": "5E000000-0000-4000-8000-000000000952"
+}

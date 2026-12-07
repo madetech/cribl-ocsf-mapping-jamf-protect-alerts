@@ -1,0 +1,72 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect Telemetry V2 authorization-petition event to OCSF Authorize Session (3003), activity Petition (99).
+  Golden cases: tests/cases/telemetry-v2/authorization-petition/. Mapping rules: tests/cases/telemetry-v2/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        authorization-petition: a process asked the Security framework for authorization rights (Endpoint Security authorization_petition).
+        Mapping rules: tests/cases/telemetry-v2/README.md (synthetic input).
+
+  - id: eval
+    filter: "true"
+    description: "Class: Authorize Session (3003), activity Petition (99)."
+    conf:
+      add:
+        - name: class_uid
+          value: "3003"
+        - name: class_name
+          value: "'Authorize Session'"
+        - name: category_uid
+          value: "3"
+        - name: category_name
+          value: "'Identity & Access Management'"
+        - name: activity_id
+          value: "99"
+        - name: activity_name
+          value: "'Petition'"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every Telemetry V2 event: type, time, metadata, device, unmapped."
+    conf:
+      processor: jamf_tv2_common_base
+
+  - id: eval
+    filter: "true"
+    description: "Actor source: the process that asked (instigator)."
+    conf:
+      add:
+        - name: __actor_src
+          value: "jamf.event.authorization_petition.instigator"
+
+  - id: chain
+    filter: "true"
+    description: "actor: the process that caused the event, with its user and thread."
+    conf:
+      processor: jamf_tv2_common_actor
+
+  - id: eval
+    filter: "true"
+    description: "user: the petitioner's user. privileges: the rights asked for."
+    conf:
+      add:
+        - name: user
+          value: >-
+            ({name: jamf.event.authorization_petition.petitioner.audit_token.e_username, uid: String(jamf.event.authorization_petition.petitioner.audit_token.euid)})
+        - name: privileges
+          value: "jamf.event.authorization_petition.rights"
+        - name: unmapped.authorization
+          value: >-
+            ({flags: jamf.event.authorization_petition.flags, petitioner: jamf.event.authorization_petition.petitioner.executable.path})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_tv2_common_finalise

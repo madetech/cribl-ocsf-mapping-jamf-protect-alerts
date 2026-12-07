@@ -4,6 +4,18 @@ jamf_authentication_synthetic_open_directory_auth_success:
   numEvents: 1
   sampleName: jamf_authentication_synthetic_open_directory_auth_success.json
   size: 6218
+jamf_authorization_judgement_synthetic_installer_rights_granted:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_authorization_judgement_synthetic_installer_rights_granted.json
+  size: 8394
+jamf_authorization_petition_synthetic_installer_asks_for_rights:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_authorization_petition_synthetic_installer_asks_for_rights.json
+  size: 8328
 jamf_bios_uefi_real_firmware_versions:
   created: 0
   isPackOnly: true
@@ -22,12 +34,48 @@ jamf_btm_launch_item_remove_real_setup_manager_daemon_removed:
   numEvents: 1
   sampleName: jamf_btm_launch_item_remove_real_setup_manager_daemon_removed.json
   size: 3949
+jamf_chroot_synthetic_process_changes_root:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_chroot_synthetic_process_changes_root.json
+  size: 4048
+jamf_clone_synthetic_file_cloned:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_clone_synthetic_file_cloned.json
+  size: 4368
+jamf_copyfile_synthetic_tool_copied:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_copyfile_synthetic_tool_copied.json
+  size: 4449
 jamf_create_synthetic_launch_agent_plist_created:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_create_synthetic_launch_agent_plist_created.json
   size: 3933
+jamf_cs_invalidated_synthetic_code_signature_invalidated:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_cs_invalidated_synthetic_code_signature_invalidated.json
+  size: 3545
+jamf_deleteextattr_synthetic_quarantine_removed:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_deleteextattr_synthetic_quarantine_removed.json
+  size: 3971
+jamf_exchangedata_synthetic_files_exchanged:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_exchangedata_synthetic_files_exchanged.json
+  size: 4357
 jamf_exec_real_xpcproxy_runs_diagnosticd:
   created: 0
   isPackOnly: true
@@ -52,6 +100,54 @@ jamf_fork_synthetic_zsh_forks_child:
   numEvents: 1
   sampleName: jamf_fork_synthetic_zsh_forks_child.json
   size: 5297
+jamf_gatekeeper_user_override_synthetic_gatekeeper_override:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_gatekeeper_user_override_synthetic_gatekeeper_override.json
+  size: 4077
+jamf_get_task_inspect_synthetic_task_inspect_port_requested:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_get_task_inspect_synthetic_task_inspect_port_requested.json
+  size: 5626
+jamf_get_task_name_synthetic_task_name_port_requested:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_get_task_name_synthetic_task_name_port_requested.json
+  size: 5619
+jamf_get_task_read_synthetic_task_read_port_requested:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_get_task_read_synthetic_task_read_port_requested.json
+  size: 5620
+jamf_get_task_synthetic_task_port_requested:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_get_task_synthetic_task_port_requested.json
+  size: 5609
+jamf_kextload_synthetic_kext_loaded:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_kextload_synthetic_kext_loaded.json
+  size: 3293
+jamf_kextunload_synthetic_kext_unloaded:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_kextunload_synthetic_kext_unloaded.json
+  size: 3297
+jamf_link_synthetic_hard_link_created:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_link_synthetic_hard_link_created.json
+  size: 4354
 jamf_log_collection_real_install_log:
   created: 0
   isPackOnly: true
@@ -70,6 +166,30 @@ jamf_login_logout_synthetic_console_logout:
   numEvents: 1
   sampleName: jamf_login_logout_synthetic_console_logout.json
   size: 3422
+jamf_lw_session_lock_synthetic_screen_locked:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_lw_session_lock_synthetic_screen_locked.json
+  size: 3446
+jamf_lw_session_login_synthetic_user_session_login:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_lw_session_login_synthetic_user_session_login.json
+  size: 3448
+jamf_lw_session_logout_synthetic_user_session_logout:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_lw_session_logout_synthetic_user_session_logout.json
+  size: 3450
+jamf_lw_session_unlock_synthetic_screen_unlocked:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_lw_session_unlock_synthetic_screen_unlocked.json
+  size: 3450
 jamf_mount_real_chrome_disk_image_mounted:
   created: 0
   isPackOnly: true
@@ -82,18 +202,72 @@ jamf_od_attribute_set_real_setup_assistant_sets_real_name:
   numEvents: 1
   sampleName: jamf_od_attribute_set_real_setup_assistant_sets_real_name.json
   size: 6247
+jamf_od_attribute_value_add_synthetic_attribute_value_added:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_attribute_value_add_synthetic_attribute_value_added.json
+  size: 5954
+jamf_od_attribute_value_remove_synthetic_attribute_value_removed:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_attribute_value_remove_synthetic_attribute_value_removed.json
+  size: 5960
+jamf_od_create_group_synthetic_group_created:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_create_group_synthetic_group_created.json
+  size: 5817
 jamf_od_create_user_real_setup_assistant_creates_user:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_od_create_user_real_setup_assistant_creates_user.json
   size: 6130
+jamf_od_delete_group_synthetic_group_deleted:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_delete_group_synthetic_group_deleted.json
+  size: 5817
+jamf_od_delete_user_synthetic_user_deleted:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_delete_user_synthetic_user_deleted.json
+  size: 5807
+jamf_od_disable_user_synthetic_user_disabled:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_disable_user_synthetic_user_disabled.json
+  size: 5809
+jamf_od_enable_user_synthetic_user_enabled:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_enable_user_synthetic_user_enabled.json
+  size: 5807
 jamf_od_group_add_real_user_added_to_admin:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_od_group_add_real_user_added_to_admin.json
   size: 6190
+jamf_od_group_remove_synthetic_user_removed_from_admin:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_group_remove_synthetic_user_removed_from_admin.json
+  size: 5873
+jamf_od_group_set_synthetic_admin_members_set:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_group_set_synthetic_admin_members_set.json
+  size: 5902
 jamf_od_modify_password_real_setup_assistant_sets_password:
   created: 0
   isPackOnly: true
@@ -106,12 +280,54 @@ jamf_openssh_login_synthetic_ssh_password_failure:
   numEvents: 1
   sampleName: jamf_openssh_login_synthetic_ssh_password_failure.json
   size: 3523
+jamf_openssh_logout_synthetic_ssh_logout:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_openssh_logout_synthetic_ssh_logout.json
+  size: 3457
+jamf_proc_suspend_resume_synthetic_process_suspended:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_proc_suspend_resume_synthetic_process_suspended.json
+  size: 5631
 jamf_profile_add_synthetic_wifi_profile_installed:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_profile_add_synthetic_wifi_profile_installed.json
   size: 5903
+jamf_profile_remove_synthetic_wifi_profile_removed:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_profile_remove_synthetic_wifi_profile_removed.json
+  size: 5888
+jamf_pty_close_synthetic_pty_closed:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_pty_close_synthetic_pty_closed.json
+  size: 3383
+jamf_pty_grant_synthetic_pty_granted:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_pty_grant_synthetic_pty_granted.json
+  size: 3383
+jamf_remote_thread_create_synthetic_remote_thread_created:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_remote_thread_create_synthetic_remote_thread_created.json
+  size: 5644
+jamf_remount_synthetic_volume_remounted:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_remount_synthetic_volume_remounted.json
+  size: 3420
 jamf_rename_synthetic_helper_moved_to_hidden_folder:
   created: 0
   isPackOnly: true
@@ -124,12 +340,102 @@ jamf_screensharing_attach_synthetic_screen_sharing_attached:
   numEvents: 1
   sampleName: jamf_screensharing_attach_synthetic_screen_sharing_attached.json
   size: 3768
+jamf_screensharing_detach_synthetic_screen_sharing_detached:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_screensharing_detach_synthetic_screen_sharing_detached.json
+  size: 3609
+jamf_setacl_synthetic_acl_set:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_setacl_synthetic_acl_set.json
+  size: 3854
+jamf_setegid_synthetic_process_sets_egid:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_setegid_synthetic_process_sets_egid.json
+  size: 3354
+jamf_seteuid_synthetic_process_sets_euid:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_seteuid_synthetic_process_sets_euid.json
+  size: 3355
+jamf_setextattr_synthetic_extended_attribute_set:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_setextattr_synthetic_extended_attribute_set.json
+  size: 3965
+jamf_setflags_synthetic_file_hidden:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_setflags_synthetic_file_hidden.json
+  size: 3855
+jamf_setgid_synthetic_process_sets_gid:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_setgid_synthetic_process_sets_gid.json
+  size: 3351
+jamf_setmode_synthetic_setuid_bit_set:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_setmode_synthetic_setuid_bit_set.json
+  size: 3826
+jamf_setowner_synthetic_owner_set_to_root:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_setowner_synthetic_owner_set_to_root.json
+  size: 3842
+jamf_setregid_synthetic_process_sets_regid:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_setregid_synthetic_process_sets_regid.json
+  size: 3370
+jamf_setreuid_synthetic_process_sets_reuid:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_setreuid_synthetic_process_sets_reuid.json
+  size: 3372
+jamf_settime_synthetic_system_time_changed:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_settime_synthetic_system_time_changed.json
+  size: 3199
 jamf_setuid_synthetic_sshd_session_sets_uid:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_setuid_synthetic_sshd_session_sets_uid.json
   size: 3350
+jamf_signal_synthetic_process_killed:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_signal_synthetic_process_killed.json
+  size: 7344
+jamf_su_synthetic_su_to_admin:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_su_synthetic_su_to_admin.json
+  size: 3502
+jamf_sudo_synthetic_sudo_disables_gatekeeper:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_sudo_synthetic_sudo_disables_gatekeeper.json
+  size: 3557
 jamf_system_performance_real_task_metrics:
   created: 0
   isPackOnly: true
@@ -142,6 +448,30 @@ jamf_tcc_modify_synthetic_screen_recording_allowed:
   numEvents: 1
   sampleName: jamf_tcc_modify_synthetic_screen_recording_allowed.json
   size: 6084
+jamf_trace_synthetic_debugger_attached:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_trace_synthetic_debugger_attached.json
+  size: 5526
+jamf_truncate_synthetic_log_truncated:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_truncate_synthetic_log_truncated.json
+  size: 3805
+jamf_uipc_bind_synthetic_unix_socket_bound:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_uipc_bind_synthetic_unix_socket_bound.json
+  size: 4092
+jamf_uipc_connect_synthetic_unix_socket_connected:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_uipc_connect_synthetic_unix_socket_connected.json
+  size: 4115
 jamf_unlink_synthetic_shell_history_deleted:
   created: 0
   isPackOnly: true
@@ -154,6 +484,12 @@ jamf_unmount_real_chrome_disk_image_unmounted:
   numEvents: 1
   sampleName: jamf_unmount_real_chrome_disk_image_unmounted.json
   size: 4878
+jamf_write_synthetic_hosts_file_written:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_write_synthetic_hosts_file_written.json
+  size: 3790
 jamf_xp_malware_detected_synthetic_adload_detected:
   created: 0
   isPackOnly: true
@@ -166,3 +502,9 @@ jamf_xp_malware_remediated_synthetic_adload_remediated:
   numEvents: 1
   sampleName: jamf_xp_malware_remediated_synthetic_adload_remediated.json
   size: 3880
+jamf_xpc_connect_synthetic_xpc_service_connected:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_xpc_connect_synthetic_xpc_service_connected.json
+  size: 3623

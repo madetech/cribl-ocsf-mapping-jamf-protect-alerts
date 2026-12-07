@@ -1,0 +1,122 @@
+{
+  "class_uid": 3003,
+  "class_name": "Authorize Session",
+  "category_uid": 3,
+  "category_name": "Identity & Access Management",
+  "activity_id": 1,
+  "activity_name": "Assign Privileges",
+  "type_uid": 300301,
+  "type_name": "Authorize Session: Assign Privileges",
+  "time": 1704125280500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000907",
+    "event_code": "sudo",
+    "logged_time": 1704121620900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 131,
+    "sudo": {
+      "command": "/usr/sbin/spctl --master-disable",
+      "from_username": "testuser",
+      "from_uid": 501
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 6010,
+      "uid": "5E000000-0000-4000-8000-000000006010",
+      "path": "/usr/bin/sudo",
+      "name": "sudo",
+      "cmd_line": "sudo /usr/sbin/spctl --master-disable",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.sudo",
+        "cdhash": "e03af7583d9158f13027b82a4fd9780c2965b2de",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "sudo",
+        "path": "/usr/bin/sudo",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "aab8374836a084abb04e8cb39369e0346a025d01"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "0b986ae0afe6df42e28545066f7a88ad896d761cb0d7442897bd2eebb3ecb57e"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 5110,
+        "uid": "5E000000-0000-4000-8000-000000005110",
+        "path": "/bin/zsh",
+        "name": "zsh",
+        "user": {
+          "name": "testuser",
+          "uid": "501"
+        }
+      },
+      "tid": 50107
+    },
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    }
+  },
+  "user": {
+    "name": "root",
+    "uid": "0"
+  },
+  "privileges": [
+    "root"
+  ],
+  "status_id": 1,
+  "status": "Success"
+}

@@ -1,0 +1,70 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect Telemetry V2 su event to OCSF Authentication (3002), activity Account Switch (7).
+  Golden cases: tests/cases/telemetry-v2/su/. Mapping rules: tests/cases/telemetry-v2/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        su: a user switched to another account with su (Endpoint Security su).
+        Mapping rules: tests/cases/telemetry-v2/README.md (synthetic input).
+
+  - id: eval
+    filter: "true"
+    description: "Class: Authentication (3002), activity Account Switch (7)."
+    conf:
+      add:
+        - name: class_uid
+          value: "3002"
+        - name: class_name
+          value: "'Authentication'"
+        - name: category_uid
+          value: "3"
+        - name: category_name
+          value: "'Identity & Access Management'"
+        - name: activity_id
+          value: "7"
+        - name: activity_name
+          value: "'Account Switch'"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every Telemetry V2 event: type, time, metadata, device, unmapped."
+    conf:
+      processor: jamf_tv2_common_base
+
+  - id: chain
+    filter: "true"
+    description: "actor: the process that caused the event, with its user and thread."
+    conf:
+      processor: jamf_tv2_common_actor
+
+  - id: eval
+    filter: "true"
+    description: "user: the target account. status from success. The source account and command in unmapped.su."
+    conf:
+      add:
+        - name: user
+          value: >-
+            ({name: jamf.event.su.to_username, uid: jamf.event.su.has_to_uid ? String(jamf.event.su.to_uid.uid) : undefined})
+        - name: service
+          value: "({name: 'su'})"
+        - name: status_id
+          value: "jamf.event.su.success ? 1 : 2"
+        - name: status
+          value: "jamf.event.su.success ? 'Success' : 'Failure'"
+        - name: status_detail
+          value: "jamf.event.su.failure_message || undefined"
+        - name: unmapped.su
+          value: >-
+            ({from_username: jamf.event.su.from_username, from_uid: jamf.event.su.from_uid, shell: jamf.event.su.shell})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_tv2_common_finalise

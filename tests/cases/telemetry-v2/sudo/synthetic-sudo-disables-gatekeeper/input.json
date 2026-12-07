@@ -1,0 +1,148 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 10,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704121620900,
+    "timestamp_received_iso": "2024-01-01T15:07:00.900Z",
+    "action": {
+        "result": {
+            "result": {
+                "auth": 0
+            },
+            "result_type": 0
+        }
+    },
+    "action_type": 1,
+    "action_type_name": "notify",
+    "event": {
+        "sudo": {
+            "success": true,
+            "reject_info": null,
+            "has_from_uid": true,
+            "from_uid": {
+                "uid": 501
+            },
+            "from_username": "testuser",
+            "has_to_uid": true,
+            "to_uid": {
+                "uid": 0
+            },
+            "to_username": "root",
+            "command": "/usr/sbin/spctl --master-disable"
+        }
+    },
+    "event_type": 131,
+    "event_type_name": "sudo",
+    "global_seq_num": 2107,
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "mach_time": 30000000107,
+    "process": {
+        "audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/usr/bin/sudo",
+            "pid": 6010,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.sudo",
+            "uuid": "5E000000-0000-4000-8000-000000006010",
+            "command_line": "sudo /usr/sbin/spctl --master-disable"
+        },
+        "cdhash": "e03af7583d9158f13027b82a4fd9780c2965b2de",
+        "codesigning_flags": 637631233,
+        "cs_validation_category": 1,
+        "executable": {
+            "path": "/usr/bin/sudo",
+            "path_truncated": false,
+            "sha1": "aab8374836a084abb04e8cb39369e0346a025d01",
+            "sha256": "0b986ae0afe6df42e28545066f7a88ad896d761cb0d7442897bd2eebb3ecb57e",
+            "stat": {
+                "st_atimespec": "2023-11-20T02:06:56.000Z",
+                "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                "st_blksize": 4096,
+                "st_blocks": 136,
+                "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                "st_dev": 16777233,
+                "st_flags": 524320,
+                "st_gen": 0,
+                "st_gid": 0,
+                "st_ino": 1152921500312575061,
+                "st_mode": 33261,
+                "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                "st_nlink": 1,
+                "st_rdev": 0,
+                "st_size": 232784,
+                "st_uid": 0
+            }
+        },
+        "group_id": 6010,
+        "is_es_client": false,
+        "is_platform_binary": true,
+        "original_ppid": 5110,
+        "parent_audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/bin/zsh",
+            "pid": 5110,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.sudo",
+            "uuid": "5E000000-0000-4000-8000-000000005110"
+        },
+        "ppid": 5110,
+        "responsible_audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/usr/bin/sudo",
+            "pid": 6010,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.sudo",
+            "uuid": "5E000000-0000-4000-8000-000000006010",
+            "command_line": "sudo /usr/sbin/spctl --master-disable"
+        },
+        "session_id": 6010,
+        "signing_id": "com.apple.sudo",
+        "start_time": "2024-01-01T15:00:00.001Z",
+        "team_id": null,
+        "tty": null
+    },
+    "seq_num": 107,
+    "thread": {
+        "thread_id": 50107,
+        "uuid": "5E000000-0000-4000-8000-000000001007"
+    },
+    "time": "2024-01-01T16:08:00.500Z",
+    "uuid": "5E000000-0000-4000-8000-000000000907"
+}

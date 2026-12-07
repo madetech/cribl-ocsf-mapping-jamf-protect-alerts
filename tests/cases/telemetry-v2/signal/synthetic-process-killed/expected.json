@@ -1,0 +1,156 @@
+{
+  "class_uid": 1007,
+  "class_name": "Process Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 99,
+  "activity_name": "Signal",
+  "type_uid": 100799,
+  "type_name": "Process Activity: Signal",
+  "time": 1704127080500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000937",
+    "event_code": "signal",
+    "logged_time": 1704123420900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 31,
+    "signal": {
+      "sig": 9
+    }
+  },
+  "actor": {
+    "process": {
+      "pid": 6110,
+      "uid": "5E000000-0000-4000-8000-000000006110",
+      "path": "/bin/kill",
+      "name": "kill",
+      "cmd_line": "kill -9 6090",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "xattributes": {
+        "signing_id": "com.apple.kill",
+        "cdhash": "0c73c56ccc6cef8694a105614909f533fd6cee95",
+        "is_platform_binary": true
+      },
+      "file": {
+        "name": "kill",
+        "path": "/bin/kill",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "1f56fbc0d4f9af972e1fcd5f749d435f6af8bf5a"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "2e1f05f387ddd42752d67fe1d522d09a46dc767246df5610f98188227765ada0"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 5110,
+        "uid": "5E000000-0000-4000-8000-000000005110",
+        "path": "/bin/zsh",
+        "name": "zsh",
+        "user": {
+          "name": "testuser",
+          "uid": "501"
+        }
+      },
+      "tid": 50137
+    },
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    }
+  },
+  "process": {
+    "pid": 6090,
+    "uid": "5E000000-0000-4000-8000-000000006090",
+    "path": "/Applications/Safari.app/Contents/MacOS/Safari",
+    "name": "Safari",
+    "created_time": 1704121200001,
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    },
+    "xattributes": {
+      "signing_id": "com.apple.Safari",
+      "cdhash": "9d830877a5c8290dca70d30183345ab194c0c584",
+      "is_platform_binary": true
+    },
+    "file": {
+      "name": "Safari",
+      "path": "/Applications/Safari.app/Contents/MacOS/Safari",
+      "type_id": 1,
+      "type": "Regular File",
+      "size": 232784,
+      "hashes": [
+        {
+          "algorithm_id": 2,
+          "algorithm": "SHA-1",
+          "value": "8615d10684fb64430fe32ffcb6c9af7f49a22687"
+        },
+        {
+          "algorithm_id": 3,
+          "algorithm": "SHA-256",
+          "value": "5ee0c4e3bfba9cd86980fc890b9c3d461ad33817cd0cec0f7af612d1b6b0b5a3"
+        }
+      ]
+    },
+    "parent_process": {
+      "pid": 1,
+      "uid": "5E000000-0000-4000-8000-000000000001",
+      "path": "/sbin/launchd",
+      "name": "launchd",
+      "user": {
+        "name": "root",
+        "uid": "0"
+      }
+    }
+  }
+}

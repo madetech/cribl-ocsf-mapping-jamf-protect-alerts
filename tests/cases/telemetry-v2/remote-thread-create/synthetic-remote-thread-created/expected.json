@@ -1,0 +1,154 @@
+{
+  "class_uid": 1007,
+  "class_name": "Process Activity",
+  "category_uid": 1,
+  "category_name": "System Activity",
+  "activity_id": 4,
+  "activity_name": "Inject",
+  "type_uid": 100704,
+  "type_name": "Process Activity: Inject",
+  "time": 1704126900500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "5E000000-0000-4000-8000-000000000934",
+    "event_code": "remote-thread-create",
+    "logged_time": 1704123240900,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 97
+  },
+  "actor": {
+    "process": {
+      "pid": 6070,
+      "uid": "5E000000-0000-4000-8000-000000006070",
+      "path": "/Users/testuser/Library/Application Support/.helper/helper",
+      "name": "helper",
+      "cmd_line": "/Users/testuser/Library/Application Support/.helper/helper --daemon",
+      "created_time": 1704121200001,
+      "user": {
+        "name": "testuser",
+        "uid": "501"
+      },
+      "xattributes": {
+        "signing_id": "com.example.helper",
+        "team_id": "A1B2C3D4E5",
+        "cdhash": "6aa0f33019275b294e78e84a877125bf6e16bcbc",
+        "is_platform_binary": false
+      },
+      "file": {
+        "name": "helper",
+        "path": "/Users/testuser/Library/Application Support/.helper/helper",
+        "type_id": 1,
+        "type": "Regular File",
+        "size": 232784,
+        "hashes": [
+          {
+            "algorithm_id": 2,
+            "algorithm": "SHA-1",
+            "value": "37d47de7173c1e6c7ed79cce8ae1472267149d00"
+          },
+          {
+            "algorithm_id": 3,
+            "algorithm": "SHA-256",
+            "value": "39d335e278e57c959b20ad3aa38bf2228bbc048e9a0e15e3c068710ff1efd766"
+          }
+        ]
+      },
+      "parent_process": {
+        "pid": 5110,
+        "uid": "5E000000-0000-4000-8000-000000005110",
+        "path": "/bin/zsh",
+        "name": "zsh",
+        "user": {
+          "name": "testuser",
+          "uid": "501"
+        }
+      },
+      "tid": 50134
+    },
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    }
+  },
+  "process": {
+    "pid": 6090,
+    "uid": "5E000000-0000-4000-8000-000000006090",
+    "path": "/Applications/Safari.app/Contents/MacOS/Safari",
+    "name": "Safari",
+    "created_time": 1704121200001,
+    "user": {
+      "name": "testuser",
+      "uid": "501"
+    },
+    "xattributes": {
+      "signing_id": "com.apple.Safari",
+      "cdhash": "9d830877a5c8290dca70d30183345ab194c0c584",
+      "is_platform_binary": true
+    },
+    "file": {
+      "name": "Safari",
+      "path": "/Applications/Safari.app/Contents/MacOS/Safari",
+      "type_id": 1,
+      "type": "Regular File",
+      "size": 232784,
+      "hashes": [
+        {
+          "algorithm_id": 2,
+          "algorithm": "SHA-1",
+          "value": "8615d10684fb64430fe32ffcb6c9af7f49a22687"
+        },
+        {
+          "algorithm_id": 3,
+          "algorithm": "SHA-256",
+          "value": "5ee0c4e3bfba9cd86980fc890b9c3d461ad33817cd0cec0f7af612d1b6b0b5a3"
+        }
+      ]
+    },
+    "parent_process": {
+      "pid": 1,
+      "uid": "5E000000-0000-4000-8000-000000000001",
+      "path": "/sbin/launchd",
+      "name": "launchd",
+      "user": {
+        "name": "root",
+        "uid": "0"
+      }
+    }
+  }
+}

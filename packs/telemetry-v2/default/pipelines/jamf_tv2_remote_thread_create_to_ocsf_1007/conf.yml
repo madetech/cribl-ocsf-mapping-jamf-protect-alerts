@@ -1,0 +1,72 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect Telemetry V2 remote-thread-create event to OCSF Process Activity (1007), activity Inject (4).
+  Golden cases: tests/cases/telemetry-v2/remote-thread-create/. Mapping rules: tests/cases/telemetry-v2/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        remote-thread-create: a process created a thread in another process (Endpoint Security remote_thread_create).
+        Mapping rules: tests/cases/telemetry-v2/README.md (synthetic input).
+
+  - id: eval
+    filter: "true"
+    description: "Class: Process Activity (1007), activity Inject (4)."
+    conf:
+      add:
+        - name: class_uid
+          value: "1007"
+        - name: class_name
+          value: "'Process Activity'"
+        - name: category_uid
+          value: "1"
+        - name: category_name
+          value: "'System Activity'"
+        - name: activity_id
+          value: "4"
+        - name: activity_name
+          value: "'Inject'"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every Telemetry V2 event: type, time, metadata, device, unmapped."
+    conf:
+      processor: jamf_tv2_common_base
+
+  - id: chain
+    filter: "true"
+    description: "actor: the process that caused the event, with its user and thread."
+    conf:
+      processor: jamf_tv2_common_actor
+
+  - id: eval
+    filter: "true"
+    description: "Target process source: the process that got the thread."
+    conf:
+      add:
+        - name: __proc_src
+          value: "jamf.event.remote_thread_create.target"
+
+  - id: chain
+    filter: "true"
+    description: "Build the target process object."
+    conf:
+      processor: jamf_tv2_common_process_object
+
+  - id: eval
+    filter: "true"
+    description: "process: the target process."
+    conf:
+      add:
+        - name: process
+          value: "__proc"
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_tv2_common_finalise

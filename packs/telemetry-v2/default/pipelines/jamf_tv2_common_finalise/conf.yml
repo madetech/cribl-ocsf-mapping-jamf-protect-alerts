@@ -13,4 +13,4 @@ functions:
       add:
         - name: _time
           value: "time / 1000"
-      remove: [_raw, jamf, __proc_src, __proc, __actor_src, __item_path, __file_path]
+      remove: [_raw, jamf, __proc_src, __proc, __actor_src, __item_path, __file_path, __gk_path]

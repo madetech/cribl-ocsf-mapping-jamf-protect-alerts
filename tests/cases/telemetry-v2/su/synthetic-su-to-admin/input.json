@@ -1,0 +1,152 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 10,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704121560900,
+    "timestamp_received_iso": "2024-01-01T15:06:00.900Z",
+    "action": {
+        "result": {
+            "result": {
+                "auth": 0
+            },
+            "result_type": 0
+        }
+    },
+    "action_type": 1,
+    "action_type_name": "notify",
+    "event": {
+        "su": {
+            "success": true,
+            "failure_message": "",
+            "from_uid": 501,
+            "from_username": "testuser",
+            "has_to_uid": true,
+            "to_uid": {
+                "uid": 502
+            },
+            "to_username": "admin",
+            "shell": "/bin/zsh",
+            "argc": 2,
+            "argv": [
+                "su",
+                "-"
+            ],
+            "env_count": 0,
+            "env": []
+        }
+    },
+    "event_type": 128,
+    "event_type_name": "su",
+    "global_seq_num": 2106,
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "mach_time": 30000000106,
+    "process": {
+        "audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/usr/bin/su",
+            "pid": 6000,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.su",
+            "uuid": "5E000000-0000-4000-8000-000000006000",
+            "command_line": "su - admin"
+        },
+        "cdhash": "0a849cc92230c89d808e329fe9216676a3ce980c",
+        "codesigning_flags": 637631233,
+        "cs_validation_category": 1,
+        "executable": {
+            "path": "/usr/bin/su",
+            "path_truncated": false,
+            "sha1": "8a0a2c22627475486082c8d4abc9cd09a45fb727",
+            "sha256": "71eb1135ff2f5f523ca17bb45edfa0fece578ce1beec630c78b841ce53fcff02",
+            "stat": {
+                "st_atimespec": "2023-11-20T02:06:56.000Z",
+                "st_birthtimespec": "2023-11-20T02:06:56.000Z",
+                "st_blksize": 4096,
+                "st_blocks": 136,
+                "st_ctimespec": "2023-11-20T02:06:56.000Z",
+                "st_dev": 16777233,
+                "st_flags": 524320,
+                "st_gen": 0,
+                "st_gid": 0,
+                "st_ino": 1152921500312575061,
+                "st_mode": 33261,
+                "st_mtimespec": "2023-11-20T02:06:56.000Z",
+                "st_nlink": 1,
+                "st_rdev": 0,
+                "st_size": 232784,
+                "st_uid": 0
+            }
+        },
+        "group_id": 6000,
+        "is_es_client": false,
+        "is_platform_binary": true,
+        "original_ppid": 5110,
+        "parent_audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/bin/zsh",
+            "pid": 5110,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.su",
+            "uuid": "5E000000-0000-4000-8000-000000005110"
+        },
+        "ppid": 5110,
+        "responsible_audit_token": {
+            "asid": 100015,
+            "auid": 501,
+            "e_username": "testuser",
+            "egid": 20,
+            "euid": 501,
+            "exec_path": "/usr/bin/su",
+            "pid": 6000,
+            "pidversion": 1000,
+            "rgid": 20,
+            "ruid": 501,
+            "signing_id": "com.apple.su",
+            "uuid": "5E000000-0000-4000-8000-000000006000",
+            "command_line": "su - admin"
+        },
+        "session_id": 6000,
+        "signing_id": "com.apple.su",
+        "start_time": "2024-01-01T15:00:00.001Z",
+        "team_id": null,
+        "tty": null
+    },
+    "seq_num": 106,
+    "thread": {
+        "thread_id": 50106,
+        "uuid": "5E000000-0000-4000-8000-000000001006"
+    },
+    "time": "2024-01-01T16:07:00.500Z",
+    "uuid": "5E000000-0000-4000-8000-000000000906"
+}
