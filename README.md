@@ -9,7 +9,7 @@ The packs only map. They have no sources, destinations or event breaking: put a 
 | Pack | Folder | Source data | Status |
 |---|---|---|---|
 | `cc-jamf-protect-alerts-ocsf` | [packs/alerts](packs/alerts) | Jamf Protect alerts → Detection Finding (2004) | Done |
-| `cc-jamf-protect-telemetry-v2-ocsf` | [packs/telemetry-v2](packs/telemetry-v2) | Telemetry V2 (Endpoint Security and Jamf collection events) → Process, File System, Scheduled Job, Account Change, Group Management, Authentication, Device Inventory, Device Config State Change, Live Evidence Info, Detection Finding | Done: 12 types real, 16 synthetic ([rules](tests/cases/telemetry-v2/README.md)) |
+| `cc-jamf-protect-telemetry-v2-ocsf` | [packs/telemetry-v2](packs/telemetry-v2) | Telemetry V2 (Endpoint Security and Jamf collection events) → Process, File System, Kernel Extension, Scheduled Job, Account Change, Group Management, Authentication, Authorize Session, Device Inventory, Device Config State Change, Live Evidence Info, Detection Finding | Done: 12 types real, 73 synthetic ([rules](tests/cases/telemetry-v2/README.md)) |
 | `cc-jamf-protect-unified-logs-ocsf` | [packs/unified-logs](packs/unified-logs) | Unified log filter events | Planned: needs real samples |
 | `cc-jamf-protect-web-protection-ocsf` | [packs/web-protection](packs/web-protection) | Jamf Security Cloud network traffic and threat events | Planned |
 
@@ -71,6 +71,7 @@ The local Cribl needs no manual setup:
 
 - **No internet access.** Cribl sits on a Docker network with no route out, so its AI features, telemetry and update checks cannot send data anywhere. A tiny `socat` container forwards `127.0.0.1:9000` to it.
 - **No first-login steps.** A start-up script sets the password and registers the free licence through Cribl's local API, so there is no password prompt and no registration form. This accepts the Cribl free licence for the local container.
+- **Two worker processes.** A start-up script sets 2 Cribl worker processes. The Cribl default (one per CPU minus 2) loads every pipeline in every worker, and used all the Docker memory with the Telemetry V2 pack.
 - **Nothing is kept.** There is no volume. `make cribl-reset` gives you a fresh Cribl; anything you change in the UI is lost unless you copy it into `packs/<name>/`.
 - **Version Control shows pending changes.** That is Cribl's own config repo inside the container, recording the pack install and setup. Ignore it.
 

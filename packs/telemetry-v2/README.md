@@ -19,8 +19,16 @@ This pack maps Jamf Protect **Telemetry V2** events to OCSF 1.10.0. Telemetry V2
 | `authentication`, `login-login`, `login-logout`, `openssh-login`, `screensharing-attach` | Authentication (3002) |
 | `xp-malware-detected`, `xp-malware-remediated` | Detection Finding (2004) |
 | `tcc-modify`, `profile-add` | Device Config State Change (5019) |
+| `lw-session-*`, `openssh-logout`, `screensharing-detach`, `su` | Authentication (3002) |
+| `sudo`, `authorization-petition`, `authorization-judgement` | Authorize Session (3003) |
+| `setgid`, `seteuid`, `setegid`, `setreuid`, `setregid`, `cs-invalidated`, `get-task*`, `remote-thread-create`, `trace`, `proc-suspend-resume`, `signal`, `pty-grant`, `pty-close`, `chroot`, `xpc-connect`, `uipc-bind`, `uipc-connect` | Process Activity (1007) |
+| `od-group-remove`, `od-group-set`, `od-create-group`, `od-delete-group` | Group Management (3006) |
+| `od-disable-user`, `od-enable-user`, `od-delete-user`, `od-attribute-value-add`, `od-attribute-value-remove` | Account Change (3001) |
+| `profile-remove`, `gatekeeper-user-override`, `settime` | Device Config State Change (5019) |
+| `kextload`, `kextunload` | Kernel Extension Activity (1002) |
+| `write`, `truncate`, `link`, `copyfile`, `clone`, `setmode`, `setowner`, `setacl`, `setflags`, `setextattr`, `deleteextattr`, `exchangedata`, `remount` | File System Activity (1001) |
 
-The first 12 types are checked against real events. The last 16 are checked only against synthetic events built from Apple's Endpoint Security definitions; see `tests/cases/telemetry-v2/VALIDATION.md` in the source repository.
+The first 12 types are checked against real events. The other 73 are checked only against synthetic events built from Apple's Endpoint Security definitions; see `tests/cases/telemetry-v2/VALIDATION.md` in the source repository.
 
 - Events with another `event_type_name` pass through unchanged with `jamf_ocsf_unsupported: true`.
 - The pack has no sources, destinations or event breaking.
@@ -35,6 +43,11 @@ The first 12 types are checked against real events. The last 16 are checked only
 Do not send Jamf Protect alerts or unified logs to this pack. Use `cc-jamf-protect-alerts-ocsf` for alerts.
 
 ## Release notes
+
+### Version 0.2.0 - 2026-12-07
+
+- Adds 57 security-relevant Endpoint Security event types: sessions, privilege use, Open Directory, configuration and security controls, kernel extensions, process tampering, file changes and communication between processes. All 57 are checked only against synthetic events.
+- The pack now has 85 event types.
 
 ### Version 0.1.0 - 2026-12-07
 
