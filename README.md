@@ -50,14 +50,14 @@ make test    # starts Cribl in Docker, installs the pack, runs every test
 | `make test` | Every test, including the pack in the local Cribl. |
 | `make cribl-up` / `make cribl-down` | Start / stop the local Cribl. |
 | `make cribl-reset` | Recreate the local Cribl from scratch. |
-| `make pack` | Build `dist/cc-jamf-protect-ocsf-<version>.crbl` to import into a Cribl. |
+| `make pack` | Build `dist/cc-jamf-protect-alerts-ocsf-<version>.crbl` to import into a Cribl. |
 | `make mapping-docs` | Write `docs/mapping/<pipeline>.md`: every OCSF field and its source, per event type. |
 | `make pack-samples` | Rebuild the pack's Data Preview samples after you change a test case. |
 | `make help` | List all targets. |
 
 ## Look at the pack in Cribl
 
-After `make test`, open <http://localhost:9000> and log in as `admin` with `CRIBL_PASSWORD`. Go to **Processing → Packs → cc-jamf-protect-ocsf**, start at the `jamf_protect_dispatch` pipeline, and run the pack samples in **Data Preview**.
+After `make test`, open <http://localhost:9000> and log in as `admin` with `CRIBL_PASSWORD`. Go to **Processing → Packs → cc-jamf-protect-alerts-ocsf**, start at the `jamf_protect_dispatch` pipeline, and run the pack samples in **Data Preview**.
 
 The local Cribl needs no manual setup:
 
@@ -68,8 +68,8 @@ The local Cribl needs no manual setup:
 
 ## Use the pack in your Cribl
 
-1. Run `make pack` and import `dist/cc-jamf-protect-ocsf-<version>.crbl` (**Processing → Packs → Add Pack → Import from file**).
-2. Add a route whose filter selects your Jamf Protect alerts and whose pipeline is `pack:cc-jamf-protect-ocsf`.
+1. Run `make pack` and import `dist/cc-jamf-protect-alerts-ocsf-<version>.crbl` (**Processing → Packs → Add Pack → Import from file**).
+2. Add a route whose filter selects your Jamf Protect alerts and whose pipeline is `pack:cc-jamf-protect-alerts-ocsf`.
 3. Send only the **alerts** data stream. Jamf telemetry and unified-log streams are different formats and pass through as unsupported.
 
 Alerts can arrive with or without Jamf's forwarding envelope (`{caid, certid, input, …}`); the pack handles both.

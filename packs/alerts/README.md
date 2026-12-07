@@ -16,12 +16,18 @@ Start with the `jamf_protect_dispatch` pipeline. It lists the supported event ty
 ## Deployment
 
 1. Install the pack.
-2. Create a route with a filter that selects Jamf Protect alerts. Set its pipeline to `pack:cc-jamf-protect-ocsf`.
+2. Create a route with a filter that selects Jamf Protect alerts. Set its pipeline to `pack:cc-jamf-protect-alerts-ocsf`.
 3. Make sure each event has one alert JSON document in `_raw`.
 
 The output event contains only OCSF fields. `_time` is set from the OCSF `time`.
 
 ## Release notes
+
+### Version 0.6.0 - 2026-12-07
+
+- New pack ID: `cc-jamf-protect-alerts-ocsf` (was `cc-jamf-protect-ocsf`). The repository will also hold packs for Jamf Protect Telemetry V2, unified logs and web protection.
+- A Cribl that has `cc-jamf-protect-ocsf` installed sees this version as a different pack. Install this pack, change your routes to `pack:cc-jamf-protect-alerts-ocsf`, then remove `cc-jamf-protect-ocsf`.
+- No mapping changes.
 
 ### Version 0.5.0 - 2026-12-04
 
