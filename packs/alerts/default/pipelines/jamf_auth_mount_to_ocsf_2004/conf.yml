@@ -4,7 +4,7 @@ groups: {}
 asyncFuncTimeout: 1000
 description: >-
   Jamf Protect auth-mount alert to OCSF Detection Finding (2004).
-  Golden cases: tests/cases/auth-mount/.
+  Golden cases: tests/cases/alerts/auth-mount/.
 functions:
   - id: comment
     filter: "true"
@@ -13,7 +13,7 @@ functions:
         auth-mount: the macOS Endpoint Security mount check matched a Jamf analytic. In the known
         cases a Device Control policy stopped a USB storage device from mounting.
         Jamf sample: reference/jamfprotect/alerts/samples/auth-mount.json
-        Mapping rules: tests/cases/auth-mount/README.md
+        Mapping rules: tests/cases/alerts/auth-mount/README.md
 
         1. Chain to jamf_common_detection_finding for the fields every alert has.
         2. Add the USB device as a resource (only when match.event.device is present).

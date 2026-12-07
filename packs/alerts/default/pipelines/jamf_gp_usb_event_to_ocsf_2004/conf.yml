@@ -4,7 +4,7 @@ groups: {}
 asyncFuncTimeout: 1000
 description: >-
   Jamf Protect GPUSBEvent alert to OCSF Detection Finding (2004).
-  Golden cases: tests/cases/GPUSBEvent/.
+  Golden cases: tests/cases/alerts/GPUSBEvent/.
 functions:
   - id: comment
     filter: "true"
@@ -12,7 +12,7 @@ functions:
       comment: |-
         GPUSBEvent: a USB device was inserted (and matched an analytic).
         Jamf sample: reference/jamfprotect/alerts/samples/GPUSBEvent.json
-        Mapping rules: tests/cases/GPUSBEvent/README.md
+        Mapping rules: tests/cases/alerts/GPUSBEvent/README.md
 
         1. Chain to jamf_common_detection_finding for the fields every alert has.
         2. Chain to jamf_common_usb_device_resource for the device in match.event.device.

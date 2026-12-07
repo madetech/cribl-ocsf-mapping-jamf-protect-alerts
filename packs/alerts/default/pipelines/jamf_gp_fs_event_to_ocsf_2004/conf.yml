@@ -4,7 +4,7 @@ groups: {}
 asyncFuncTimeout: 1000
 description: >-
   Jamf Protect GPFSEvent alert to OCSF Detection Finding (2004).
-  Golden cases: tests/cases/GPFSEvent/.
+  Golden cases: tests/cases/alerts/GPFSEvent/.
 functions:
   - id: comment
     filter: "true"
@@ -12,7 +12,7 @@ functions:
       comment: |-
         GPFSEvent: a file system event (for example a LaunchDaemon plist created or deleted) matched a Jamf analytic.
         Jamf sample: reference/jamfprotect/alerts/samples/GPFSEvent.json
-        Mapping rules: tests/cases/GPFSEvent/README.md
+        Mapping rules: tests/cases/alerts/GPFSEvent/README.md
 
         1. Chain to jamf_common_detection_finding for the fields every alert has (including ATT&CK attacks).
         2. Chain to jamf_common_process_evidence for the process (pid == match.event.pid) and its parent.

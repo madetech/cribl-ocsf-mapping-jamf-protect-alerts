@@ -6,9 +6,9 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-PACK_DIR = REPO_ROOT / "pack"
+PACK_DIR = REPO_ROOT / "packs" / "alerts"
 PACK_ID = json.loads((PACK_DIR / "package.json").read_text())["name"]
-CASES_DIR = REPO_ROOT / "tests" / "cases"
+CASES_DIR = REPO_ROOT / "tests" / "cases" / "alerts"
 
 OCSF_VERSION = "1.10.0"
 # Keep in step with OCSF_PROFILES in scripts/fetch_reference.sh.

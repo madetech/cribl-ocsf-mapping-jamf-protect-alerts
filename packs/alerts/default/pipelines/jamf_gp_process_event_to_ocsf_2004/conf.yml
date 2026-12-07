@@ -4,7 +4,7 @@ groups: {}
 asyncFuncTimeout: 1000
 description: >-
   Jamf Protect GPProcessEvent alert to OCSF Detection Finding (2004).
-  Golden cases: tests/cases/GPProcessEvent/.
+  Golden cases: tests/cases/alerts/GPProcessEvent/.
 functions:
   - id: comment
     filter: "true"
@@ -12,7 +12,7 @@ functions:
       comment: |-
         GPProcessEvent: a process event (for example a process start) matched a Jamf analytic.
         Jamf sample: reference/jamfprotect/alerts/samples/GPProcessEvent.json
-        Mapping rules: tests/cases/GPProcessEvent/README.md
+        Mapping rules: tests/cases/alerts/GPProcessEvent/README.md
 
         1. Chain to jamf_common_detection_finding for the fields every alert has (including ATT&CK attacks).
         2. Chain to jamf_common_process_evidence for the process (pid == match.event.pid) and its parent.

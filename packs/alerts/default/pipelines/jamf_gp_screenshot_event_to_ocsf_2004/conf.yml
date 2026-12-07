@@ -4,7 +4,7 @@ groups: {}
 asyncFuncTimeout: 1000
 description: >-
   Jamf Protect GPScreenshotEvent alert to OCSF Detection Finding (2004).
-  Golden cases: tests/cases/GPScreenshotEvent/.
+  Golden cases: tests/cases/alerts/GPScreenshotEvent/.
 functions:
   - id: comment
     filter: "true"
@@ -12,7 +12,7 @@ functions:
       comment: |-
         GPScreenshotEvent: a screenshot file was written.
         Jamf sample: reference/jamfprotect/alerts/samples/GPScreenshotEvent.json
-        Mapping rules: tests/cases/GPScreenshotEvent/README.md
+        Mapping rules: tests/cases/alerts/GPScreenshotEvent/README.md
 
         1. Chain to jamf_common_detection_finding for the fields every alert has.
         2. Chain to jamf_common_file_evidence for the screenshot file (match.event.path).

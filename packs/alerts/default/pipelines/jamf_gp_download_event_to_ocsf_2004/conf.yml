@@ -4,7 +4,7 @@ groups: {}
 asyncFuncTimeout: 1000
 description: >-
   Jamf Protect GPDownloadEvent alert to OCSF Detection Finding (2004).
-  Golden cases: tests/cases/GPDownloadEvent/.
+  Golden cases: tests/cases/alerts/GPDownloadEvent/.
 functions:
   - id: comment
     filter: "true"
@@ -12,7 +12,7 @@ functions:
       comment: |-
         GPDownloadEvent: a new file was downloaded (for example a disk image in ~/Downloads).
         Jamf sample: reference/jamfprotect/alerts/samples/GPDownloadEvent.json
-        Mapping rules: tests/cases/GPDownloadEvent/README.md
+        Mapping rules: tests/cases/alerts/GPDownloadEvent/README.md
 
         1. Chain to jamf_common_detection_finding for the fields every alert has.
         2. Chain to jamf_common_file_evidence for the downloaded file (match.event.path).

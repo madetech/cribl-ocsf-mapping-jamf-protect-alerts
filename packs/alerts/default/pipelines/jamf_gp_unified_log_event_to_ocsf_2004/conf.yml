@@ -4,7 +4,7 @@ groups: {}
 asyncFuncTimeout: 1000
 description: >-
   Jamf Protect GPUnifiedLogEvent alert to OCSF Detection Finding (2004).
-  Golden cases: tests/cases/GPUnifiedLogEvent/.
+  Golden cases: tests/cases/alerts/GPUnifiedLogEvent/.
 functions:
   - id: comment
     filter: "true"
@@ -12,7 +12,7 @@ functions:
       comment: |-
         GPUnifiedLogEvent: a macOS unified log message (for example XProtect Remediator) matched an analytic.
         Jamf sample: reference/jamfprotect/alerts/samples/GPUnifiedLogEvent.json
-        Mapping rules: tests/cases/GPUnifiedLogEvent/README.md
+        Mapping rules: tests/cases/alerts/GPUnifiedLogEvent/README.md
 
         1. Chain to jamf_common_detection_finding for the fields every alert has.
         2. Add the logging process from match.event (these alerts usually have no related records).
