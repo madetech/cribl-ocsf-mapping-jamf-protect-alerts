@@ -10,7 +10,7 @@ This file gives the project facts for the `<fill in>` markers in `SKILL.md`. `sc
 
 ## Where the tests live
 
-- **Golden cases (end-to-end):** `tests/cases/<eventType>/<case>/input.json` + `expected.json`. `tests/integration/test_pack_output.py` runs every case through the real pack in a local Cribl container. CI and `make test` run them.
+- **Golden cases (end-to-end):** `tests/cases/<pack>/<eventType>/<case>/input.json` + `expected.json`. `tests/integration/test_pack_output.py` runs every case through the real pack in a local Cribl container. CI and `make test` run them.
 - **Static:** `tests/static/`. These tests check the pack structure and check that every `expected.json` is valid OCSF. They need no Docker. `make test-static` runs them.
 - **Unit:** `tests/unit/`. pytest with in-memory fakes. No mocking framework for gateways.
 
@@ -18,7 +18,7 @@ This file gives the project facts for the `<fill in>` markers in `SKILL.md`. `sc
 
 ```
 { Jamf eventType }
-   → { dispatcher Chain filter in pack/default/pipelines/jamf_protect_dispatch/conf.yml }
+   → { dispatcher Chain filter in packs/<pack>/default/pipelines/<dispatcher>/conf.yml (alerts: jamf_protect_dispatch) }
       → { event pipeline jamf_<eventType>_to_ocsf_<class_uid> + the common pipelines it chains to }
          × { each Eval row: every branch in the expression (?:, ??, includes, lookups), every enum value it can output }
             × { input shape variants: wrapped in {caid, certid, input} or not; optional fields missing, null or empty }

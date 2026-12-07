@@ -2,18 +2,25 @@
 
 [![Test](https://github.com/madetech/cribl-ocsf-mapping-jamf-protect-alerts/actions/workflows/test.yml/badge.svg)](https://github.com/madetech/cribl-ocsf-mapping-jamf-protect-alerts/actions/workflows/test.yml)
 
-A Cribl Stream pack that turns Jamf Protect alerts into OCSF 1.10.0 **Detection Finding (2004)** events, plus a test suite that proves the mapping in a real (local) Cribl.
+Cribl Stream packs that turn Jamf Protect data into OCSF 1.10.0, plus a test suite that proves each mapping in a real (local) Cribl.
 
-The pack only maps. It has no sources, destinations or event breaking: put it on a route that gets one Jamf Protect alert JSON per event in `_raw`.
+The packs only map. They have no sources, destinations or event breaking: put a pack on a route that gets one Jamf event JSON per event in `_raw`.
 
-## What is supported
+| Pack | Folder | Source data | Status |
+|---|---|---|---|
+| `cc-jamf-protect-alerts-ocsf` | [packs/alerts](packs/alerts) | Jamf Protect alerts → Detection Finding (2004) | Done |
+| `cc-jamf-protect-telemetry-v2-ocsf` | [packs/telemetry-v2](packs/telemetry-v2) | Telemetry V2 (Endpoint Security events) | Planned: needs real samples |
+| `cc-jamf-protect-unified-logs-ocsf` | [packs/unified-logs](packs/unified-logs) | Unified log filter events | Planned: needs real samples |
+| `cc-jamf-protect-web-protection-ocsf` | [packs/web-protection](packs/web-protection) | Jamf Security Cloud network traffic and threat events | Planned |
+
+## What the alerts pack supports
 
 All 11 alert types in Jamf's published samples map to Detection Finding. Any other type passes through unchanged, with `jamf_ocsf_unsupported: true`.
 
 | Jamf `eventType` | Checked against |
 |---|---|
 | `auth-mount`, `GPProcessEvent`, `GPFSEvent` | Real alerts, Jamf samples |
-| `GPPreventedExecutionEvent`, `GPThreatMatchExecEvent`, `GPUSBEvent`, `GPGatekeeperEvent`, `GPUnifiedLogEvent`, `GPDownloadEvent`, `GPScreenshotEvent`, `GPClickEvent` | Jamf samples and synthetic alerts only — see [tests/cases/VALIDATION.md](tests/cases/VALIDATION.md) |
+| `GPPreventedExecutionEvent`, `GPThreatMatchExecEvent`, `GPUSBEvent`, `GPGatekeeperEvent`, `GPUnifiedLogEvent`, `GPDownloadEvent`, `GPScreenshotEvent`, `GPClickEvent` | Jamf samples and synthetic alerts only — see [tests/cases/alerts/VALIDATION.md](tests/cases/alerts/VALIDATION.md) |
 
 ## Requirements
 
@@ -32,7 +39,7 @@ No Node.js or npm is needed.
 git clone git@github.com:madetech/cribl-ocsf-mapping-jamf-protect-alerts.git
 cd cribl-ocsf-mapping-jamf-protect-alerts
 make setup   # creates .venv and .env (from .env.example)
-make test    # starts Cribl in Docker, installs the pack, runs every test
+make test    # starts Cribl in Docker, installs every pack, runs every test
 ```
 
 `.env` holds local settings only and is not committed. The defaults work as they are:
@@ -47,12 +54,13 @@ make test    # starts Cribl in Docker, installs the pack, runs every test
 | Command | What it does |
 |---|---|
 | `make test-static` | Unit and static tests. No Docker, about a second. |
-| `make test` | Every test, including the pack in the local Cribl. |
+| `make test` | Every test, including every pack in the local Cribl. |
 | `make cribl-up` / `make cribl-down` | Start / stop the local Cribl. |
 | `make cribl-reset` | Recreate the local Cribl from scratch. |
-| `make pack` | Build `dist/cc-jamf-protect-alerts-ocsf-<version>.crbl` to import into a Cribl. |
-| `make mapping-docs` | Write `docs/mapping/<pipeline>.md`: every OCSF field and its source, per event type. |
-| `make pack-samples` | Rebuild the pack's Data Preview samples after you change a test case. |
+| `make pack` | Build `dist/<pack id>-<version>.crbl` for every pack, to import into a Cribl. |
+| `make mapping-docs` | Write `docs/mapping/<pack>/<pipeline>.md`: every OCSF field and its source, per event type. |
+| `make pack-samples` | Rebuild the packs' Data Preview samples after you change a test case. |
+| `PACK=<name>` | Add to `make pack`, `pack-samples` or `mapping-docs` to work on one pack, for example `make pack PACK=alerts`. |
 | `make help` | List all targets. |
 
 ## Look at the pack in Cribl
@@ -63,7 +71,7 @@ The local Cribl needs no manual setup:
 
 - **No internet access.** Cribl sits on a Docker network with no route out, so its AI features, telemetry and update checks cannot send data anywhere. A tiny `socat` container forwards `127.0.0.1:9000` to it.
 - **No first-login steps.** A start-up script sets the password and registers the free licence through Cribl's local API, so there is no password prompt and no registration form. This accepts the Cribl free licence for the local container.
-- **Nothing is kept.** There is no volume. `make cribl-reset` gives you a fresh Cribl; anything you change in the UI is lost unless you copy it into `pack/`.
+- **Nothing is kept.** There is no volume. `make cribl-reset` gives you a fresh Cribl; anything you change in the UI is lost unless you copy it into `packs/<name>/`.
 - **Version Control shows pending changes.** That is Cribl's own config repo inside the container, recording the pack install and setup. Ignore it.
 
 ## Use the pack in your Cribl
@@ -74,7 +82,7 @@ The local Cribl needs no manual setup:
 
 Alerts can arrive with or without Jamf's forwarding envelope (`{caid, certid, input, …}`); the pack handles both.
 
-## How the pack works
+## How the alerts pack works
 
 ```
 route.yml ─► jamf_protect_dispatch         parse _raw, remove the forwarding envelope,
@@ -90,13 +98,13 @@ route.yml ─► jamf_protect_dispatch         parse _raw, remove the forwarding
 - **Start at `jamf_protect_dispatch`**: it lists every supported event type and where it goes.
 - **One Eval function per OCSF object**, each with a description. The row name is the OCSF field, the value is the Jamf source.
 - **Two small Code functions** do what Eval cannot (search and loop over arrays): `jamf_common_select_records` picks records such as "the process with this pid", and `jamf_common_mitre_attack` looks up ATT&CK tags. Neither sets OCSF fields.
-- **MITRE ATT&CK v18.1** is a pack variable (`pack/default/vars.yml`), one line per technique ID. v18.1 matches the IDs Jamf's analytics use.
+- **MITRE ATT&CK v18.1** is a pack variable (`packs/alerts/default/vars.yml`), one line per technique ID. v18.1 matches the IDs Jamf's analytics use.
 
 ## Review a mapping
 
-1. Read the rules: `tests/cases/<eventType>/README.md`.
+1. Read the rules: `tests/cases/<pack>/<eventType>/README.md`.
 2. Compare `input.json` with `expected.json` in each case folder. `expected.json` is the exact pack output.
-3. Run `make mapping-docs` and read `docs/mapping/<pipeline>.md`.
+3. Run `make mapping-docs` and read `docs/mapping/<pack>/<pipeline>.md`.
 
 Case folder names say where the input came from:
 
@@ -118,9 +126,9 @@ GitHub Actions ([.github/workflows/test.yml](.github/workflows/test.yml)) runs t
 
 OCSF validation uses the pinned schema in `reference/ocsf/1.10.0/` plus rules a schema cannot express, such as `type_uid = class_uid × 100 + activity_id` and times in milliseconds. A failing integration test lists each differing field, for example `device.hostname: expected 'A', got 'B'`.
 
-## Add or change an event type
+## Add or change an event type (alerts pack)
 
-1. Add `tests/cases/<eventType>/<prefix>-<name>/input.json` and `expected.json`, plus a `README.md` with the rules. Sanitise real alerts first.
+1. Add `tests/cases/<pack>/<eventType>/<prefix>-<name>/input.json` and `expected.json`, plus a `README.md` with the rules. Sanitise real data first.
 2. `make test-static` until `expected.json` is valid OCSF.
 3. Add a Chain for the type to `jamf_protect_dispatch`, and a `jamf_<eventType>_to_ocsf_2004` pipeline (copy an existing one).
 4. `make pack-samples`, then `make test` until it passes.
@@ -131,9 +139,10 @@ Cribl's expression language has traps (no arrow functions, no `?.` or `??`, and 
 
 | Path | Contents |
 |---|---|
-| `pack/` | The pack. Only this folder goes into the `.crbl`. |
-| `tests/` | Harness, golden cases, unit / static / integration tests. |
-| `reference/` | Pinned upstream inputs (Jamf samples, OCSF schema, ATT&CK source). Changed only by `make fetch-reference`. |
+| `packs/<name>/` | One pack per source. A folder with `package.json` is a pack; the test harness finds it automatically. Folders with only a `README.md` are planned packs. Only the pack folder goes into its `.crbl`. |
+| `tests/cases/<name>/` | Golden cases for `packs/<name>/`. |
+| `tests/` | Harness, unit / static / integration tests (they run for every pack). |
+| `reference/` | Pinned upstream inputs: Jamf samples (alerts, legacy telemetry, web protection), OCSF schema, ATT&CK source. Changed only by `make fetch-reference`. |
 | `scripts/` | Build, fetch and container scripts. |
 | `.claude/skills/` | Claude Code skills, synced by `make sync-skills`. |
 

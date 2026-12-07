@@ -28,7 +28,7 @@ WARNING: the documents in `docs/` are gitignored, because the upstream repositor
 
 - Generated files (`dist/*.crbl`, `docs/mapping/`) come from a script, are gitignored, and are built again before each test run.
 - Fetched reference files (`reference/`) are pinned inputs, not generated output. They are committed, and only `scripts/fetch_reference.sh` changes them.
-- A set that a test enumerates comes from a growing source: the `tests/cases/` folders and the dispatcher Chain list, not a list written by hand in the test.
+- A set that a test enumerates comes from a growing source: the `packs/*/package.json` files, the `tests/cases/<pack>/` folders and the dispatcher Chain list, not a list written by hand in the test.
 
 ## Not applicable here
 

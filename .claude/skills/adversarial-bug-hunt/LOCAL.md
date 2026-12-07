@@ -4,8 +4,8 @@ This file gives the project facts for the `<fill in>` markers in `SKILL.md` and 
 
 ## Stack facts every Hunter must know
 
-- The product is a Cribl Stream pack in `pack/`. The pack maps Jamf Protect alert JSON to OCSF 1.10.0 Detection Finding (2004).
-- Pack logic is Cribl YAML: `pack/default/pipelines/route.yml` and `pack/default/pipelines/<id>/conf.yml`. Mapping expressions are Cribl JavaScript expressions inside Eval functions. The pack uses no Code functions.
+- The product is a set of Cribl Stream packs in `packs/<name>/`, one per Jamf source. Today only `packs/alerts/` is a pack: it maps Jamf Protect alert JSON to OCSF 1.10.0 Detection Finding (2004). `telemetry-v2`, `unified-logs` and `web-protection` are planned (README only).
+- Pack logic is Cribl YAML: `packs/<name>/default/pipelines/route.yml` and `packs/<name>/default/pipelines/<id>/conf.yml`. Mapping expressions are Cribl JavaScript expressions inside Eval functions. The pack uses no Code functions.
 - Event flow: `route.yml` → `jamf_protect_dispatch` → one Chain per `eventType` → `jamf_<eventType>_to_ocsf_<class_uid>` → Chain `jamf_common_detection_finding` and `jamf_common_finalise`.
 - Source data sits under the `jamf.*` field. Forwarded alerts can arrive wrapped as `{caid, certid, input:{...}}`. The dispatcher unwraps `input`.
 - The test harness is Python 3 + uv + pytest in `tests/`. It runs a local `cribl/cribl` Docker container (single instance), installs the pack through the REST API, and runs events through `POST /api/v1/preview`.

@@ -1,7 +1,7 @@
 [project]
 name = "cribl-ocsf-mapping-jamf-protect-alerts"
 version = "0.1.0"
-description = "Test harness and tooling for the Jamf Protect to OCSF Cribl pack in pack/"
+description = "Test harness and tooling for the Jamf Protect to OCSF Cribl packs in packs/"
 requires-python = ">=3.12"
 dependencies = []
 

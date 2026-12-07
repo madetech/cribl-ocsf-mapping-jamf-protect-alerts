@@ -13,12 +13,12 @@ The upstream documents are in [docs/](docs/). [docs/SOURCE.md](docs/SOURCE.md) g
 |---|---|---|
 | Use Case | One class, one `execute`, simple data in and out. Example: `ValidateOcsfEvent`, `RunCaseThroughPack`. | [docs/use_case.md](docs/use_case.md) |
 | Domain | Objects with behaviour that is true for every use case. Example: an OCSF event, a test case. | [docs/domain.md](docs/domain.md) |
-| Gateway | One IO source. Example: Cribl REST API, the OCSF schema file, the `tests/cases/` folders. | [docs/gateway.md](docs/gateway.md) |
+| Gateway | One IO source. Example: Cribl REST API, the OCSF schema file, the `tests/cases/<pack>/` folders. | [docs/gateway.md](docs/gateway.md) |
 | Fake gateway | An in-memory gateway with the same interface, for unit tests. | [docs/learn/basics/fake-gateways.md](docs/learn/basics/fake-gateways.md) |
 
 ## Rules
 
-1. Start with a failing acceptance test at the use-case boundary. In this repository the golden cases in `tests/cases/` are the acceptance tests for the pack. See [docs/learn/basics/start-with-acceptance.md](docs/learn/basics/start-with-acceptance.md) and [docs/learn/ATDD.md](docs/learn/ATDD.md).
+1. Start with a failing acceptance test at the use-case boundary. In this repository the golden cases in `tests/cases/<pack>/` are the acceptance tests for each pack. See [docs/learn/basics/start-with-acceptance.md](docs/learn/basics/start-with-acceptance.md) and [docs/learn/ATDD.md](docs/learn/ATDD.md).
 2. Watch each new test fail for the correct reason before you write the code. See [docs/learn/basics/tdd-everything.md](docs/learn/basics/tdd-everything.md).
 3. One use case per file. Name it for the intent (`InstallPack`), never `*Manager` or `*Helper`. See [docs/learn/basics/use-cases-organise.md](docs/learn/basics/use-cases-organise.md).
 4. Constructors take collaborators (gateways) only. Request data goes to `execute`. See [docs/learn/basics/constructors-for-collaborators.md](docs/learn/basics/constructors-for-collaborators.md).
