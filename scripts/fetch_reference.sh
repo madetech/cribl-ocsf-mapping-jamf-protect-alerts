@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Fetch the pinned upstream reference inputs into reference/.
 #
-# - Jamf Protect alert samples and schemas from github.com/jamf/jamfprotect (MIT), pinned by commit.
+# - Jamf Protect samples and schemas from github.com/jamf/jamfprotect (MIT), pinned by commit:
+#   alerts, legacy telemetry (BSM audit events, not Telemetry V2) and web protection.
 # - The OCSF Detection Finding JSON Schema from schema.ocsf.io, pinned by OCSF version and profiles.
 # - The MITRE ATT&CK Enterprise table for the pack (packs/alerts/default/vars.yml), generated from MITRE's
 #   STIX bundle (github.com/mitre-attack/attack-stix-data), pinned by release and commit.
@@ -36,19 +37,29 @@ git init -q "$WORK/jamf"
 git -C "$WORK/jamf" fetch -q --depth 1 "$JAMF_REPO" "$JAMF_SHA"
 git -C "$WORK/jamf" -c advice.detachedHead=false checkout -q FETCH_HEAD
 rm -rf "$REF/jamfprotect"
-mkdir -p "$REF/jamfprotect/alerts"
-cp -R "$WORK/jamf/json_samples_and_schemas/alerts/samples" "$REF/jamfprotect/alerts/samples"
-cp -R "$WORK/jamf/json_samples_and_schemas/alerts/schemas" "$REF/jamfprotect/alerts/schemas"
+for source in alerts telemetry web_protection; do
+  mkdir -p "$REF/jamfprotect/$source"
+  cp -R "$WORK/jamf/json_samples_and_schemas/$source/samples" "$REF/jamfprotect/$source/samples"
+  cp -R "$WORK/jamf/json_samples_and_schemas/$source/schemas" "$REF/jamfprotect/$source/schemas"
+done
 find "$REF/jamfprotect" -name '*.txt' -size 0 -delete
 cp "$WORK/jamf/LICENSE" "$REF/jamfprotect/LICENSE"
 cat > "$REF/jamfprotect/SOURCE.md" <<MD
 # Source
 
 - Upstream: ${JAMF_REPO%.git}
-- Path: \`json_samples_and_schemas/alerts/{samples,schemas}\`
+- Path: \`json_samples_and_schemas/{alerts,telemetry,web_protection}/{samples,schemas}\`
 - Commit: \`$JAMF_SHA\`
 - Licence: MIT (see LICENSE). Upstream states the material is provided as-is and is not supported by Jamf Support.
 - Synced by: \`scripts/fetch_reference.sh\`
+
+| Folder | Contents | Used by |
+|---|---|---|
+| \`alerts/\` | One sample and one JSON Schema per alert type (Protect 5.x, 2023). | \`packs/alerts\` (the \`jamf-sample-\` cases) |
+| \`telemetry/\` | **Legacy** telemetry: BSM audit events (\`AUE_*\`, header/subject/return blocks). **Not Telemetry V2**, which uses Endpoint Security event types and a different format. | Reference only |
+| \`web_protection/\` | Jamf Security Cloud data streams: \`NetworkTrafficStream\` (DNS and network traffic) and \`ThreatEventsStream\` (threat detections). Schema 1.0, 2020 samples, iOS devices. | Planned \`packs/web-protection\` |
+
+Jamf publishes no Telemetry V2 or unified log samples. Real, sanitised samples go into \`tests/cases/<source>/\`.
 MD
 
 OCSF_URL="https://schema.ocsf.io/schema/classes/${OCSF_CLASS}?version=${OCSF_VERSION}&profiles=${OCSF_PROFILES//,/%2C}"

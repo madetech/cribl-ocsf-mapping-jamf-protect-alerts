@@ -1,0 +1,241 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "_event_score": {
+      "type": "integer"
+    },
+    "arguments": {
+      "type": "object",
+      "properties": {
+        "child_PID": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "child_PID"
+      ]
+    },
+    "exec_chain_parent": {
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "uuid"
+      ]
+    },
+    "header": {
+      "type": "object",
+      "properties": {
+        "event_id": {
+          "type": "integer"
+        },
+        "event_modifier": {
+          "type": "integer"
+        },
+        "event_name": {
+          "type": "string"
+        },
+        "time_milliseconds_offset": {
+          "type": "integer"
+        },
+        "time_seconds_epoch": {
+          "type": "integer"
+        },
+        "version": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event_id",
+        "event_modifier",
+        "event_name",
+        "time_milliseconds_offset",
+        "time_seconds_epoch",
+        "version"
+      ]
+    },
+    "host_info": {
+      "type": "object",
+      "properties": {
+        "host_name": {
+          "type": "string"
+        },
+        "host_uuid": {
+          "type": "string"
+        },
+        "osversion": {
+          "type": "string"
+        },
+        "primary_mac_address": {
+          "type": "string"
+        },
+        "serial_number": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "host_name",
+        "host_uuid",
+        "osversion",
+        "primary_mac_address",
+        "serial_number"
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "cd_hash": {
+          "type": "string"
+        },
+        "signer_id": {
+          "type": "string"
+        },
+        "signer_id_truncated": {
+          "type": "integer"
+        },
+        "signer_type": {
+          "type": "integer"
+        },
+        "team_id": {
+          "type": "string"
+        },
+        "team_id_truncated": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cd_hash",
+        "signer_id",
+        "signer_id_truncated",
+        "signer_type",
+        "team_id",
+        "team_id_truncated"
+      ]
+    },
+    "return": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "error": {
+          "type": "integer"
+        },
+        "return_value": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "description",
+        "error",
+        "return_value"
+      ]
+    },
+    "subject": {
+      "type": "object",
+      "properties": {
+        "audit_id": {
+          "type": "integer"
+        },
+        "audit_user_name": {
+          "type": "string"
+        },
+        "effective_group_id": {
+          "type": "integer"
+        },
+        "effective_group_name": {
+          "type": "string"
+        },
+        "effective_user_id": {
+          "type": "integer"
+        },
+        "effective_user_name": {
+          "type": "string"
+        },
+        "group_id": {
+          "type": "integer"
+        },
+        "group_name": {
+          "type": "string"
+        },
+        "process_hash": {
+          "type": "string"
+        },
+        "process_id": {
+          "type": "integer"
+        },
+        "process_name": {
+          "type": "string"
+        },
+        "session_id": {
+          "type": "integer"
+        },
+        "terminal_id": {
+          "type": "object",
+          "properties": {
+            "addr": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "ip_address": {
+              "type": "string"
+            },
+            "port": {
+              "type": "integer"
+            },
+            "type": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "addr",
+            "ip_address",
+            "port",
+            "type"
+          ]
+        },
+        "user_id": {
+          "type": "integer"
+        },
+        "user_name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "audit_id",
+        "audit_user_name",
+        "effective_group_id",
+        "effective_group_name",
+        "effective_user_id",
+        "effective_user_name",
+        "group_id",
+        "group_name",
+        "process_hash",
+        "process_id",
+        "process_name",
+        "session_id",
+        "terminal_id",
+        "user_id",
+        "user_name"
+      ]
+    }
+  },
+  "required": [
+    "_event_score",
+    "arguments",
+    "exec_chain_parent",
+    "header",
+    "host_info",
+    "identity",
+    "return",
+    "subject"
+  ]
+}
