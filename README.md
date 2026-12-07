@@ -9,7 +9,7 @@ The packs only map. They have no sources, destinations or event breaking: put a 
 | Pack | Folder | Source data | Status |
 |---|---|---|---|
 | `cc-jamf-protect-alerts-ocsf` | [packs/alerts](packs/alerts) | Jamf Protect alerts → Detection Finding (2004) | Done |
-| `cc-jamf-protect-telemetry-v2-ocsf` | [packs/telemetry-v2](packs/telemetry-v2) | Telemetry V2 (Endpoint Security events) | Planned: needs real samples |
+| `cc-jamf-protect-telemetry-v2-ocsf` | [packs/telemetry-v2](packs/telemetry-v2) | Telemetry V2 (Endpoint Security and Jamf collection events) → Process, File System, Scheduled Job, Account Change, Group Management, Authentication, Device Inventory, Device Config State Change, Live Evidence Info, Detection Finding | Done: 12 types real, 16 synthetic ([rules](tests/cases/telemetry-v2/README.md)) |
 | `cc-jamf-protect-unified-logs-ocsf` | [packs/unified-logs](packs/unified-logs) | Unified log filter events | Planned: needs real samples |
 | `cc-jamf-protect-web-protection-ocsf` | [packs/web-protection](packs/web-protection) | Jamf Security Cloud network traffic and threat events | Planned |
 
@@ -124,7 +124,7 @@ Case folder names say where the input came from:
 
 GitHub Actions ([.github/workflows/test.yml](.github/workflows/test.yml)) runs the unit and static tests and the full suite in Cribl on every push to `main` and every pull request.
 
-OCSF validation uses the pinned schema in `reference/ocsf/1.10.0/` plus rules a schema cannot express, such as `type_uid = class_uid × 100 + activity_id` and times in milliseconds. A failing integration test lists each differing field, for example `device.hostname: expected 'A', got 'B'`.
+OCSF validation uses the full OCSF 1.10.0 schema export in `reference/ocsf/1.10.0/` (the class comes from `class_uid`, the profiles from `metadata.profiles`) plus rules a schema cannot express, such as `type_uid = class_uid × 100 + activity_id` and times in milliseconds. A failing integration test lists each differing field, for example `device.hostname: expected 'A', got 'B'`.
 
 ## Add or change an event type (alerts pack)
 
