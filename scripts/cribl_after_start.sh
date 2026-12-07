@@ -11,7 +11,9 @@
 # The container has no volume, so `make cribl-reset` always starts again from a fresh container.
 set -u
 API="http://localhost:9000/api/v1"
-MARKER=/tmp/cribl-ready
+# /dev/shm is a new, empty tmpfs on every container start, so the marker never survives a
+# restart. A marker in /tmp would survive and make wait_for_cribl.sh report ready too early.
+MARKER=/dev/shm/cribl-ready
 
 for _ in $(seq 1 90); do
   curl -sf -o /dev/null "$API/health" && break

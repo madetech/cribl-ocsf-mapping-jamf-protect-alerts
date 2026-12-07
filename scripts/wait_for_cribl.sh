@@ -5,7 +5,7 @@ set -euo pipefail
 
 CONTAINER="cribl-jamf-ocsf-test"
 for _ in $(seq 1 90); do
-  if docker exec "$CONTAINER" test -f /tmp/cribl-ready 2>/dev/null; then
+  if docker exec "$CONTAINER" test -f /dev/shm/cribl-ready 2>/dev/null; then
     echo "Cribl is ready at ${CRIBL_URL:-http://localhost:9000}"
     exit 0
   fi
