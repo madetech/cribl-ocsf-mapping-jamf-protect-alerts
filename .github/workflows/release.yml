@@ -1,0 +1,98 @@
+# Releases one pack as a GitHub Release. A person starts it: Actions > Release > Run workflow.
+#
+# Before you run it: increase the version in packs/<pack>/package.json and add a
+# "### Version <version>" section to packs/<pack>/README.md, then merge to main.
+#
+# The workflow:
+#   1. reads the version and the release notes (scripts/release_info.py);
+#   2. stops if the tag <pack>-v<version> exists;
+#   3. runs every test, including every golden case in a local Cribl container;
+#   4. builds dist/<pack id>-<version>.crbl and its SHA-256 file;
+#   5. creates the tag on the tested commit and the release with both files.
+# A failed step creates no tag and no release.
+#
+# Actions are pinned to full commit SHAs (supply-chain rule); the comment gives the release.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      pack:
+        description: Pack to release. The version comes from packs/<pack>/package.json.
+        type: choice
+        required: true
+        options:
+          - alerts
+          - telemetry-v2
+      prerelease:
+        description: Mark the release as a pre-release (use while the version is 0.x).
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Test, build and release one pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PACK: ${{ inputs.pack }}
+    steps:
+      - name: Allow releases from main only
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Run this workflow on main. This run is on $GITHUB_REF."
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up the Python environment and .env
+        run: make setup
+      - name: Read the version and the release notes
+        id: info
+        run: uv run python scripts/release_info.py "$PACK" --notes "$RUNNER_TEMP/notes.md" >> "$GITHUB_OUTPUT"
+      - name: Stop if the tag exists
+        env:
+          TAG: ${{ steps.info.outputs.tag }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "::error::Tag $TAG exists. Increase the version in packs/$PACK/package.json and add its release notes to packs/$PACK/README.md."
+            exit 1
+          fi
+      - name: Start Cribl (no internet access, see docker-compose.yml)
+        run: make cribl-up
+      - name: Run all tests
+        run: make test
+      - name: Show the Cribl container log
+        if: failure()
+        run: |
+          docker logs --tail 300 cribl-jamf-ocsf-test
+          docker logs --tail 50 cribl-jamf-ocsf-test-port
+      - name: Stop Cribl
+        if: always()
+        run: make cribl-down
+      - name: Build the pack and its SHA-256 file
+        env:
+          ASSET: ${{ steps.info.outputs.asset }}
+        run: |
+          make pack PACK="$PACK"
+          cd dist && sha256sum "$ASSET" > "$ASSET.sha256" && cat "$ASSET.sha256"
+      - name: Create the tag and the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.info.outputs.tag }}
+          ASSET: ${{ steps.info.outputs.asset }}
+          TITLE: ${{ steps.info.outputs.id }} ${{ steps.info.outputs.version }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          flags=()
+          if [ "$PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TITLE" \
+            --notes-file "$RUNNER_TEMP/notes.md" "${flags[@]}" "dist/$ASSET" "dist/$ASSET.sha256"

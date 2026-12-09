@@ -3,6 +3,7 @@
 import re
 
 import pytest
+import yaml
 
 from tests.harness import config, wiring
 from tests.harness.pack_config import PackConfigGateway
@@ -111,3 +112,13 @@ def test_no_function_sets_final():
     finals = [f"{n}:{f.label}" for n, f in PACK_FUNCTIONS if f.final]
 
     assert finals == []
+
+
+def test_the_release_workflow_offers_every_pack_and_no_other():
+    workflow = yaml.safe_load((config.REPO_ROOT / ".github" / "workflows" / "release.yml").read_text())
+    # PyYAML reads the bare key `on` as the boolean True.
+    triggers = workflow.get("on", workflow.get(True))
+
+    offered = triggers["workflow_dispatch"]["inputs"]["pack"]["options"]
+
+    assert sorted(offered) == sorted(p.name for p in config.PACKS), "update the pack options in .github/workflows/release.yml"
