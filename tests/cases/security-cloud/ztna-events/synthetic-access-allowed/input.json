@@ -1,0 +1,38 @@
+{
+    "event": {
+        "metadata": {
+            "vendor": "Jamf",
+            "product": "ZTNA Events Stream",
+            "schemaVersion": "1.0"
+        },
+        "signatureId": {
+            "id": "3",
+            "name": "ZTNA Event"
+        },
+        "timestamp": "2024-01-06T12:05:10.500Z",
+        "account": {
+            "customerId": "47a5c379-5558-51f2-9b6e-1a6e9d5bb807",
+            "parentId": "f9772ddd-290d-54d2-877b-1e374d8b9ca4",
+            "name": "Example Organization - example-tenant - US"
+        },
+        "device": {
+            "deviceId": "2123cfab-4d20-52e1-82ba-9362e73355d0",
+            "deviceName": "Mac (26.7.1)",
+            "externalId": "f6666666-7777-4888-8999-aaaaaaaaaaaa",
+            "os": "MAC_OS 26.7.1",
+            "osType": "MAC_OS"
+        },
+        "user": {
+            "email": "6d96d3ff-e151-5063-bddf-b61705679952@47a5c379-5558-51f2-9b6e-1a6e9d5bb807.wnd",
+            "name": "jane.doe@example.com"
+        },
+        "application": "Outlook",
+        "destinationIp": "203.0.113.25",
+        "routeName": "Nearest Data Center",
+        "action": "ALLOW",
+        "riskDetails": {
+            "deviceRiskIndex": "0.2",
+            "appRiskIndexThreshold": "0.6"
+        }
+    }
+}

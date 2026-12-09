@@ -1,0 +1,150 @@
+output: default
+streamtags: [jamf, ocsf, security-cloud]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Security Cloud threat-events event to OCSF Detection Finding (2004).
+  Golden cases: tests/cases/security-cloud/threat-events/. Mapping rules: tests/cases/security-cloud/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        threat-events: a threat detection on a device (Threat Events Stream).
+        Mapping rules: tests/cases/security-cloud/README.md.
+
+  - id: eval
+    filter: "true"
+    description: "Class: Detection Finding (2004), activity, time and severity_id."
+    conf:
+      add:
+        - name: class_uid
+          value: "2004"
+        - name: class_name
+          value: "'Detection Finding'"
+        - name: category_uid
+          value: "2"
+        - name: category_name
+          value: "'Findings'"
+        - name: activity_id
+          value: "1"
+        - name: activity_name
+          value: "'Create'"
+        - name: time
+          value: "Date.parse(__sc.timestamp)"
+        - name: severity_id
+          value: "Math.floor(Number(__sc.severity) / 2)"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every stream: type, severity name, metadata."
+    conf:
+      processor: jamf_sc_common_base
+
+  - id: eval
+    filter: "true"
+    description: "Device source fields for jamf_sc_common_device (__dev)."
+    conf:
+      add:
+        - name: __dev
+          value: >-
+            ({uid: __sc.device.deviceId, uid_alt: __sc.device.externalId, hostname: __sc.device.userDeviceName,
+            os_type: (__sc.device.os || '').split(' ')[0], os_version: (__sc.device.os || '').split(' ')[1],
+            owner: __sc.user ? {name: __sc.user.name, email_addr: __sc.user.email} : undefined})
+
+  - id: chain
+    filter: "true"
+    description: "device: from __dev, with os and owner."
+    conf:
+      processor: jamf_sc_common_device
+
+  - id: eval
+    filter: "true"
+    description: "status (Resolved when remediated or action is Resolved, else New), action and disposition from action, message."
+    conf:
+      add:
+        - name: status_id
+          value: "__sc.remediated === true || __sc.action == 'Resolved' ? 4 : 1"
+        - name: status
+          value: "__sc.remediated === true || __sc.action == 'Resolved' ? 'Resolved' : 'New'"
+        - name: __act
+          value: >-
+            ({Detected: {action_id: 3, action: 'Observed', disposition_id: 15, disposition: 'Detected'},
+            Blocked: {action_id: 2, action: 'Denied', disposition_id: 2, disposition: 'Blocked'},
+            Resolved: {action_id: 3, action: 'Observed', disposition_id: 11, disposition: 'Corrected'}})[__sc.action] || {}
+        - name: action_id
+          value: "__act.action_id"
+        - name: action
+          value: "__act.action"
+        - name: disposition_id
+          value: "__act.disposition_id"
+        - name: disposition
+          value: "__act.disposition"
+        - name: message
+          value: >-
+            __sc.app ? __sc.eventType.description + ': ' + __sc.app.name + ' (' + __sc.app.version + ')'
+            : (__sc.destination || {}).name ? __sc.eventType.description + ': ' + __sc.destination.name : __sc.eventType.description
+
+  - id: eval
+    filter: "true"
+    description: "metadata: security_control profile (action, disposition) and the alert ID. finding_info from eventType."
+    conf:
+      add:
+        - name: metadata.profiles
+          value: "['security_control']"
+        - name: metadata.uid
+          value: "__sc.alertId"
+        - name: finding_info
+          value: >-
+            ({uid: __sc.alertId, title: __sc.eventType.description, desc: __sc.eventType.name,
+            types: [__sc.eventType.name], src_url: __sc.eventUrl,
+            analytic: {uid: String(__sc.eventType.id), name: __sc.eventType.name, type_id: 1, type: 'Rule'}})
+
+  - id: eval
+    filter: "true"
+    description: "evidences: the app and remediated flag, and the source and destination when they hold a valid IP or name. An IP that is not an IP (Jamf's sample has 'ip') is left out."
+    conf:
+      add:
+        - name: __src
+          value: "__sc.source || {}"
+        - name: __dst
+          value: "__sc.destination || {}"
+        - name: __src_ip
+          value: "/^[0-9.]+$|:/.test(__src.ip) ? __src.ip : undefined"
+        - name: __dst_ip
+          value: "/^[0-9.]+$|:/.test(__dst.ip) ? __dst.ip : undefined"
+        - name: evidences
+          value: >-
+            [{
+            data: __sc.app || __sc.remediated !== undefined ? {app: __sc.app, remediated: __sc.remediated} : undefined,
+            src_endpoint: __src_ip ? {ip: __src_ip, port: __src.port} : undefined,
+            dst_endpoint: __dst.name || __dst_ip ? {hostname: __dst.name, ip: __dst_ip, port: __dst.port} : undefined}]
+
+  - id: eval
+    filter: "true"
+    description: "observables: device hostname and owner email."
+    conf:
+      add:
+        - name: observables
+          value: >-
+            [].concat(
+            device.hostname ? [{name: 'device.hostname', type_id: 1, type: 'Hostname', value: device.hostname}] : [],
+            (device.owner || {}).email_addr ? [{name: 'device.owner.email_addr', type_id: 5, type: 'Email Address', value: (device.owner || {}).email_addr}] : [])
+
+  - id: eval
+    filter: "true"
+    description: "unmapped: schema version, account and Wi-Fi location fields."
+    conf:
+      add:
+        - name: unmapped
+          value: >-
+            ({schemaVersion: __sc.schemaVersion || __sc.metadata.schemaVersion,
+            account_customerId: (__sc.account || {}).customerId, account_parentId: (__sc.account || {}).parentId,
+            account_name: (__sc.account || {}).name, location: __sc.location, accessPoint: __sc.accessPoint,
+            accessPointBssid: __sc.accessPointBssid})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_sc_common_finalise

@@ -1,0 +1,32 @@
+output: default
+streamtags: [jamf, ocsf, security-cloud]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  device from __dev, which the stream pipeline sets: uid, uid_alt, hostname, os_type (Jamf osType,
+  for example MAC_OS), os_version and owner.
+functions:
+  - id: eval
+    filter: "true"
+    description: "__os: OCSF os type for the Jamf osType. UNKNOWN or no value gives Unknown (0); another value gives Other (99)."
+    conf:
+      add:
+        - name: __os
+          value: >-
+            ({MAC_OS: {type_id: 300, name: 'macOS'}, IOS: {type_id: 301, name: 'iOS'}, IPADOS: {type_id: 302, name: 'iPadOS'},
+            ANDROID: {type_id: 201, name: 'Android'}, WINDOWS: {type_id: 100, name: 'Windows'}, LINUX: {type_id: 200, name: 'Linux'}})[__dev.os_type]
+            || (!__dev.os_type || __dev.os_type == 'UNKNOWN' ? {type_id: 0, name: 'Unknown', type: 'Unknown'} : {type_id: 99, name: __dev.os_type, type: 'Other'})
+
+  - id: eval
+    filter: "true"
+    description: "device: identifiers, hostname, type Unknown, os and owner."
+    conf:
+      add:
+        - name: device
+          value: >-
+            ({uid: __dev.uid, uid_alt: __dev.uid_alt || undefined, hostname: __dev.hostname || undefined, type_id: 0, type: 'Unknown'})
+        - name: device.os
+          value: >-
+            ({name: __os.name, type_id: __os.type_id, type: __os.type || __os.name, version: __dev.os_version || undefined})
+        - name: device.owner
+          value: "__dev.owner"

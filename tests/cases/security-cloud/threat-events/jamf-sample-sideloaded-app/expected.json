@@ -1,0 +1,110 @@
+{
+  "class_uid": 2004,
+  "class_name": "Detection Finding",
+  "category_uid": 2,
+  "category_name": "Findings",
+  "activity_id": 1,
+  "activity_name": "Create",
+  "type_uid": 200401,
+  "type_name": "Detection Finding: Create",
+  "time": 1580406461767,
+  "severity_id": 3,
+  "severity": "Medium",
+  "metadata": {
+    "version": "1.10.0",
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Security Cloud",
+      "feature": {
+        "name": "Threat Events Stream"
+      }
+    },
+    "profiles": [
+      "security_control"
+    ],
+    "uid": "013b15c9-8f62-4bf1-948a-d82367af2a10"
+  },
+  "status_id": 1,
+  "status": "New",
+  "action_id": 3,
+  "action": "Observed",
+  "disposition_id": 15,
+  "disposition": "Detected",
+  "message": "Sideloaded App: Books (1.1)",
+  "finding_info": {
+    "uid": "013b15c9-8f62-4bf1-948a-d82367af2a10",
+    "title": "Sideloaded App",
+    "desc": "SIDE_LOADED_APP_IN_INVENTORY",
+    "types": [
+      "SIDE_LOADED_APP_IN_INVENTORY"
+    ],
+    "src_url": "https://radar.wandera.com/security/events/detail/013b15c9-8f62-4bf1-948a-d82367af2a10.SIDE_LOADED_APP_IN_INVENTORY?createdUtcMs=1580406461767",
+    "analytic": {
+      "uid": "213",
+      "name": "SIDE_LOADED_APP_IN_INVENTORY",
+      "type_id": 1,
+      "type": "Rule"
+    }
+  },
+  "device": {
+    "hostname": "Apple iPhone 11",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "09f81436-de17-441e-a631-0461252c629b",
+    "uid_alt": "5087dc0e-876c-4b0e-95ea-5b543476e0c4",
+    "os": {
+      "name": "iOS",
+      "type_id": 301,
+      "type": "iOS",
+      "version": "11.2.5"
+    },
+    "owner": {
+      "name": "John Doe",
+      "email_addr": "user@mail.com"
+    }
+  },
+  "evidences": [
+    {
+      "data": {
+        "app": {
+          "id": "com.apple.iBooks",
+          "name": "Books",
+          "version": "1.1",
+          "sha1": "16336078972773bc6c8cef69d722c8c093ba727ddc5bb31eb2",
+          "sha256": "16336078978a306dc23b67dae9df18bc2a0205e3ff0cbf97c46e76fd670f93fd142d7042"
+        }
+      },
+      "src_endpoint": {
+        "ip": "1.2.3.4",
+        "port": 3025
+      },
+      "dst_endpoint": {
+        "hostname": "host",
+        "port": 80
+      }
+    }
+  ],
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "Apple iPhone 11"
+    },
+    {
+      "name": "device.owner.email_addr",
+      "type_id": 5,
+      "type": "Email Address",
+      "value": "user@mail.com"
+    }
+  ],
+  "unmapped": {
+    "schemaVersion": "1.0",
+    "account_customerId": "fb4567b6-4ee2-3c4c-abb9-4c78ec463b25",
+    "account_parentId": "7c302632-7ac4-4234-8ada-11d76feb3730",
+    "account_name": "Customer",
+    "location": "gb",
+    "accessPoint": "AccessPoint",
+    "accessPointBssid": "c6:9f:db:b1:73:5a"
+  }
+}

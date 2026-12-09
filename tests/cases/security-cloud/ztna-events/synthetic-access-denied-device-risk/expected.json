@@ -1,0 +1,82 @@
+{
+  "class_uid": 4001,
+  "class_name": "Network Activity",
+  "category_uid": 4,
+  "category_name": "Network Activity",
+  "activity_id": 5,
+  "activity_name": "Refuse",
+  "type_uid": 400105,
+  "type_name": "Network Activity: Refuse",
+  "time": 1704542950500,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Security Cloud",
+      "feature": {
+        "name": "ZTNA Events Stream"
+      }
+    },
+    "profiles": [
+      "host",
+      "security_control"
+    ]
+  },
+  "action_id": 2,
+  "action": "Denied",
+  "disposition_id": 2,
+  "disposition": "Blocked",
+  "status_detail": "RISK_BASED_ACCESS_APP_BLOCKED",
+  "app_name": "Outlook",
+  "dst_endpoint": {
+    "ip": "203.0.113.25"
+  },
+  "device": {
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "2123cfab-4d20-52e1-82ba-9362e73355d0",
+    "uid_alt": "f6666666-7777-4888-8999-aaaaaaaaaaaa",
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "26.7.1"
+    },
+    "owner": {
+      "name": "jane.doe@example.com",
+      "email_addr": "6d96d3ff-e151-5063-bddf-b61705679952@47a5c379-5558-51f2-9b6e-1a6e9d5bb807.wnd"
+    }
+  },
+  "observables": [
+    {
+      "name": "dst_endpoint.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "203.0.113.25"
+    },
+    {
+      "name": "device.owner.email_addr",
+      "type_id": 5,
+      "type": "Email Address",
+      "value": "6d96d3ff-e151-5063-bddf-b61705679952@47a5c379-5558-51f2-9b6e-1a6e9d5bb807.wnd"
+    }
+  ],
+  "unmapped": {
+    "schemaVersion": "1.0",
+    "signatureId": {
+      "id": "3",
+      "name": "ZTNA Event"
+    },
+    "account_customerId": "47a5c379-5558-51f2-9b6e-1a6e9d5bb807",
+    "account_parentId": "f9772ddd-290d-54d2-877b-1e374d8b9ca4",
+    "account_name": "Example Organization - example-tenant - US",
+    "routeName": "Nearest Data Center",
+    "riskDetails": {
+      "deviceRiskIndex": "0.8",
+      "appRiskIndexThreshold": "0.6"
+    },
+    "blockReason": "RISK_BASED_ACCESS_APP_BLOCKED"
+  }
+}

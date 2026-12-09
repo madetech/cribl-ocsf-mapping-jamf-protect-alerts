@@ -1,0 +1,116 @@
+output: default
+streamtags: [jamf, ocsf, security-cloud]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Security Cloud device-data event to OCSF Device Inventory Info (5001).
+  Golden cases: tests/cases/security-cloud/device-data/. Mapping rules: tests/cases/security-cloud/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        device-data: the state of one device (Device Data Stream).
+        Mapping rules: tests/cases/security-cloud/README.md.
+
+  - id: eval
+    filter: "true"
+    description: "Class: Device Inventory Info (5001), activity, time and severity_id."
+    conf:
+      add:
+        - name: class_uid
+          value: "5001"
+        - name: class_name
+          value: "'Device Inventory Info'"
+        - name: category_uid
+          value: "5"
+        - name: category_name
+          value: "'Discovery'"
+        - name: activity_id
+          value: "2"
+        - name: activity_name
+          value: "'Collect'"
+        - name: time
+          value: "__sc.trigger.triggerTimeUtcMs"
+        - name: severity_id
+          value: "1"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every stream: type, severity name, metadata."
+    conf:
+      processor: jamf_sc_common_base
+
+  - id: eval
+    filter: "true"
+    description: "Device source fields for jamf_sc_common_device (__dev)."
+    conf:
+      add:
+        - name: __dev
+          value: >-
+            ({uid: __sc.device.deviceId, hostname: __sc.device.deviceName, os_type: (__sc.device.os || {}).osType, os_version: (__sc.device.os || {}).osVersion,
+            owner: __sc.device.user ? {uid: __sc.device.user.id, name: __sc.device.user.name, email_addr: __sc.device.user.email} : undefined})
+
+  - id: chain
+    filter: "true"
+    description: "device: from __dev, with os and owner."
+    conf:
+      processor: jamf_sc_common_device
+
+  - id: eval
+    filter: "true"
+    description: "device: public IP, Wi-Fi MAC, model, MDM state, last network traffic time, Apple hardware vendor."
+    conf:
+      add:
+        - name: __hw
+          value: "__sc.device.hw || {}"
+        - name: device.ip
+          value: "(__sc.device.network || {}).publicIp"
+        - name: device.mac
+          value: "__hw.wifiMacAddress"
+        - name: device.model
+          value: "__hw.deviceModel"
+        - name: device.is_managed
+          value: "!!(__sc.device.mdm || {}).mdmId"
+        - name: device.last_seen_time
+          value: "__sc.device.lastNetworkTrafficUtcMs"
+        - name: device.hw_info
+          value: >-
+            ['MAC_OS', 'IOS', 'IPADOS'].indexOf((__sc.device.os || {}).osType) >= 0 ? {vendor_name: 'Apple'} : undefined
+        - name: device.network_interfaces
+          value: >-
+            __hw.wifiMacAddress ? [{mac: __hw.wifiMacAddress, type_id: 2, type: 'Wireless'}] : undefined
+        - name: metadata.logged_time
+          value: "__sc.device.lastUpdatedUtcMs"
+
+  - id: eval
+    filter: "true"
+    description: "observables: hostname, IP, MAC, owner email."
+    conf:
+      add:
+        - name: observables
+          value: >-
+            [].concat(
+            device.hostname ? [{name: 'device.hostname', type_id: 1, type: 'Hostname', value: device.hostname}] : [],
+            device.ip ? [{name: 'device.ip', type_id: 2, type: 'IP Address', value: device.ip}] : [],
+            device.mac ? [{name: 'device.mac', type_id: 3, type: 'MAC Address', value: device.mac}] : [],
+            (device.owner || {}).email_addr ? [{name: 'device.owner.email_addr', type_id: 5, type: 'Email Address', value: (device.owner || {}).email_addr}] : [])
+
+  - id: eval
+    filter: "true"
+    description: "unmapped: schema version, trigger, customer, MDM, state and app version."
+    conf:
+      add:
+        - name: unmapped
+          value: >-
+            ({schemaVersion: __sc.schemaVersion, triggerType: __sc.trigger.triggerType,
+            customer_customerId: (__sc.customer || {}).customerId, customer_parentId: (__sc.customer || {}).parentId,
+            customer_resellerId: (__sc.customer || {}).resellerId, mdmId: (__sc.device.mdm || {}).mdmId,
+            lastMdmCheckInUtcMs: (__sc.device.mdm || {}).lastMdmCheckInUtcMs, state: __sc.device.state, hwPlatform: __hw.hwPlatform,
+            wanderaApp_version: (__sc.device.wanderaApp || {}).version})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_sc_common_finalise

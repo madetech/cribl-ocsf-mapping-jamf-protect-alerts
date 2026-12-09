@@ -1,0 +1,124 @@
+{
+  "class_uid": 4003,
+  "class_name": "DNS Activity",
+  "category_uid": 4,
+  "category_name": "Network Activity",
+  "activity_id": 6,
+  "activity_name": "Traffic",
+  "type_uid": 400306,
+  "type_name": "DNS Activity: Traffic",
+  "time": 1580406461767,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Security Cloud",
+      "feature": {
+        "name": "Network Traffic Stream"
+      }
+    },
+    "profiles": [
+      "host",
+      "security_control"
+    ],
+    "logged_time": 1663844902414
+  },
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 1,
+  "disposition": "Allowed",
+  "rcode_id": 0,
+  "rcode": "NoError",
+  "query": {
+    "hostname": "www.google.com",
+    "type": "A"
+  },
+  "answers": [
+    {
+      "rdata": "74.125.193.99",
+      "type": "A",
+      "ttl": 1024
+    },
+    {
+      "rdata": "74.125.193.105",
+      "type": "A",
+      "ttl": 1024
+    },
+    {
+      "rdata": "74.125.193.103",
+      "type": "A",
+      "ttl": 1024
+    },
+    {
+      "rdata": "74.125.193.147",
+      "type": "A",
+      "ttl": 1024
+    },
+    {
+      "rdata": "74.125.193.106",
+      "type": "A",
+      "ttl": 1024
+    },
+    {
+      "rdata": "74.125.193.104",
+      "type": "A",
+      "ttl": 1024
+    }
+  ],
+  "src_endpoint": {
+    "ip": "1.2.3.4"
+  },
+  "device": {
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "09f81436-de17-441e-a631-0461252c629b",
+    "uid_alt": "54f1c122-33c0-4c22-a7fe-df7d966ceac4",
+    "os": {
+      "name": "iOS",
+      "type_id": 301,
+      "type": "iOS",
+      "version": "11.2.5"
+    },
+    "owner": {
+      "name": "John Doe",
+      "email_addr": "user@mail.com"
+    }
+  },
+  "observables": [
+    {
+      "name": "query.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "www.google.com"
+    },
+    {
+      "name": "src_endpoint.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "1.2.3.4"
+    },
+    {
+      "name": "answers.rdata",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "74.125.193.99"
+    }
+  ],
+  "unmapped": {
+    "schemaVersion": "1.0",
+    "signatureId": {
+      "id": "213",
+      "name": "DNS Lookup"
+    },
+    "account_customerId": "fb4567b6-4ee2-3c4c-abb9-4c78ec463b25",
+    "account_parentId": "7c302632-7ac4-4234-8ada-11d76feb3730",
+    "domain": "google",
+    "tld": "com",
+    "threat": {
+      "result": "CLEAN",
+      "types": []
+    }
+  }
+}

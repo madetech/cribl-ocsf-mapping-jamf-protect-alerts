@@ -1,0 +1,98 @@
+output: default
+streamtags: [jamf, ocsf, security-cloud]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Security Cloud app-insights event to OCSF Software Inventory Info (5020).
+  Golden cases: tests/cases/security-cloud/app-insights/. Mapping rules: tests/cases/security-cloud/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        app-insights: the apps installed on a device (App Insights Stream). One OCSF event per app.
+        Mapping rules: tests/cases/security-cloud/README.md.
+
+  - id: eval
+    filter: "true"
+    description: "Class: Software Inventory Info (5020), activity, time and severity_id."
+    conf:
+      add:
+        - name: class_uid
+          value: "5020"
+        - name: class_name
+          value: "'Software Inventory Info'"
+        - name: category_uid
+          value: "5"
+        - name: category_name
+          value: "'Discovery'"
+        - name: activity_id
+          value: "2"
+        - name: activity_name
+          value: "'Collect'"
+        - name: time
+          value: "__sc.trigger.triggerTimeUtcMs"
+        - name: severity_id
+          value: "1"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every stream: type, severity name, metadata."
+    conf:
+      processor: jamf_sc_common_base
+
+  - id: eval
+    filter: "true"
+    description: "Device source fields for jamf_sc_common_device (__dev)."
+    conf:
+      add:
+        - name: __dev
+          value: >-
+            ({uid: __sc.device.deviceId, os_type: (__sc.device.os || {}).osType, os_version: (__sc.device.os || {}).osVersion})
+
+  - id: chain
+    filter: "true"
+    description: "device: from __dev, with os and owner."
+    conf:
+      processor: jamf_sc_common_device
+
+  - id: eval
+    filter: "true"
+    description: "Keep the app list and the fields that each app event needs, then remove the large source fields before the split."
+    conf:
+      add:
+        - name: __apps
+          value: "(__sc.appInventory || {}).apps || []"
+        - name: __ai
+          value: >-
+            ({schemaVersion: __sc.schemaVersion, customer_customerId: (__sc.customer || {}).customerId,
+            customer_parentId: (__sc.customer || {}).parentId, customer_resellerId: (__sc.customer || {}).resellerId})
+      remove: [_raw, jamf, __sc]
+
+  - id: unroll
+    filter: "true"
+    description: One event per app in __apps. Each event gets its app in __app.
+    conf:
+      srcExpr: __apps
+      dstField: __app
+
+  - id: eval
+    filter: "true"
+    description: "package: the app (name, bundle ID, version). unmapped: customer IDs and the app's other fields."
+    conf:
+      add:
+        - name: package
+          value: >-
+            ({name: __app.appId.appName, uid: __app.appId.packageName, version: __app.appId.appVersion})
+        - name: unmapped
+          value: >-
+            ({schemaVersion: __ai.schemaVersion, customer_customerId: __ai.customer_customerId,
+            customer_parentId: __ai.customer_parentId, customer_resellerId: __ai.customer_resellerId,
+            app: {system: (__app.category || {}).system, installation_time: (__app.installation || {}).installationTimeUtcMs,
+            threats: __app.threats, permissions: __app.permissions}})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_sc_common_finalise

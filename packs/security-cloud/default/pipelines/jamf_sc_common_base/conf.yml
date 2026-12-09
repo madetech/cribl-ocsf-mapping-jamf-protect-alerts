@@ -1,0 +1,28 @@
+output: default
+streamtags: [jamf, ocsf, security-cloud]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  OCSF fields that every Jamf Security Cloud stream sets the same way: type, severity name and
+  metadata. The stream pipeline sets class, activity, time and severity_id before it chains here.
+functions:
+  - id: eval
+    filter: "true"
+    description: "type_uid and type_name from the class and activity; severity name from severity_id."
+    conf:
+      add:
+        - name: type_uid
+          value: "class_uid * 100 + activity_id"
+        - name: type_name
+          value: "class_name + ': ' + activity_name"
+        - name: severity
+          value: "({1: 'Informational', 2: 'Low', 3: 'Medium', 4: 'High', 5: 'Critical'})[__e.severity_id]"
+
+  - id: eval
+    filter: "true"
+    description: "metadata: OCSF version and the Jamf product, with the stream name (metadata.product) as the feature."
+    conf:
+      add:
+        - name: metadata
+          value: >-
+            ({version: '1.10.0', product: {vendor_name: 'Jamf', name: 'Jamf Security Cloud', feature: {name: __sc.metadata.product}}})

@@ -25,6 +25,7 @@ on:
         options:
           - alerts
           - telemetry-v2
+          - security-cloud
       prerelease:
         description: Mark the release as a pre-release (use while the version is 0.x).
         type: boolean

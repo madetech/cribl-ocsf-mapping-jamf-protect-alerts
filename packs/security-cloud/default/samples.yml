@@ -1,0 +1,54 @@
+jamf_app_insights_real_app_sync:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_app_insights_real_app_sync.json
+  size: 20014
+jamf_device_data_real_app_sync:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_device_data_real_app_sync.json
+  size: 1369
+jamf_network_traffic_jamf_sample_dns_lookup:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_network_traffic_jamf_sample_dns_lookup.json
+  size: 1079
+jamf_network_traffic_real_dns_lookup_cloudkit:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_network_traffic_real_dns_lookup_cloudkit.json
+  size: 1232
+jamf_threat_events_jamf_sample_sideloaded_app:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_threat_events_jamf_sample_sideloaded_app.json
+  size: 1479
+jamf_threat_events_real_vulnerable_safari:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_threat_events_real_vulnerable_safari.json
+  size: 1421
+jamf_vulnerability_data_real_cve_remediated:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_vulnerability_data_real_cve_remediated.json
+  size: 2217
+jamf_ztna_events_synthetic_access_allowed:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_ztna_events_synthetic_access_allowed.json
+  size: 1005
+jamf_ztna_events_synthetic_access_denied_device_risk:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_ztna_events_synthetic_access_denied_device_risk.json
+  size: 1056

@@ -16,7 +16,10 @@ EVALS = [(name, f) for name, f in PACK_FUNCTIONS if f.function_id == "eval"]
 BUILT_IN_PIPELINES = {"main", "passthru", "devnull"}
 
 # The only pipelines, per pack, that may contain a Code function: Eval cannot search or loop over arrays.
-CODE_ALLOWED_IN = {"alerts": {"jamf_common_select_records", "jamf_common_mitre_attack"}}
+CODE_ALLOWED_IN = {
+    "alerts": {"jamf_common_select_records", "jamf_common_mitre_attack"},
+    "security-cloud": {"jamf_sc_network_traffic_to_ocsf_4003"},
+}
 
 # A computed member access with a bare field name, for example map[severity_id].
 # Cribl 4.21 Eval returns undefined for it. Use a dotted path (map[jamf.match.severity]).

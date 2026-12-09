@@ -1,0 +1,122 @@
+{
+  "class_uid": 4003,
+  "class_name": "DNS Activity",
+  "category_uid": 4,
+  "category_name": "Network Activity",
+  "activity_id": 6,
+  "activity_name": "Traffic",
+  "type_uid": 400306,
+  "type_name": "DNS Activity: Traffic",
+  "time": 1704491178681,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Security Cloud",
+      "feature": {
+        "name": "Network Traffic Stream"
+      }
+    },
+    "profiles": [
+      "host",
+      "security_control"
+    ],
+    "logged_time": 1704491178681
+  },
+  "action_id": 1,
+  "action": "Allowed",
+  "disposition_id": 1,
+  "disposition": "Allowed",
+  "rcode_id": 0,
+  "rcode": "NoError",
+  "query": {
+    "hostname": "api.apple-cloudkit.com",
+    "type": "AAAA"
+  },
+  "answers": [
+    {
+      "rdata": "2a01:b740:984:100::2:6",
+      "type": "AAAA",
+      "ttl": 60
+    },
+    {
+      "rdata": "2a01:b740:984:100::12",
+      "type": "AAAA",
+      "ttl": 60
+    },
+    {
+      "rdata": "2a01:b740:984:100::1a",
+      "type": "AAAA",
+      "ttl": 60
+    },
+    {
+      "rdata": "2a01:b740:984:100::2:1",
+      "type": "AAAA",
+      "ttl": 60
+    },
+    {
+      "rdata": "2a01:b740:984:100::2:5",
+      "type": "AAAA",
+      "ttl": 60
+    }
+  ],
+  "src_endpoint": {
+    "ip": "198.51.100.42"
+  },
+  "device": {
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "2123cfab-4d20-52e1-82ba-9362e73355d0",
+    "uid_alt": "f6666666-7777-4888-8999-aaaaaaaaaaaa",
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "26.7.1"
+    },
+    "owner": {
+      "name": "jane.doe@example.com",
+      "email_addr": "6d96d3ff-e151-5063-bddf-b61705679952@47a5c379-5558-51f2-9b6e-1a6e9d5bb807.wnd"
+    }
+  },
+  "observables": [
+    {
+      "name": "query.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "api.apple-cloudkit.com"
+    },
+    {
+      "name": "src_endpoint.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "198.51.100.42"
+    },
+    {
+      "name": "answers.rdata",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "2a01:b740:984:100::2:6"
+    }
+  ],
+  "unmapped": {
+    "schemaVersion": "1.0",
+    "signatureId": {
+      "id": "3",
+      "name": "DNS Lookup"
+    },
+    "account_customerId": "47a5c379-5558-51f2-9b6e-1a6e9d5bb807",
+    "account_parentId": "f9772ddd-290d-54d2-877b-1e374d8b9ca4",
+    "domain": "apple-cloudkit",
+    "tld": "com",
+    "dns_category": "Technology",
+    "threat": {
+      "result": "CLEAN",
+      "types": [
+        "-"
+      ]
+    }
+  }
+}

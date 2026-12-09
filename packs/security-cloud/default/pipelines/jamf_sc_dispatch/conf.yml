@@ -1,0 +1,87 @@
+output: default
+streamtags: [jamf, ocsf, security-cloud]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Entry point. Parses the Jamf Security Cloud event and chains to one pipeline per data stream.
+  Read this pipeline to see which streams the pack supports.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        Jamf Security Cloud to OCSF 1.10.0.
+        1. Parse the event JSON in _raw into jamf. Threat events, network traffic and ZTNA events wrap the
+           event in an "event" object; device data, app insights and vulnerability data do not.
+        2. __sc: the event itself (jamf.event, else jamf). __stream: the stream, from __sc.metadata.product.
+        3. Chain to the pipeline for the stream.
+        4. Flag events that no pipeline mapped. These pass through unchanged.
+
+  - id: serde
+    filter: "true"
+    description: Parse the event JSON in _raw into jamf.
+    conf:
+      mode: extract
+      type: json
+      srcField: _raw
+      dstField: jamf
+
+  - id: eval
+    filter: "true"
+    description: "__sc: the event (inside the optional event wrapper). __stream: the stream name for the Chains below."
+    conf:
+      add:
+        - name: __sc
+          value: "jamf.event && jamf.event.metadata ? jamf.event : jamf"
+        - name: __stream
+          value: >-
+            ({'Threat Events Stream': 'threat-events', 'Network Traffic Stream': 'network-traffic', 'Device Data Stream': 'device-data', 'App Insights Stream': 'app-insights', 'Vulnerability Data Stream': 'vulnerability-data', 'ZTNA Events Stream': 'ztna-events'})[__sc.metadata.product]
+
+  # ---- One Chain per supported stream ----
+
+  - id: chain
+    filter: "__stream == 'threat-events'"
+    description: "threat-events: threat detections (Detection Finding)."
+    conf:
+      processor: jamf_sc_threat_events_to_ocsf_2004
+
+  - id: chain
+    filter: "__stream == 'network-traffic' && !!__sc.dns"
+    description: "network-traffic: DNS lookups (DNS Activity). Network traffic events without a dns object are not supported yet."
+    conf:
+      processor: jamf_sc_network_traffic_to_ocsf_4003
+
+  - id: chain
+    filter: "__stream == 'device-data'"
+    description: "device-data: device state (Device Inventory Info)."
+    conf:
+      processor: jamf_sc_device_data_to_ocsf_5001
+
+  - id: chain
+    filter: "__stream == 'vulnerability-data'"
+    description: "vulnerability-data: device vulnerabilities (Vulnerability Finding)."
+    conf:
+      processor: jamf_sc_vulnerability_data_to_ocsf_2002
+
+  - id: chain
+    filter: "__stream == 'app-insights'"
+    description: "app-insights: installed apps, one event per app (Software Inventory Info)."
+    conf:
+      processor: jamf_sc_app_insights_to_ocsf_5020
+
+  - id: chain
+    filter: "__stream == 'ztna-events'"
+    description: "ztna-events: ZTNA access decisions (Network Activity)."
+    conf:
+      processor: jamf_sc_ztna_events_to_ocsf_4001
+
+  # ---- Unsupported stream ----
+
+  - id: eval
+    filter: "!class_uid"
+    description: No pipeline matched. Pass the original event through with a flag.
+    conf:
+      add:
+        - name: jamf_ocsf_unsupported
+          value: "true"
+      remove: [jamf, __sc, __stream]

@@ -1,0 +1,105 @@
+output: default
+streamtags: [jamf, ocsf, security-cloud]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Security Cloud ztna-events event to OCSF Network Activity (4001).
+  Golden cases: tests/cases/security-cloud/ztna-events/. Mapping rules: tests/cases/security-cloud/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        ztna-events: a Jamf Connect ZTNA access decision (ZTNA Events Stream).
+        Mapping rules: tests/cases/security-cloud/README.md.
+
+  - id: eval
+    filter: "true"
+    description: "Class: Network Activity (4001), activity, time and severity_id."
+    conf:
+      add:
+        - name: class_uid
+          value: "4001"
+        - name: class_name
+          value: "'Network Activity'"
+        - name: category_uid
+          value: "4"
+        - name: category_name
+          value: "'Network Activity'"
+        - name: activity_id
+          value: "__sc.action == 'ALLOW' ? 1 : 5"
+        - name: activity_name
+          value: "__sc.action == 'ALLOW' ? 'Open' : 'Refuse'"
+        - name: time
+          value: "Date.parse(__sc.timestamp)"
+        - name: severity_id
+          value: "1"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every stream: type, severity name, metadata."
+    conf:
+      processor: jamf_sc_common_base
+
+  - id: eval
+    filter: "true"
+    description: "Device source fields for jamf_sc_common_device (__dev)."
+    conf:
+      add:
+        - name: __dev
+          value: >-
+            ({uid: __sc.device.deviceId, uid_alt: __sc.device.externalId,
+            os_type: (__sc.device.os || __sc.device.osType || '').split(' ')[0],
+            os_version: (__sc.device.os || __sc.device.osType || '').split(' ')[1] || (/\(([0-9.]+)\)$/.exec(__sc.device.deviceName || '') || [])[1],
+            owner: __sc.user ? {name: __sc.user.name, email_addr: __sc.user.email} : undefined})
+
+  - id: chain
+    filter: "true"
+    description: "device: from __dev, with os and owner."
+    conf:
+      processor: jamf_sc_common_device
+
+  - id: eval
+    filter: "true"
+    description: "action and disposition from action (ALLOW or DENY), block reason, application, destination."
+    conf:
+      add:
+        - name: action_id
+          value: "__sc.action == 'ALLOW' ? 1 : 2"
+        - name: action
+          value: "__sc.action == 'ALLOW' ? 'Allowed' : 'Denied'"
+        - name: disposition_id
+          value: "__sc.action == 'ALLOW' ? 1 : 2"
+        - name: disposition
+          value: "__sc.action == 'ALLOW' ? 'Allowed' : 'Blocked'"
+        - name: status_detail
+          value: "__sc.blockReason"
+        - name: app_name
+          value: "__sc.application"
+        - name: metadata.profiles
+          value: "['host', 'security_control']"
+        - name: dst_endpoint
+          value: "({ip: __sc.destinationIp})"
+        - name: observables
+          value: >-
+            [].concat(
+            dst_endpoint.ip ? [{name: 'dst_endpoint.ip', type_id: 2, type: 'IP Address', value: dst_endpoint.ip}] : [],
+            (device.owner || {}).email_addr ? [{name: 'device.owner.email_addr', type_id: 5, type: 'Email Address', value: (device.owner || {}).email_addr}] : [])
+
+  - id: eval
+    filter: "true"
+    description: "unmapped: schema version, signature, account, route, risk details and block reason."
+    conf:
+      add:
+        - name: unmapped
+          value: >-
+            ({schemaVersion: __sc.metadata.schemaVersion, signatureId: __sc.signatureId,
+            account_customerId: (__sc.account || {}).customerId, account_parentId: (__sc.account || {}).parentId,
+            account_name: (__sc.account || {}).name, routeName: __sc.routeName, riskDetails: __sc.riskDetails,
+            blockReason: __sc.blockReason})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_sc_common_finalise

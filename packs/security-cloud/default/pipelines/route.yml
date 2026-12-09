@@ -1,0 +1,15 @@
+id: default
+groups: {}
+comments: []
+routes:
+  - id: jamf_security_cloud
+    name: Jamf Security Cloud
+    final: true
+    disabled: false
+    pipeline: jamf_sc_dispatch
+    description: Send every event to the dispatcher. The dispatcher lists the supported data streams.
+    clones: []
+    enableOutputExpression: false
+    outputExpression: null
+    filter: "true"
+    output: default

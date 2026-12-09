@@ -1,0 +1,99 @@
+{
+  "class_uid": 5001,
+  "class_name": "Device Inventory Info",
+  "category_uid": 5,
+  "category_name": "Discovery",
+  "activity_id": 2,
+  "activity_name": "Collect",
+  "type_uid": 500102,
+  "type_name": "Device Inventory Info: Collect",
+  "time": 1704541954632,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Security Cloud",
+      "feature": {
+        "name": "Device Data Stream"
+      }
+    },
+    "logged_time": 1704541954628
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "2123cfab-4d20-52e1-82ba-9362e73355d0",
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "26.7.1"
+    },
+    "owner": {
+      "uid": "jane.doe@example.com",
+      "name": "jane.doe@example.com",
+      "email_addr": "6d96d3ff-e151-5063-bddf-b61705679952@47a5c379-5558-51f2-9b6e-1a6e9d5bb807.wnd"
+    },
+    "ip": "192.0.2.20",
+    "mac": "02:00:5e:00:53:01",
+    "model": "Mac16,12",
+    "is_managed": true,
+    "last_seen_time": 1704541227899,
+    "hw_info": {
+      "vendor_name": "Apple"
+    },
+    "network_interfaces": [
+      {
+        "mac": "02:00:5e:00:53:01",
+        "type_id": 2,
+        "type": "Wireless"
+      }
+    ]
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-002"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.20"
+    },
+    {
+      "name": "device.mac",
+      "type_id": 3,
+      "type": "MAC Address",
+      "value": "02:00:5e:00:53:01"
+    },
+    {
+      "name": "device.owner.email_addr",
+      "type_id": 5,
+      "type": "Email Address",
+      "value": "6d96d3ff-e151-5063-bddf-b61705679952@47a5c379-5558-51f2-9b6e-1a6e9d5bb807.wnd"
+    }
+  ],
+  "unmapped": {
+    "schemaVersion": "2.0",
+    "triggerType": "DEVICE_APP_SYNC",
+    "customer_customerId": "47a5c379-5558-51f2-9b6e-1a6e9d5bb807",
+    "customer_parentId": "f9772ddd-290d-54d2-877b-1e374d8b9ca4",
+    "customer_resellerId": "f19fe463-8674-51b4-9af1-3a0262692cf7",
+    "mdmId": "1",
+    "lastMdmCheckInUtcMs": 1704451661130,
+    "state": {
+      "deploymentState": "NONE",
+      "activated": true,
+      "wifiActive": true,
+      "vpnActive": false
+    },
+    "hwPlatform": "J713AP",
+    "wanderaApp_version": "2.26.0"
+  }
+}
