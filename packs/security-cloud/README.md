@@ -1,19 +1,44 @@
-# Jamf web protection to OCSF (planned)
+# Jamf Security Cloud to OCSF
 
-This folder is a placeholder. The pack does not exist yet.
+## About this pack
 
-- Pack ID: `cc-jamf-protect-web-protection-ocsf`
-- Source data: Jamf Security Cloud data streams (web protection) from macOS and iOS devices: `NetworkTrafficStream` (DNS and network traffic) and `ThreatEventsStream` (threat detections).
-- Likely OCSF classes: `NetworkTrafficStream`: DNS Activity (4003) or Network Activity (4001). `ThreatEventsStream`: Detection Finding (2004).
+This pack maps the Jamf Security Cloud **data streams** to OCSF 1.10.0. Jamf Security Cloud (Jamf Protect for mobile, network threat prevention and Jamf Connect ZTNA) sends these streams from macOS, iOS, iPadOS, Android and Windows devices.
 
-## Before the pack starts
+| Data stream (`metadata.product`) | OCSF class (activity) |
+|---|---|
+| Threat Events Stream | Detection Finding (2004), Create |
+| Network Traffic Stream, DNS lookups | DNS Activity (4003), Traffic |
+| Device Data Stream | Device Inventory Info (5001), Collect |
+| App Insights Stream | Software Inventory Info (5020), Collect: **one OCSF event per app** |
+| Vulnerability Data Stream | Vulnerability Finding (2002): Create, Update or Close |
+| ZTNA Events Stream | Network Activity (4001): Open (allowed) or Refuse (denied) |
 
-- `reference/jamfprotect/web_protection/samples/` holds Jamf's two published samples (schema 1.0, 2020). They can be the first `jamf-sample-` cases. Real, sanitised events are needed to confirm the current format. The device fields include iOS, so the device mapping differs from the macOS-only packs.
-- DNS Activity and Network Activity are not Detection Finding: switch the OCSF validator to the full OCSF 1.10.0 export before the first `NetworkTrafficStream` case.
+Threat events, network traffic, device data, app insights and vulnerability data are checked against real events. ZTNA events are checked only against synthetic events, because Jamf publishes no ZTNA example; see `tests/cases/security-cloud/VALIDATION.md` in the source repository.
 
-## To create the pack
+- An App Insights event with 77 apps gives 77 OCSF events. Each event has the device, one `package` (name, bundle ID, version) and that app's threats and permissions in `unmapped.app`.
+- Threat severity: Jamf sends 2, 4, 6, 8 or 10. The pack sets `severity_id` to the value divided by 2 (2 is Informational, 10 is Critical).
+- Network traffic events without a `dns` object, and events from other streams, pass through unchanged with `jamf_ocsf_unsupported: true`.
+- The pack has no sources, destinations or event breaking.
+- Start with the `jamf_sc_dispatch` pipeline. It lists the supported streams and the pipeline for each one.
 
-1. Add `package.json` (`"name": "cc-jamf-protect-web-protection-ocsf"`). The test harness treats `packs/web-protection/` as a pack as soon as `package.json` exists, and then needs at least one golden case in `tests/cases/web-protection/`.
-2. Add `default/pipelines/route.yml` and a dispatcher pipeline with one Chain per event type, like `packs/alerts/`.
-3. Each pack is self-contained: a Chain can target only pipelines of the same pack. Copy shared pipelines from `packs/alerts/` where needed.
-4. Run `make pack-samples` and `make test`.
+## Deployment
+
+1. Install the pack.
+2. Create a route with a filter that selects Jamf Security Cloud data stream events. Set its pipeline to `pack:cc-jamf-security-cloud-ocsf`.
+3. Make sure each event has one data stream JSON document in `_raw`. The pack accepts the event with or without the `event` wrapper that Jamf adds to threat, network traffic and ZTNA events.
+
+Do not send Jamf Protect (macOS) alerts or Telemetry V2 events to this pack. Use `cc-jamf-protect-alerts-ocsf` and `cc-jamf-protect-telemetry-v2-ocsf`.
+
+## Release notes
+
+### Version 0.1.0 - 2026-12-09
+
+- First version: six Jamf Security Cloud data streams. Five are checked against real events; ZTNA events are checked only against synthetic events.
+
+## Contributing
+
+See the source repository README for the test suite. The mapping rules are in `tests/cases/security-cloud/README.md`.
+
+## License
+
+MIT. See LICENSE.

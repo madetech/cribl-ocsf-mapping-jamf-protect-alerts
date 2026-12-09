@@ -2,7 +2,7 @@
 
 ## What this repository is
 
-This repository holds Cribl Stream packs that map Jamf Protect data to OCSF: one pack per source (alerts, Telemetry V2, unified logs, web protection). Use the packs in Cribl where it is necessary.
+This repository holds Cribl Stream packs that map Jamf Protect and Jamf Security Cloud data to OCSF: one pack per source (alerts, Telemetry V2, unified logs, Security Cloud data streams). Use the packs in Cribl where it is necessary.
 
 The packs do not define sources or destinations. The packs do not do other processing, for example event breaking.
 
@@ -138,7 +138,7 @@ When starting any long-running background job — a subagent, a background shell
 
 ## Stack rules / how-to
 
-- One pack per Jamf source in `packs/<name>/`: `alerts` and `telemetry-v2` (done), `unified-logs`, `web-protection` (planned, README only). A folder is a pack when it has `package.json`; the harness discovers packs from `packs/*/package.json` (`tests/harness/config.py`). Pack IDs are `cc-jamf-protect-<name>-ocsf`.
+- One pack per Jamf source in `packs/<name>/`: `alerts`, `telemetry-v2` and `security-cloud` (done), `unified-logs` (planned, README only). A folder is a pack when it has `package.json`; the harness discovers packs from `packs/*/package.json` (`tests/harness/config.py`). Pack IDs are `cc-jamf-<product>-<name>-ocsf`: `cc-jamf-protect-alerts-ocsf`, `cc-jamf-protect-telemetry-v2-ocsf`, `cc-jamf-security-cloud-ocsf`.
 - `packs/<name>/` holds exactly what ships in that pack's `.crbl`. Nothing else goes in it.
 - Each pack is self-contained: a Chain can target only pipelines of the same pack. Copy shared pipelines between packs; do not reference another pack.
 - Pack logic is Cribl YAML. In the alerts pack, `packs/alerts/default/pipelines/route.yml` sends every event to the `jamf_protect_dispatch` pipeline. The dispatcher has one Chain per Jamf `eventType` to a pipeline named `jamf_<eventType>_to_ocsf_<class_uid>`. New packs follow the same pattern.
@@ -155,11 +155,12 @@ When starting any long-running background job — a subagent, a background shell
   - A function that fails to load does not stop the event. The harness fails the test on every `level: error` line in the preview `stderr`.
   - Eval cannot loop. To read one field from each item of an array, match the field in the JSON text: see `privileges` in `jamf_tv2_authorization_judgement_to_ocsf_3003`.
   - Every Cribl worker process loads every pipeline, with one instance per Chain. The local container runs 2 workers (`scripts/cribl_before_start.sh`); the default count used all the Docker memory.
-- Target OCSF 1.10.0. Alerts map to Detection Finding (2004). Telemetry V2 maps per event type (rules in `tests/cases/telemetry-v2/README.md`).
+- Target OCSF 1.10.0. Alerts map to Detection Finding (2004). Telemetry V2 maps per event type (rules in `tests/cases/telemetry-v2/README.md`). Security Cloud maps per data stream (rules in `tests/cases/security-cloud/README.md`).
 - The OCSF validator uses the full OCSF 1.10.0 export (`reference/ocsf/1.10.0/schema.json`) with `ocsf-json-schema`: the class comes from `class_uid` and the profiles from `metadata.profiles`. An attribute that belongs to a profile (for example `policy`, `action_id` from `security_control`) needs that profile in `metadata.profiles`.
 - Telemetry V2 pipelines (`packs/telemetry-v2`): the event pipeline sets the class and activity rows, then chains `jamf_tv2_common_base`; ES events chain `jamf_tv2_common_actor`; any ES process becomes an OCSF process through `jamf_tv2_common_process_object` (set `__proc_src`, chain, use `__proc`). Synthetic ES events use Apple's `ESTypes.h` / `ESMessage.h` (macOS SDK) for numbers and field names; list assumptions in `tests/cases/telemetry-v2/VALIDATION.md`.
+- Security Cloud pipelines (`packs/security-cloud`): the dispatcher sets `__sc` (the event inside the optional `event` wrapper) and `__stream` (from `metadata.product`), and chains one pipeline per stream. A stream pipeline sets the class rows, chains `jamf_sc_common_base`, sets `__dev` and chains `jamf_sc_common_device`, then chains `jamf_sc_common_finalise`. The case folder is the stream name without " Stream" in kebab case (`tests/harness/cases.py`). App Insights uses the Unroll function: one OCSF event per app, and `expected.json` is a list. Build new objects after Unroll, because the copies can share objects.
 - Tooling is Python 3, uv and pytest. Use `make` targets as the entry points. Do not add npm packages.
-- Golden cases live in `tests/cases/<pack>/<eventType>/<case>/input.json` and `expected.json`. Case names start with `real-`, `jamf-sample-` or `synthetic-`. The pack output must equal `expected.json` exactly. `expected.json` must be valid OCSF.
+- Golden cases live in `tests/cases/<pack>/<eventType>/<case>/input.json` and `expected.json`. Case names start with `real-`, `jamf-sample-` or `synthetic-`. The pack output must equal `expected.json` exactly. `expected.json` must be valid OCSF. When one input gives several OCSF events, `expected.json` is a list of them in output order.
 - `reference/` holds pinned upstream inputs (Jamf alerts, legacy telemetry and web protection samples and schemas; OCSF schema; ATT&CK source). Jamf's `telemetry/` samples are the legacy format, not Telemetry V2. Only `scripts/fetch_reference.sh` changes `reference/`.
 - `.claude/skills/` is synced by `scripts/sync_skills.sh`. Put project facts in each skill's `LOCAL.md`, not in upstream files.
 - Supported Cribl versions: 4.19.2 and 4.21.0. `minLogStreamVersion` in each `package.json` is the lowest tested version. A change to the supported versions changes the `test.yml` matrix, `CRIBL_VERSIONS` in `release.yml` and `minLogStreamVersion` together (guard test). Run `CRIBL_VERSION=4.19.2 make test` before you use a Cribl feature that may be new.

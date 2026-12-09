@@ -2,7 +2,7 @@
 
 [![Test](https://github.com/madetech/cribl-ocsf-mapping-jamf-protect-alerts/actions/workflows/test.yml/badge.svg)](https://github.com/madetech/cribl-ocsf-mapping-jamf-protect-alerts/actions/workflows/test.yml)
 
-Cribl Stream packs that turn Jamf Protect data into OCSF 1.10.0, plus a test suite that proves each mapping in a real (local) Cribl.
+Cribl Stream packs that turn Jamf Protect and Jamf Security Cloud data into OCSF 1.10.0, plus a test suite that proves each mapping in a real (local) Cribl.
 
 The packs only map. They have no sources, destinations or event breaking: put a pack on a route that gets one Jamf event JSON per event in `_raw`.
 
@@ -11,7 +11,7 @@ The packs only map. They have no sources, destinations or event breaking: put a 
 | `cc-jamf-protect-alerts-ocsf` | [packs/alerts](packs/alerts) | Jamf Protect alerts → Detection Finding (2004) | Done |
 | `cc-jamf-protect-telemetry-v2-ocsf` | [packs/telemetry-v2](packs/telemetry-v2) | Telemetry V2 (Endpoint Security and Jamf collection events) → Process, File System, Kernel Extension, Scheduled Job, Account Change, Group Management, Authentication, Authorize Session, Device Inventory, Device Config State Change, Live Evidence Info, Detection Finding | Done: 12 types real, 73 synthetic ([rules](tests/cases/telemetry-v2/README.md)) |
 | `cc-jamf-protect-unified-logs-ocsf` | [packs/unified-logs](packs/unified-logs) | Unified log filter events | Planned: needs real samples |
-| `cc-jamf-protect-web-protection-ocsf` | [packs/web-protection](packs/web-protection) | Jamf Security Cloud network traffic and threat events | Planned |
+| `cc-jamf-security-cloud-ocsf` | [packs/security-cloud](packs/security-cloud) | Jamf Security Cloud data streams → Detection Finding (threat events), DNS Activity (network traffic), Device Inventory Info (device data), Software Inventory Info (app insights, one event per app), Vulnerability Finding (vulnerability data), Network Activity (ZTNA events) | Done: 5 streams real, ZTNA synthetic ([rules](tests/cases/security-cloud/README.md)) |
 
 ## What the alerts pack supports
 
@@ -153,7 +153,7 @@ Case folder names say where the input came from:
 |---|---|---|
 | `tests/unit/` | No | The OCSF validator, pack archive builder and JSON diff |
 | `tests/static/` | No | Every `expected.json` is valid OCSF; pack structure; Cribl expression limits |
-| `tests/integration/` | Yes | Each case's pack output equals `expected.json` and is valid OCSF |
+| `tests/integration/` | Yes | Each case's pack output equals `expected.json` (one event, or a list when one input gives several events) and is valid OCSF |
 
 GitHub Actions ([.github/workflows/test.yml](.github/workflows/test.yml)) runs the unit and static tests and the full suite in Cribl on every push to `main` and every pull request.
 
