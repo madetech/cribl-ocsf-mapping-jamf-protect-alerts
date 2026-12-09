@@ -75,11 +75,43 @@ The local Cribl needs no manual setup:
 - **Nothing is kept.** There is no volume. `make cribl-reset` gives you a fresh Cribl; anything you change in the UI is lost unless you copy it into `packs/<name>/`.
 - **Version Control shows pending changes.** That is Cribl's own config repo inside the container, recording the pack install and setup. Ignore it.
 
-## Use the pack in your Cribl
+## Use a pack in your Cribl
 
-1. Run `make pack` and import `dist/cc-jamf-protect-alerts-ocsf-<version>.crbl` (**Processing → Packs → Add Pack → Import from file**).
-2. Add a route whose filter selects your Jamf Protect alerts and whose pipeline is `pack:cc-jamf-protect-alerts-ocsf`.
-3. Send only the **alerts** data stream. Jamf telemetry and unified-log streams are different formats and pass through as unsupported.
+Use a released pack. Each release is a GitHub Release with the tag `<pack>-v<version>` (for example `telemetry-v2-v0.2.0`) and two files: `<pack id>-<version>.crbl` and its `.sha256` file. See [Releases](https://github.com/madetech/cribl-ocsf-mapping-jamf-protect-alerts/releases).
+
+In another project, pin the tag, download the pack and check it before you install it:
+
+```bash
+TAG=telemetry-v2-v0.2.0
+ASSET=cc-jamf-protect-telemetry-v2-ocsf-0.2.0.crbl
+BASE=https://github.com/madetech/cribl-ocsf-mapping-jamf-protect-alerts/releases/download/$TAG
+curl -fsSLO "$BASE/$ASSET" -O "$BASE/$ASSET.sha256"
+sha256sum -c "$ASSET.sha256"        # macOS: shasum -a 256 -c "$ASSET.sha256"
+```
+
+The build is reproducible: `make pack PACK=<pack>` on the tagged commit gives the same SHA-256.
+
+Install the `.crbl` in one of these ways:
+
+- **UI:** **Processing → Packs → Add Pack → Import from file** (or **Import from URL** with the release URL). In a distributed Cribl, do this in the worker group, then commit and deploy.
+- **API:** upload the file with `PUT /api/v1/packs?filename=<asset>`, then install it with `POST /api/v1/packs` and `{"source": "<source from the upload>", "id": "<pack id>"}`. Prefix the paths with `/m/<worker group>` in a distributed Cribl. `tests/harness/cribl_gateway.py` does the same against the local container.
+
+Then route the data to the pack:
+
+1. Add a route whose filter selects one Jamf Protect data stream and whose pipeline is `pack:<pack id>`, for example `pack:cc-jamf-protect-alerts-ocsf`.
+2. Send each pack only its own stream: alerts to the alerts pack, Telemetry V2 to the Telemetry V2 pack. Events of another format pass through with `jamf_ocsf_unsupported: true`.
+
+To try an unreleased change, run `make pack` and import the file from `dist/`.
+
+## Release a pack
+
+A person starts each release. Nothing is released automatically on a push to `main`.
+
+1. In the change, increase `version` in `packs/<pack>/package.json` and add a `### Version <version> - <date>` section to the release notes in `packs/<pack>/README.md`.
+2. Merge the change to `main`.
+3. On GitHub, go to **Actions → Release → Run workflow**. Select `main`, the pack, and whether it is a pre-release (default: yes, while the version is 0.x). Click **Run workflow**.
+
+The workflow ([.github/workflows/release.yml](.github/workflows/release.yml)) runs every test, builds the pack, and creates the tag and the GitHub Release with the release notes. It stops without a change if the tag exists, if the release notes are missing, or if a test fails.
 
 Alerts can arrive with or without Jamf's forwarding envelope (`{caid, certid, input, …}`); the pack handles both.
 

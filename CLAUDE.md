@@ -162,6 +162,7 @@ When starting any long-running background job — a subagent, a background shell
 - Golden cases live in `tests/cases/<pack>/<eventType>/<case>/input.json` and `expected.json`. Case names start with `real-`, `jamf-sample-` or `synthetic-`. The pack output must equal `expected.json` exactly. `expected.json` must be valid OCSF.
 - `reference/` holds pinned upstream inputs (Jamf alerts, legacy telemetry and web protection samples and schemas; OCSF schema; ATT&CK source). Jamf's `telemetry/` samples are the legacy format, not Telemetry V2. Only `scripts/fetch_reference.sh` changes `reference/`.
 - `.claude/skills/` is synced by `scripts/sync_skills.sh`. Put project facts in each skill's `LOCAL.md`, not in upstream files.
+- Releases: one GitHub Release per pack version, tag `<pack>-v<version>`, created only by `.github/workflows/release.yml` (a person starts it). Do not create tags or releases by hand. A pack change that people will use needs a version increase in `package.json` and a `### Version <version>` section in the pack README; the workflow fails without that section.
 - Commit at each small, logical step. Do not push unless the user asks.
 - Conflict order: user instruction → this file → the `clean-architecture` and `decent-architecture` skills → tooling defaults.
 
