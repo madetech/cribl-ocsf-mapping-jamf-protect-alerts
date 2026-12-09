@@ -1,5 +1,6 @@
 """Guard tests for the pack configuration. They need no Docker."""
 
+import json
 import re
 
 import pytest
@@ -122,3 +123,31 @@ def test_the_release_workflow_offers_every_pack_and_no_other():
     offered = triggers["workflow_dispatch"]["inputs"]["pack"]["options"]
 
     assert sorted(offered) == sorted(p.name for p in config.PACKS), "update the pack options in .github/workflows/release.yml"
+
+
+def _workflow(name):
+    return yaml.safe_load((config.REPO_ROOT / ".github" / "workflows" / name).read_text())
+
+
+def _version_key(version):
+    return tuple(int(part) for part in version.split("."))
+
+
+def ci_cribl_versions():
+    return _workflow("test.yml")["jobs"]["pack-in-cribl"]["strategy"]["matrix"]["cribl-version"]
+
+
+@pytest.mark.parametrize("pack", config.PACKS, ids=lambda p: p.name)
+def test_each_pack_declares_the_lowest_tested_cribl_version(pack):
+    package = json.loads((pack.dir / "package.json").read_text())
+
+    assert package["minLogStreamVersion"] == min(ci_cribl_versions(), key=_version_key), (
+        "minLogStreamVersion must be the lowest cribl-version in .github/workflows/test.yml"
+    )
+
+
+def test_the_release_workflow_tests_the_same_cribl_versions_as_ci():
+    steps = _workflow("release.yml")["jobs"]["release"]["steps"]
+    release_versions = next(s["env"]["CRIBL_VERSIONS"] for s in steps if s.get("id") == "tests").split()
+
+    assert release_versions == ci_cribl_versions(), "CRIBL_VERSIONS in release.yml must equal the cribl-version matrix in test.yml"

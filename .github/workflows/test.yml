@@ -2,7 +2,7 @@
 #
 # - static:        unit and static tests (no Docker). Fast feedback.
 # - pack-in-cribl: the whole suite, including every golden case through the pack in a local
-#                  Cribl container (same as `make test` on a laptop).
+#                  Cribl container (same as `make test` on a laptop), once per supported Cribl version.
 #
 # Actions are pinned to full commit SHAs (supply-chain rule); the comment gives the release.
 name: Test
@@ -36,9 +36,17 @@ jobs:
         run: make test-static
 
   pack-in-cribl:
-    name: Pack in Cribl (all tests)
+    name: Pack in Cribl ${{ matrix.cribl-version }} (all tests)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every Cribl version the packs support. The lowest one must equal minLogStreamVersion in
+        # packs/*/package.json, and the list must equal CRIBL_VERSIONS in release.yml (guard test).
+        cribl-version: ["4.19.2", "4.21.0"]
+    env:
+      CRIBL_VERSION: ${{ matrix.cribl-version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0

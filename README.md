@@ -183,7 +183,12 @@ Cribl's expression language has traps (no arrow functions, no `?.` or `??`, and 
 
 | Input | Version |
 |---|---|
-| Cribl Stream (tests) | `cribl/cribl:4.21.0` |
+| Cribl Stream (packs) | 4.19.2 or newer (`minLogStreamVersion` in each `package.json`) |
+| Cribl Stream (tests) | `cribl/cribl:4.21.0` by default; CI and the release workflow also run every test on `cribl/cribl:4.19.2` |
 | OCSF | 1.10.0, profiles `host` and `security_control` |
 | Jamf samples | `jamf/jamfprotect` @ `999823472492` |
 | MITRE ATT&CK Enterprise | v18.1 |
+
+To run the tests on the lowest supported Cribl version, run `CRIBL_VERSION=4.19.2 make test`. The container is recreated with that image. Run `make cribl-reset` to go back to the default.
+
+To support another Cribl version, add it to the `cribl-version` matrix in `.github/workflows/test.yml` and to `CRIBL_VERSIONS` in `.github/workflows/release.yml`. The lowest version must equal `minLogStreamVersion` in every `package.json`. A guard test checks this.

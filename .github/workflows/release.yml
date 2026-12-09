@@ -6,7 +6,8 @@
 # The workflow:
 #   1. reads the version and the release notes (scripts/release_info.py);
 #   2. stops if the tag <pack>-v<version> exists;
-#   3. runs every test, including every golden case in a local Cribl container;
+#   3. runs every test, including every golden case in a local Cribl container, on each supported
+#      Cribl version;
 #   4. builds dist/<pack id>-<version>.crbl and its SHA-256 file;
 #   5. creates the tag on the tested commit and the release with both files.
 # A failed step creates no tag and no release.
@@ -66,12 +67,19 @@ jobs:
             echo "::error::Tag $TAG exists. Increase the version in packs/$PACK/package.json and add its release notes to packs/$PACK/README.md."
             exit 1
           fi
-      - name: Start Cribl (no internet access, see docker-compose.yml)
-        run: make cribl-up
-      - name: Run all tests
-        run: make test
+      - name: Run all tests on each supported Cribl version
+        id: tests
+        env:
+          # Must equal the cribl-version matrix in test.yml (guard test).
+          CRIBL_VERSIONS: "4.19.2 4.21.0"
+        run: |
+          for version in $CRIBL_VERSIONS; do
+            echo "::group::Cribl $version"
+            CRIBL_VERSION=$version make cribl-up test
+            echo "::endgroup::"
+          done
       - name: Show the Cribl container log
-        if: failure()
+        if: failure() && steps.tests.outcome == 'failure'
         run: |
           docker logs --tail 300 cribl-jamf-ocsf-test
           docker logs --tail 50 cribl-jamf-ocsf-test-port
