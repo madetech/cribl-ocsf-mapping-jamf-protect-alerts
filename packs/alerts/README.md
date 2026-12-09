@@ -23,6 +23,11 @@ The output event contains only OCSF fields. `_time` is set from the OCSF `time`.
 
 ## Release notes
 
+### Version 0.6.1 - 2026-12-09
+
+- Installs on Cribl 4.19.2 and newer (was 4.21.0). The tests run on Cribl 4.19.2 and 4.21.0.
+- No mapping changes.
+
 ### Version 0.6.0 - 2026-12-07
 
 - New pack ID: `cc-jamf-protect-alerts-ocsf` (was `cc-jamf-protect-ocsf`). The repository will also hold packs for Jamf Protect Telemetry V2, unified logs and web protection.

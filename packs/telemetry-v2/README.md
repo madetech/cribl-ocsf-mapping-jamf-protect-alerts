@@ -44,6 +44,11 @@ Do not send Jamf Protect alerts or unified logs to this pack. Use `cc-jamf-prote
 
 ## Release notes
 
+### Version 0.2.1 - 2026-12-09
+
+- Installs on Cribl 4.19.2 and newer (was 4.21.0). The tests run on Cribl 4.19.2 and 4.21.0.
+- No mapping changes.
+
 ### Version 0.2.0 - 2026-12-07
 
 - Adds 57 security-relevant Endpoint Security event types: sessions, privilege use, Open Directory, configuration and security controls, kernel extensions, process tampering, file changes and communication between processes. All 57 are checked only against synthetic events.
