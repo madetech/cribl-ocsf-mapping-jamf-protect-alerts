@@ -1,4 +1,4 @@
-# Cribl OCSF mapping for Jamf Protect alerts
+# Cribl OCSF mapping for Jamf data
 
 [![Test](https://github.com/madetech/cribl-ocsf-mapping-jamf-protect-alerts/actions/workflows/test.yml/badge.svg)](https://github.com/madetech/cribl-ocsf-mapping-jamf-protect-alerts/actions/workflows/test.yml)
 
@@ -6,21 +6,58 @@ Cribl Stream packs that turn Jamf Protect and Jamf Security Cloud data into OCSF
 
 The packs only map. They have no sources, destinations or event breaking: put a pack on a route that gets one Jamf event JSON per event in `_raw`.
 
-| Pack | Folder | Source data | Status |
-|---|---|---|---|
-| `cc-jamf-protect-alerts-ocsf` | [packs/alerts](packs/alerts) | Jamf Protect alerts → Detection Finding (2004) | Done |
-| `cc-jamf-protect-telemetry-v2-ocsf` | [packs/telemetry-v2](packs/telemetry-v2) | Telemetry V2 (Endpoint Security and Jamf collection events) → Process, File System, Kernel Extension, Scheduled Job, Account Change, Group Management, Authentication, Authorize Session, Device Inventory, Device Config State Change, Live Evidence Info, Detection Finding | Done: 12 types real, 73 synthetic ([rules](tests/cases/telemetry-v2/README.md)) |
-| `cc-jamf-protect-unified-logs-ocsf` | [packs/unified-logs](packs/unified-logs) | Unified log filter events | Planned: needs real samples |
-| `cc-jamf-security-cloud-ocsf` | [packs/security-cloud](packs/security-cloud) | Jamf Security Cloud data streams → Detection Finding (threat events), DNS Activity (network traffic), Device Inventory Info (device data), Software Inventory Info (app insights, one event per app), Vulnerability Finding (vulnerability data), Network Activity (ZTNA events) | Done: 5 streams real, ZTNA synthetic ([rules](tests/cases/security-cloud/README.md)) |
+## Packs
 
-## What the alerts pack supports
+| Pack ID | Folder | Source data | OCSF classes | Version |
+|---|---|---|---|---|
+| `cc-jamf-protect-alerts-ocsf` | [packs/alerts](packs/alerts) | Jamf Protect (macOS) alerts: 11 alert types | Detection Finding (2004) | 0.6.1 |
+| `cc-jamf-protect-telemetry-v2-ocsf` | [packs/telemetry-v2](packs/telemetry-v2) | Jamf Protect Telemetry V2: 85 Apple Endpoint Security and Jamf collection event types | 12 classes (below) | 0.2.1 |
+| `cc-jamf-security-cloud-ocsf` | [packs/security-cloud](packs/security-cloud) | Jamf Security Cloud data streams: 6 streams | 6 classes (below) | 0.1.0 |
+| `cc-jamf-protect-unified-logs-ocsf` | [packs/unified-logs](packs/unified-logs) | Jamf Protect unified log filter events | Planned: needs real samples | none |
 
-All 11 alert types in Jamf's published samples map to Detection Finding. Any other type passes through unchanged, with `jamf_ocsf_unsupported: true`.
+Each pack README has the deployment steps and the release notes. Each pack passes events that it does not map through unchanged, with `jamf_ocsf_unsupported: true`.
+
+### Alerts
+
+All 11 alert types in Jamf's published samples map to Detection Finding (2004), with MITRE ATT&CK v18.1 techniques from the alert tags. The pack accepts the alert with or without Jamf's forwarding envelope (`{caid, certid, input, …}`).
 
 | Jamf `eventType` | Checked against |
 |---|---|
-| `auth-mount`, `GPProcessEvent`, `GPFSEvent` | Real alerts, Jamf samples |
-| `GPPreventedExecutionEvent`, `GPThreatMatchExecEvent`, `GPUSBEvent`, `GPGatekeeperEvent`, `GPUnifiedLogEvent`, `GPDownloadEvent`, `GPScreenshotEvent`, `GPClickEvent` | Jamf samples and synthetic alerts only — see [tests/cases/alerts/VALIDATION.md](tests/cases/alerts/VALIDATION.md) |
+| `auth-mount`, `GPFSEvent` | Real alerts, Jamf samples |
+| `GPProcessEvent` | Real alerts, synthetic alerts |
+| `GPPreventedExecutionEvent`, `GPThreatMatchExecEvent`, `GPUSBEvent`, `GPGatekeeperEvent`, `GPUnifiedLogEvent`, `GPDownloadEvent`, `GPScreenshotEvent`, `GPClickEvent` | Jamf samples and synthetic alerts only: see [VALIDATION.md](tests/cases/alerts/VALIDATION.md) |
+
+### Telemetry V2
+
+| OCSF class | Event types |
+|---|---|
+| Process Activity (1007) | 24: `exec`, `fork`, `exit`, the `set*id` family, `signal`, `get-task*`, `xpc-connect`, … |
+| File System Activity (1001) | 18: `create`, `rename`, `unlink`, `write`, `mount`, `setextattr`, … |
+| Authentication (3002) | 12: `authentication`, `login-*`, `openssh-*`, `screensharing-*`, `lw-session-*`, `su` |
+| Account Change (3001) | 8: `od-create-user`, `od-modify-password`, … |
+| Group Management (3006) | 5: `od-group-add`, `od-create-group`, … |
+| Device Config State Change (5019) | 5: `tcc-modify`, `profile-add`, `profile-remove`, `gatekeeper-user-override`, `settime` |
+| Authorize Session (3003) | 3: `sudo`, `authorization-petition`, `authorization-judgement` |
+| Kernel Extension Activity (1002) | 2: `kextload`, `kextunload` |
+| Scheduled Job Activity (1006) | 2: `btm-launch-item-add`, `btm-launch-item-remove` |
+| Detection Finding (2004) | 2: `xp-malware-detected`, `xp-malware-remediated` |
+| Device Inventory Info (5001) | 2: `bios_uefi`, `system_performance` |
+| Live Evidence Info (5040) | 2: `file_collection`, `log_collection` |
+
+12 types are checked against real events. The other 73 are checked only against synthetic events built from Apple's Endpoint Security definitions: see [VALIDATION.md](tests/cases/telemetry-v2/VALIDATION.md). The full list and the rules are in [tests/cases/telemetry-v2/README.md](tests/cases/telemetry-v2/README.md).
+
+### Security Cloud
+
+| Data stream | OCSF class | Checked against |
+|---|---|---|
+| Threat Events | Detection Finding (2004) | Real event, Jamf sample |
+| Network Traffic (DNS lookups) | DNS Activity (4003) | Real event, Jamf sample |
+| Device Data | Device Inventory Info (5001) | Real event |
+| App Insights | Software Inventory Info (5020), one OCSF event per app | Real event |
+| Vulnerability Data | Vulnerability Finding (2002) | Real event |
+| ZTNA Events | Network Activity (4001) | Synthetic events only: see [VALIDATION.md](tests/cases/security-cloud/VALIDATION.md) |
+
+Network traffic events without a `dns` object (HTTP traffic) are not mapped yet. The rules are in [tests/cases/security-cloud/README.md](tests/cases/security-cloud/README.md).
 
 ## Requirements
 
@@ -53,19 +90,25 @@ make test    # starts Cribl in Docker, installs every pack, runs every test
 
 | Command | What it does |
 |---|---|
-| `make test-static` | Unit and static tests. No Docker, about a second. |
+| `make test-static` | Unit and static tests. No Docker, a few seconds. |
 | `make test` | Every test, including every pack in the local Cribl. |
 | `make cribl-up` / `make cribl-down` | Start / stop the local Cribl. |
 | `make cribl-reset` | Recreate the local Cribl from scratch. |
 | `make pack` | Build `dist/<pack id>-<version>.crbl` for every pack, to import into a Cribl. |
-| `make mapping-docs` | Write `docs/mapping/<pack>/<pipeline>.md`: every OCSF field and its source, per event type. |
+| `make mapping-docs` | Write `docs/mapping/<pack>/<pipeline>.md`: every OCSF field and its source, per pipeline. |
 | `make pack-samples` | Rebuild the packs' Data Preview samples after you change a test case. |
-| `PACK=<name>` | Add to `make pack`, `pack-samples` or `mapping-docs` to work on one pack, for example `make pack PACK=alerts`. |
+| `PACK=<name>` | Add to `make pack`, `pack-samples` or `mapping-docs` to work on one pack, for example `make pack PACK=security-cloud`. |
 | `make help` | List all targets. |
 
-## Look at the pack in Cribl
+## Look at the packs in Cribl
 
-After `make test`, open <http://localhost:9000> and log in as `admin` with `CRIBL_PASSWORD`. Go to **Processing → Packs → cc-jamf-protect-alerts-ocsf**, start at the `jamf_protect_dispatch` pipeline, and run the pack samples in **Data Preview**.
+After `make test`, open <http://localhost:9000> and log in as `admin` with `CRIBL_PASSWORD`. Go to **Processing → Packs**, open a pack, start at its dispatcher pipeline, and run the pack samples in **Data Preview**.
+
+| Pack | Dispatcher pipeline |
+|---|---|
+| `cc-jamf-protect-alerts-ocsf` | `jamf_protect_dispatch` |
+| `cc-jamf-protect-telemetry-v2-ocsf` | `jamf_tv2_dispatch` |
+| `cc-jamf-security-cloud-ocsf` | `jamf_sc_dispatch` |
 
 The local Cribl needs no manual setup:
 
@@ -98,8 +141,8 @@ Install the `.crbl` in one of these ways:
 
 Then route the data to the pack:
 
-1. Add a route whose filter selects one Jamf Protect data stream and whose pipeline is `pack:<pack id>`, for example `pack:cc-jamf-protect-alerts-ocsf`.
-2. Send each pack only its own stream: alerts to the alerts pack, Telemetry V2 to the Telemetry V2 pack. Events of another format pass through with `jamf_ocsf_unsupported: true`.
+1. Add a route whose filter selects one Jamf source and whose pipeline is `pack:<pack id>`, for example `pack:cc-jamf-security-cloud-ocsf`.
+2. Send each pack only its own source: alerts to the alerts pack, Telemetry V2 to the Telemetry V2 pack, Security Cloud data streams to the Security Cloud pack. Events of another format pass through with `jamf_ocsf_unsupported: true`.
 
 To try an unreleased change, run `make pack` and import the file from `dist/`.
 
@@ -113,57 +156,70 @@ A person starts each release. Nothing is released automatically on a push to `ma
 
 The workflow ([.github/workflows/release.yml](.github/workflows/release.yml)) runs every test, builds the pack, and creates the tag and the GitHub Release with the release notes. It stops without a change if the tag exists, if the release notes are missing, or if a test fails.
 
-Alerts can arrive with or without Jamf's forwarding envelope (`{caid, certid, input, …}`); the pack handles both.
+## How the packs work
 
-## How the alerts pack works
+Every pack has the same structure:
 
 ```
-route.yml ─► jamf_protect_dispatch         parse _raw, remove the forwarding envelope,
-               │                           one Chain per supported eventType
+route.yml ─► <dispatcher>                  parse _raw into jamf, find the event type,
+               │                           one Chain per supported type
                ▼
-             jamf_<eventType>_to_ocsf_2004
-               ├─ jamf_common_detection_finding    fields every alert has (incl. MITRE ATT&CK)
-               ├─ jamf_common_*_evidence           process / file / unified-log evidence
-               ├─ event-specific Eval functions
-               └─ jamf_common_finalise             remove source and working fields
+             <one pipeline per type>       sets the OCSF class and activity, then chains:
+               ├─ common pipelines         fields that many types share (base, device, process, …)
+               ├─ type-specific Eval functions
+               └─ <common finalise>        remove source and working fields, set _time
 ```
 
-- **Start at `jamf_protect_dispatch`**: it lists every supported event type and where it goes.
+| | Alerts | Telemetry V2 | Security Cloud |
+|---|---|---|---|
+| Type comes from | `eventType` | `event_type_name` | `metadata.product` (the stream) |
+| Pipeline per type (type in snake case) | `jamf_<type>_to_ocsf_2004`, for example `jamf_gp_click_event_to_ocsf_2004` | `jamf_tv2_<type>_to_ocsf_<class_uid>`, for example `jamf_tv2_exec_to_ocsf_1007` | `jamf_sc_<stream>_to_ocsf_<class_uid>`, for example `jamf_sc_threat_events_to_ocsf_2004` |
+| Common pipelines | `jamf_common_detection_finding`, `jamf_common_*_evidence`, `jamf_common_usb_device_resource`, `jamf_common_finalise` | `jamf_tv2_common_base`, `jamf_tv2_common_actor`, `jamf_tv2_common_process_object`, `jamf_tv2_common_finalise` | `jamf_sc_common_base`, `jamf_sc_common_device`, `jamf_sc_common_finalise` |
+| Code functions | `jamf_common_select_records` (picks records such as "the process with this pid"), `jamf_common_mitre_attack` (looks up ATT&CK tags) | none | `jamf_sc_network_traffic_to_ocsf_4003` (one DNS answer per IP address) |
+| Other | MITRE ATT&CK v18.1 is a pack variable (`packs/alerts/default/vars.yml`) | | App Insights uses the Unroll function: one event per app |
+
+- **Start at the dispatcher**: it lists every supported type and where it goes.
 - **One Eval function per OCSF object**, each with a description. The row name is the OCSF field, the value is the Jamf source.
-- **Two small Code functions** do what Eval cannot (search and loop over arrays): `jamf_common_select_records` picks records such as "the process with this pid", and `jamf_common_mitre_attack` looks up ATT&CK tags. Neither sets OCSF fields.
-- **MITRE ATT&CK v18.1** is a pack variable (`packs/alerts/default/vars.yml`), one line per technique ID. v18.1 matches the IDs Jamf's analytics use.
+- **Code functions only where Eval cannot loop over or search an array.** A static test allows them only in the pipelines in the table. They set no OCSF fields; Eval rows assign them.
+- **Each pack is self-contained.** A Chain can target only pipelines of the same pack, so shared logic is copied, not referenced.
 
 ## Review a mapping
 
-1. Read the rules: `tests/cases/<pack>/<eventType>/README.md`.
-2. Compare `input.json` with `expected.json` in each case folder. `expected.json` is the exact pack output.
+1. Read the rules: `tests/cases/alerts/<eventType>/README.md`, `tests/cases/telemetry-v2/README.md` or `tests/cases/security-cloud/README.md`.
+2. Compare `input.json` with `expected.json` in each case folder. `expected.json` is the exact pack output. When one input gives several OCSF events (App Insights), `expected.json` is a list.
 3. Run `make mapping-docs` and read `docs/mapping/<pack>/<pipeline>.md`.
 
-Case folder names say where the input came from:
+Case folders are `tests/cases/<pack>/<type>/<prefix>-<name>/`. The prefix says where the input came from:
 
 | Prefix | Input |
 |---|---|
-| `real-` | A sanitised alert from a real Jamf Protect environment |
-| `jamf-sample-` | Jamf's published 2023 sample |
-| `synthetic-` | Written for this repo; **not yet checked against a real alert** |
+| `real-` | A sanitised event from a real Jamf environment |
+| `jamf-sample-` | Jamf's published sample (`reference/jamfprotect/`) |
+| `synthetic-` | Written for this repo; **not yet checked against a real event**. Each pack lists the assumptions in its `VALIDATION.md` |
+
+| Pack | Real | Jamf sample | Synthetic | Cases |
+|---|---|---|---|---|
+| Alerts | 3 types | 10 types | 9 types | 22 |
+| Telemetry V2 | 12 types | none (Jamf publishes no Telemetry V2 samples) | 73 types | 85 |
+| Security Cloud | 5 streams | 2 streams | 1 stream (ZTNA) | 9 |
 
 ## Tests
 
 | Suite | Docker | Checks |
 |---|---|---|
-| `tests/unit/` | No | The OCSF validator, pack archive builder and JSON diff |
-| `tests/static/` | No | Every `expected.json` is valid OCSF; pack structure; Cribl expression limits |
-| `tests/integration/` | Yes | Each case's pack output equals `expected.json` (one event, or a list when one input gives several events) and is valid OCSF |
+| `tests/unit/` | No | The OCSF validator, case loader, release helpers, pack archive builder and JSON diff |
+| `tests/static/` | No | Every `expected.json` is valid OCSF; pack structure; Cribl expression limits (one test per Eval row); release workflow guards |
+| `tests/integration/` | Yes | Each case's pack output equals `expected.json` and is valid OCSF |
 
-GitHub Actions ([.github/workflows/test.yml](.github/workflows/test.yml)) runs the unit and static tests and the full suite in Cribl on every push to `main` and every pull request.
+GitHub Actions ([.github/workflows/test.yml](.github/workflows/test.yml)) runs the unit and static tests, and the full suite in Cribl 4.19.2 and 4.21.0, on every push to `main` and every pull request.
 
-OCSF validation uses the full OCSF 1.10.0 schema export in `reference/ocsf/1.10.0/` (the class comes from `class_uid`, the profiles from `metadata.profiles`) plus rules a schema cannot express, such as `type_uid = class_uid × 100 + activity_id` and times in milliseconds. A failing integration test lists each differing field, for example `device.hostname: expected 'A', got 'B'`.
+OCSF validation uses the full OCSF 1.10.0 schema export in `reference/ocsf/1.10.0/` (the class comes from `class_uid`, the profiles from `metadata.profiles`) plus rules a schema cannot express, such as `type_uid = class_uid × 100 + activity_id` and times in milliseconds. A failing integration test lists each differing field, for example `device.hostname: expected 'A', got 'B'`, with `event <n>:` in front when the case has several events.
 
-## Add or change an event type (alerts pack)
+## Add or change an event type
 
-1. Add `tests/cases/<pack>/<eventType>/<prefix>-<name>/input.json` and `expected.json`, plus a `README.md` with the rules. Sanitise real data first.
+1. Add `tests/cases/<pack>/<type>/<prefix>-<name>/input.json` and `expected.json`. Sanitise real data first. Write the rules in the pack's case `README.md`, and synthetic assumptions in its `VALIDATION.md`.
 2. `make test-static` until `expected.json` is valid OCSF.
-3. Add a Chain for the type to `jamf_protect_dispatch`, and a `jamf_<eventType>_to_ocsf_2004` pipeline (copy an existing one).
+3. Add a Chain for the type to the pack's dispatcher, and a pipeline for the type (copy an existing one of the same pack).
 4. `make pack-samples`, then `make test` until it passes.
 
 Cribl's expression language has traps (no arrow functions, no `?.` or `??`, and more). Read **Stack rules** in [CLAUDE.md](CLAUDE.md) before writing Eval expressions. The static tests catch most of them.
@@ -175,8 +231,8 @@ Cribl's expression language has traps (no arrow functions, no `?.` or `??`, and 
 | `packs/<name>/` | One pack per source. A folder with `package.json` is a pack; the test harness finds it automatically. Folders with only a `README.md` are planned packs. Only the pack folder goes into its `.crbl`. |
 | `tests/cases/<name>/` | Golden cases for `packs/<name>/`. |
 | `tests/` | Harness, unit / static / integration tests (they run for every pack). |
-| `reference/` | Pinned upstream inputs: Jamf samples (alerts, legacy telemetry, web protection), OCSF schema, ATT&CK source. Changed only by `make fetch-reference`. |
-| `scripts/` | Build, fetch and container scripts. |
+| `reference/` | Pinned upstream inputs: Jamf samples (alerts, legacy telemetry, Security Cloud in `web_protection/`), OCSF schema, ATT&CK source. Changed only by `make fetch-reference`. |
+| `scripts/` | Build, fetch, release and container scripts. |
 | `.claude/skills/` | Claude Code skills, synced by `make sync-skills`. |
 
 ## Pinned versions
@@ -187,7 +243,7 @@ Cribl's expression language has traps (no arrow functions, no `?.` or `??`, and 
 | Cribl Stream (tests) | `cribl/cribl:4.21.0` by default; CI and the release workflow also run every test on `cribl/cribl:4.19.2` |
 | OCSF | 1.10.0, profiles `host` and `security_control` |
 | Jamf samples | `jamf/jamfprotect` @ `999823472492` |
-| MITRE ATT&CK Enterprise | v18.1 |
+| MITRE ATT&CK Enterprise | v18.1 (alerts pack) |
 
 To run the tests on the lowest supported Cribl version, run `CRIBL_VERSION=4.19.2 make test`. The container is recreated with that image. Run `make cribl-reset` to go back to the default.
 
