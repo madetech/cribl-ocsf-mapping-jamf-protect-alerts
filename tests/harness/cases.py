@@ -5,20 +5,36 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class GoldenCase:
-    """One Jamf Protect event and the exact OCSF event the pack must output for it."""
+    """One Jamf event and the exact OCSF events the pack must output for it.
+
+    expected.json holds one OCSF event (an object), or a list of events when the pack splits one
+    input into several events (for example one event per app in a Jamf Security Cloud App Insights event).
+    """
 
     pack: str
     event_type: str
     name: str
     input_alert: dict
-    expected_event: dict
+    expected: dict | list
+
+    @property
+    def expected_events(self) -> list[dict]:
+        return self.expected if isinstance(self.expected, list) else [self.expected]
 
     @property
     def source_event_type(self) -> str:
-        """The event type named in the input: alerts use eventType (inside the optional forwarding
-        wrapper input), Telemetry V2 uses event_type_name."""
+        """The event type named in the input.
+
+        - Telemetry V2: event_type_name.
+        - Jamf Security Cloud: the stream named in metadata.product (at the top level or under event),
+          without " Stream", in kebab case: "Threat Events Stream" gives threat-events.
+        - Alerts: eventType, inside the optional forwarding wrapper input.
+        """
         event = self.input_alert.get("input", self.input_alert)
-        return event.get("eventType") or event.get("event_type_name")
+        if "event_type_name" in event:
+            return event["event_type_name"]
+        stream = _security_cloud_stream(event)
+        return stream or event.get("eventType")
 
     @property
     def id(self) -> str:
@@ -41,5 +57,13 @@ class CaseFolderGateway:
             event_type=folder.parent.name,
             name=folder.name,
             input_alert=json.loads((folder / "input.json").read_text()),
-            expected_event=json.loads((folder / "expected.json").read_text()),
+            expected=json.loads((folder / "expected.json").read_text()),
         )
+
+
+def _security_cloud_stream(event: dict) -> str | None:
+    body = event["event"] if isinstance(event.get("event"), dict) and "metadata" in event["event"] else event
+    product = (body.get("metadata") or {}).get("product")
+    if isinstance(product, str) and product.endswith(" Stream"):
+        return product.removesuffix(" Stream").lower().replace(" ", "-")
+    return None

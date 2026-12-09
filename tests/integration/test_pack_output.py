@@ -12,18 +12,26 @@ CASES = wiring.all_cases()
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c.id)
 def test_pack_output_equals_the_expected_ocsf_event(pack_output, case):
     outputs = pack_output(case)
+    expected = case.expected_events
 
-    assert len(outputs) == 1, f"expected 1 output event, got {len(outputs)}"
-    differences = json_diff(case.expected_event, outputs[0])
+    assert len(outputs) == len(expected), f"expected {len(expected)} output events, got {len(outputs)}"
+    differences = [
+        (f"event {index}: " if len(expected) > 1 else "") + difference
+        for index, (want, got) in enumerate(zip(expected, outputs))
+        for difference in json_diff(want, got)
+    ]
     assert differences == [], "pack output differs from expected.json:\n  " + "\n  ".join(differences)
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c.id)
 def test_pack_output_is_valid_ocsf(pack_output, case):
-    (output,) = pack_output(case)
+    invalid = {
+        index: describe_errors(errors)
+        for index, output in enumerate(pack_output(case))
+        if (errors := wiring.validate_ocsf_event().execute(output)["errors"])
+    }
 
-    errors = wiring.validate_ocsf_event().execute(output)["errors"]
-    assert errors == [], "pack output is not valid OCSF:\n  " + describe_errors(errors)
+    assert invalid == {}, "pack output is not valid OCSF:\n  " + "\n  ".join(f"event {i}: {e}" for i, e in invalid.items())
 
 
 def test_an_alert_with_an_unsupported_event_type_passes_through_flagged(cribl_with_packs):

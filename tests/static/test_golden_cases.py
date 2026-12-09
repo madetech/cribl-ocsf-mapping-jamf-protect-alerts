@@ -21,9 +21,13 @@ def test_every_case_folder_belongs_to_a_pack():
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c.id)
 def test_expected_output_is_valid_ocsf(case):
-    errors = wiring.validate_ocsf_event().execute(case.expected_event)["errors"]
+    invalid = {
+        index: describe_errors(errors)
+        for index, event in enumerate(case.expected_events)
+        if (errors := wiring.validate_ocsf_event().execute(event)["errors"])
+    }
 
-    assert errors == [], "expected.json is not valid OCSF:\n  " + describe_errors(errors)
+    assert invalid == {}, "expected.json is not valid OCSF:\n  " + "\n  ".join(f"event {i}: {e}" for i, e in invalid.items())
 
 
 @pytest.mark.parametrize("case", CASES, ids=lambda c: c.id)
