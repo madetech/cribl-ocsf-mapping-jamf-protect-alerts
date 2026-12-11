@@ -17,7 +17,7 @@ Threat events, network traffic, device data, app insights and vulnerability data
 
 - An App Insights event with 77 apps gives 77 OCSF events. Each event has the device, one `package` (name, bundle ID, version) and that app's threats and permissions in `unmapped.app`.
 - Threat severity: Jamf sends 2, 4, 6, 8 or 10. The pack sets `severity_id` to the value divided by 2 (2 is Informational, 10 is Critical).
-- Network traffic events without a `dns` object, and events from other streams, pass through unchanged with `jamf_ocsf_unsupported: true`.
+- Network traffic events without a `dns` object, events from other streams, and events that are not JSON pass through unchanged with `jamf_ocsf_unsupported: true` and `jamf_ocsf_unsupported_reason`: `invalid_json` when `_raw` is not JSON (for example an event that the source event breaker cut), else `unsupported_event_type`.
 - The pack has no sources, destinations or event breaking.
 - Start with the `jamf_sc_dispatch` pipeline. It lists the supported streams and the pipeline for each one.
 
@@ -27,9 +27,16 @@ Threat events, network traffic, device data, app insights and vulnerability data
 2. Create a route with a filter that selects Jamf Security Cloud data stream events. Set its pipeline to `pack:cc-jamf-security-cloud-ocsf`.
 3. Make sure each event has one data stream JSON document in `_raw`. The pack accepts the event with or without the `event` wrapper that Jamf adds to threat, network traffic and ZTNA events.
 
+**Warning:** set **Max event bytes** on the source event breaker above your largest event, for example 1048576. The Cribl default is 51,200 bytes. A larger event arrives cut into pieces; each piece is not JSON, so the pack passes it through with `jamf_ocsf_unsupported_reason: invalid_json`, and the output has more events than the input.
+
 Do not send Jamf Protect (macOS) alerts or Telemetry V2 events to this pack. Use `cc-jamf-protect-alerts-ocsf` and `cc-jamf-protect-telemetry-v2-ocsf`.
 
 ## Release notes
+
+### Version 0.2.0 - 2026-12-11
+
+- Unsupported events have a new field `jamf_ocsf_unsupported_reason`: `invalid_json` when `_raw` is not JSON (for example an event that the source event breaker cut at its Max event bytes), else `unsupported_event_type`.
+- No mapping changes.
 
 ### Version 0.1.0 - 2026-12-09
 

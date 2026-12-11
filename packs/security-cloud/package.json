@@ -1,6 +1,6 @@
 {
   "name": "cc-jamf-security-cloud-ocsf",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Jamf Security Cloud to OCSF",
   "author": "Made Tech",
   "description": "Maps Jamf Security Cloud data streams (threat events, network traffic DNS lookups, device data, app insights, vulnerability data, ZTNA events) to OCSF 1.10.0. No sources, destinations or event breaking.",

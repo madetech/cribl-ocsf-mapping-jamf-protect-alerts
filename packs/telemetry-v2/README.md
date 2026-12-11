@@ -27,10 +27,11 @@ This pack maps Jamf Protect **Telemetry V2** events to OCSF 1.10.0. Telemetry V2
 | `profile-remove`, `gatekeeper-user-override`, `settime` | Device Config State Change (5019) |
 | `kextload`, `kextunload` | Kernel Extension Activity (1002) |
 | `write`, `truncate`, `link`, `copyfile`, `clone`, `setmode`, `setowner`, `setacl`, `setflags`, `setextattr`, `deleteextattr`, `exchangedata`, `remount` | File System Activity (1001) |
+| `exec_summary` | Base Event (0), activity Other (99) "Exec Summary", with `count`, `start_time` and `end_time` |
 
-The first 12 types are checked against real events. The other 73 are checked only against synthetic events built from Apple's Endpoint Security definitions; see `tests/cases/telemetry-v2/VALIDATION.md` in the source repository.
+13 types (the first 12 and `exec_summary`) are checked against real events. The other 73 are checked only against synthetic events built from Apple's Endpoint Security definitions; see `tests/cases/telemetry-v2/VALIDATION.md` in the source repository.
 
-- Events with another `event_type_name` pass through unchanged with `jamf_ocsf_unsupported: true`.
+- Events with another `event_type_name`, and events that are not JSON, pass through unchanged with `jamf_ocsf_unsupported: true` and `jamf_ocsf_unsupported_reason`: `invalid_json` when `_raw` is not JSON (for example an event that the source event breaker cut), else `unsupported_event_type`.
 - The pack has no sources, destinations or event breaking.
 - Start with the `jamf_tv2_dispatch` pipeline. It lists the supported event types and the pipeline for each one.
 
@@ -40,9 +41,19 @@ The first 12 types are checked against real events. The other 73 are checked onl
 2. Create a route with a filter that selects Jamf Protect Telemetry V2 events. Set its pipeline to `pack:cc-jamf-protect-telemetry-v2-ocsf`.
 3. Make sure each event has one telemetry JSON document in `_raw`.
 
+**Warning:** `file_collection` events hold a whole file, and a real event was 74 KB. Set **Max event bytes** on the source event breaker above your largest event, for example 1048576. The Cribl default is 51,200 bytes. A larger event arrives cut into pieces; each piece is not JSON, so the pack passes it through with `jamf_ocsf_unsupported_reason: invalid_json`, and the output has more events than the input.
+
 Do not send Jamf Protect alerts or unified logs to this pack. Use `cc-jamf-protect-alerts-ocsf` for alerts.
 
 ## Release notes
+
+### Version 0.3.0 - 2026-12-11
+
+- New event type `exec_summary` (Jamf event 10009): a count of exec events with the same key values (for example signing IDs) in a time window. It maps to Base Event (0) with `count`, `start_time`, `end_time`, and `metadata.correlation_uid` = the last exec message. It has no process ID, so it cannot be a valid Process Activity. Checked against a real event.
+- `file_collection`: a second real case, with a plain-text diagnostic report in `contents`. The mapping does not change: `contents` was already copied as text.
+- Unsupported events have a new field `jamf_ocsf_unsupported_reason`: `invalid_json` when `_raw` is not JSON (for example an event that the source event breaker cut at its Max event bytes), else `unsupported_event_type`.
+- Deployment: set the source event breaker's Max event bytes above the largest event. The Cribl default (51,200 bytes) cuts large `file_collection` events.
+- The pack now has 86 event types.
 
 ### Version 0.2.1 - 2026-12-09
 

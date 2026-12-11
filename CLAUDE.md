@@ -150,11 +150,14 @@ When starting any long-running background job — a subagent, a background shell
   - In Eval, `map[field]` with a bare field name gives `undefined`. Use a dotted path: `map[jamf.match.severity]`.
   - A dotted Eval name such as `device.hostname` needs its parent: set `device` to `{}` in an earlier row.
   - An expression that gives `undefined` leaves the field out of the output. `null` stays in the output.
+  - Never test `!class_uid`: OCSF Base Event has `class_uid` 0. Use `class_uid == null`.
+  - When `_raw` is not JSON, the Serde function sets the destination field to `{}`, not `undefined`.
   - Any `C.Lookup()` call makes every Data Preview wait for its full timeout (about 10 seconds). Use `C.vars` or the Lookup function.
   - Do not set `final: true` on any function. It sets `__final` on the event and stops every remaining function in every pipeline, including a customer pipeline that chains into the pack. Only `route.yml` may use `final`.
   - A function that fails to load does not stop the event. The harness fails the test on every `level: error` line in the preview `stderr`.
   - Eval cannot loop. To read one field from each item of an array, match the field in the JSON text: see `privileges` in `jamf_tv2_authorization_judgement_to_ocsf_3003`.
   - Every Cribl worker process loads every pipeline, with one instance per Chain. The local container runs 2 workers (`scripts/cribl_before_start.sh`); the default count used all the Docker memory.
+- Each dispatcher passes an event that no pipeline maps through unchanged, with `jamf_ocsf_unsupported: true` and `jamf_ocsf_unsupported_reason` (`invalid_json` or `unsupported_event_type`). The integration tests check both reasons for every pack.
 - Target OCSF 1.10.0. Alerts map to Detection Finding (2004). Telemetry V2 maps per event type (rules in `tests/cases/telemetry-v2/README.md`). Security Cloud maps per data stream (rules in `tests/cases/security-cloud/README.md`).
 - The OCSF validator uses the full OCSF 1.10.0 export (`reference/ocsf/1.10.0/schema.json`) with `ocsf-json-schema`: the class comes from `class_uid` and the profiles from `metadata.profiles`. An attribute that belongs to a profile (for example `policy`, `action_id` from `security_control`) needs that profile in `metadata.profiles`.
 - Telemetry V2 pipelines (`packs/telemetry-v2`): the event pipeline sets the class and activity rows, then chains `jamf_tv2_common_base`; ES events chain `jamf_tv2_common_actor`; any ES process becomes an OCSF process through `jamf_tv2_common_process_object` (set `__proc_src`, chain, use `__proc`). Synthetic ES events use Apple's `ESTypes.h` / `ESMessage.h` (macOS SDK) for numbers and field names; list assumptions in `tests/cases/telemetry-v2/VALIDATION.md`.

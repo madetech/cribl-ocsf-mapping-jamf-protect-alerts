@@ -4,7 +4,7 @@ Golden cases for the pack `cc-jamf-protect-telemetry-v2-ocsf` (`packs/telemetry-
 
 | Prefix | Input |
 |---|---|
-| `real-` | A sanitised event from a real Jamf Protect 8.24 environment |
+| `real-` | A sanitised event from a real Jamf Protect 8.24 or 8.25 environment |
 | `synthetic-` | Written for this repository from Apple's Endpoint Security definitions; assumptions in [VALIDATION.md](VALIDATION.md) |
 
 Jamf publishes no Telemetry V2 samples (its public `telemetry` samples are the legacy BSM format), so there are no `jamf-sample-` cases.
@@ -13,7 +13,7 @@ Jamf publishes no Telemetry V2 samples (its public `telemetry` samples are the l
 
 A Telemetry V2 event is one Apple Endpoint Security (ES) message, or one Jamf collection event, with the Jamf envelope at the top level:
 
-- `event_type`: Apple's `es_event_type_t` number (for example exec = 9) or a Jamf collection number (9001–9004). `event_type_name`: its name (`exec`, `btm-launch-item-remove`, `bios_uefi`, ...). The dispatcher routes on `event_type_name`.
+- `event_type`: Apple's `es_event_type_t` number (for example exec = 9) or a Jamf number (collection events 9001–9004, `exec_summary` 10009). `event_type_name`: its name (`exec`, `btm-launch-item-remove`, `bios_uefi`, ...). The dispatcher routes on `event_type_name`.
 - `event.<name>`: the event payload (ES field names in snake case). `process`: the ES process of the message. `thread`, `seq_num`, `mach_time`, `action`/`action_type` (1 `notify`).
 - `host`, `caid`, `certid`, `context`, `timestamp` (receive time, epoch ms), `time` (event time, ISO 8601), `uuid`.
 
@@ -44,7 +44,8 @@ A Telemetry V2 event is one Apple Endpoint Security (ES) message, or one Jamf co
 | All `od-*` | | `status_id` 1 Success when `error_code` is 0, else 2 Failure; `status_code` = `error_code`. `unmapped.open_directory` = node name and database path. |
 | `bios_uefi` (9004) | Device Inventory Info 5001 (Collect 2) | `device.hw_info.bios_ver` = `bios.system-firmware-version`; `cpu_architecture_id` 2 ARM for `arm64`, 1 x86 for `x86_64`. `unmapped.bios_uefi.firmware_version`. |
 | `system_performance` (9001) | Device Inventory Info 5001 (Collect 2) | `device.model` = `metrics.hw_model`. The task metrics and page go to `unmapped.system_performance`. |
-| `file_collection` (9002) | Live Evidence Info 5040 (Query 1) | `query_evidence` = File (2) with the collected file path and size; `query_result_id` 1 Exists. The file contents go to `unmapped.file_collection.contents`. |
+| `file_collection` (9002) | Live Evidence Info 5040 (Query 1) | `query_evidence` = File (2) with the collected file path and size; `query_result_id` 1 Exists. The file contents go to `unmapped.file_collection.contents` as text: JSON for `.ips` files, plain text for `.diag` files. The pack never parses `contents`. |
+| `exec_summary` (10009) | Base Event 0 (Other 99, `activity_name` "Exec Summary") | Jamf counted exec events with the same key values in a time window. No process ID, so not a valid Process Activity. `count` = `exec_summary.count`; `start_time` / `end_time` = `start` / `end` (the window: `end` can be after the event `time`, so it is not the time of the last exec); `metadata.correlation_uid` = `last_message_uuid` (the `metadata.uid` of the last exec event); `message` = "<count> exec events from <start> to <end>: <key> = <value>, …"; `unmapped.exec_summary` = `values`, `last_message_uuid`. |
 | `log_collection` (9003) | Live Evidence Info 5040 (Query 1) | `query_evidence` = File (2) with the first log path; `query_result_id` 1 Exists. The paths and lines go to `unmapped.log_collection`. |
 
 ### Synthetic event types
@@ -115,4 +116,4 @@ Input assumptions: [VALIDATION.md](VALIDATION.md). Every type has `actor` (rules
 
 Every file object that the new file types set has `name`, `path`, `parent_folder` and `type_id` 1 Regular File, except the `remount` folder.
 
-An event with an `event_type_name` that has no pipeline passes through unchanged with `jamf_ocsf_unsupported: true`.
+An event with an `event_type_name` that has no pipeline, or an event that is not JSON, passes through unchanged with `jamf_ocsf_unsupported: true` and `jamf_ocsf_unsupported_reason`: `invalid_json` when `_raw` is not JSON (for example an event that the source event breaker cut), else `unsupported_event_type`.

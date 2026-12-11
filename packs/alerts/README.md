@@ -7,7 +7,7 @@ This pack maps Jamf Protect alerts to OCSF 1.10.0 Detection Finding (2004).
 - Supported Jamf `eventType` values: all 11 types in Jamf's published samples: `auth-mount`, `GPProcessEvent`, `GPFSEvent`, `GPPreventedExecutionEvent`, `GPThreatMatchExecEvent`, `GPUSBEvent`, `GPGatekeeperEvent`, `GPUnifiedLogEvent`, `GPDownloadEvent`, `GPScreenshotEvent`, `GPClickEvent`.
 - Checked against real alerts: `auth-mount`, `GPProcessEvent`, `GPFSEvent`. The other types are checked only against Jamf's 2023 samples and synthetic alerts.
 - MITRE ATT&CK IDs in the alert tags become `finding_info.attacks` (ATT&CK Enterprise v18.1).
-- Alerts with another `eventType` pass through unchanged with `jamf_ocsf_unsupported: true`.
+- Alerts with another `eventType`, and events that are not JSON, pass through unchanged with `jamf_ocsf_unsupported: true` and `jamf_ocsf_unsupported_reason`: `invalid_json` when `_raw` is not JSON (for example an event that the source event breaker cut), else `unsupported_event_type`.
 - The pack accepts the alert JSON with or without the Jamf forwarding envelope (`{caid, certid, input, ...}`).
 - The pack has no sources, destinations or event breaking.
 
@@ -19,9 +19,16 @@ Start with the `jamf_protect_dispatch` pipeline. It lists the supported event ty
 2. Create a route with a filter that selects Jamf Protect alerts. Set its pipeline to `pack:cc-jamf-protect-alerts-ocsf`.
 3. Make sure each event has one alert JSON document in `_raw`.
 
+**Warning:** set **Max event bytes** on the source event breaker above your largest event, for example 1048576. The Cribl default is 51,200 bytes. A larger event arrives cut into pieces; each piece is not JSON, so the pack passes it through with `jamf_ocsf_unsupported_reason: invalid_json`, and the output has more events than the input.
+
 The output event contains only OCSF fields. `_time` is set from the OCSF `time`.
 
 ## Release notes
+
+### Version 0.7.0 - 2026-12-11
+
+- Unsupported events have a new field `jamf_ocsf_unsupported_reason`: `invalid_json` when `_raw` is not JSON (for example an event that the source event breaker cut at its Max event bytes), else `unsupported_event_type`.
+- No mapping changes.
 
 ### Version 0.6.1 - 2026-12-09
 
