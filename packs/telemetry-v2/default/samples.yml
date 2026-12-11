@@ -82,12 +82,24 @@ jamf_exec_real_xpcproxy_runs_diagnosticd:
   numEvents: 1
   sampleName: jamf_exec_real_xpcproxy_runs_diagnosticd.json
   size: 6134
+jamf_exec_summary_real_signing_id_summary:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_exec_summary_real_signing_id_summary.json
+  size: 1363
 jamf_exit_synthetic_curl_exits:
   created: 0
   isPackOnly: true
   numEvents: 1
   sampleName: jamf_exit_synthetic_curl_exits.json
   size: 3332
+jamf_file_collection_real_cpu_resource_diag_text:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_file_collection_real_cpu_resource_diag_text.json
+  size: 74156
 jamf_file_collection_real_crash_report:
   created: 0
   isPackOnly: true

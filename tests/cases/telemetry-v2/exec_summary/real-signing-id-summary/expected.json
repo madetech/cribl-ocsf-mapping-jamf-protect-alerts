@@ -1,0 +1,67 @@
+{
+  "class_uid": 0,
+  "class_name": "Base Event",
+  "category_uid": 0,
+  "category_name": "Uncategorized",
+  "activity_id": 99,
+  "activity_name": "Exec Summary",
+  "type_uid": 99,
+  "type_name": "Base Event: Exec Summary",
+  "time": 1704717877648,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "8F04A0D2-9CA7-50C1-A160-22F7530429E2",
+    "event_code": "exec_summary",
+    "logged_time": 1704717967964,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    },
+    "correlation_uid": "386AEF21-EC30-507B-A925-0578B8B4C3ED"
+  },
+  "device": {
+    "hostname": "TEST-MAC-001",
+    "ip": "192.0.2.10",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000A1B2C3D4E5F60",
+    "uid_alt": "C02TEST001",
+    "hw_info": {
+      "serial_number": "C02TEST001"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "55555555-6666-4777-8888-999999999999",
+    "event_type": 10009,
+    "exec_summary": {
+      "values": {
+        "event.exec.target.responsible.signing_id": "com.jamf.management.daemon",
+        "event.exec.target.signing_id": "com.apple.unlink"
+      },
+      "last_message_uuid": "386AEF21-EC30-507B-A925-0578B8B4C3ED"
+    }
+  },
+  "count": 12,
+  "start_time": 1704717454803,
+  "end_time": 1704721054803,
+  "message": "12 exec events from 2024-01-08T12:37:34.803Z to 2024-01-08T13:37:34.803Z: event.exec.target.responsible.signing_id = \"com.jamf.management.daemon\", event.exec.target.signing_id = \"com.apple.unlink\""
+}

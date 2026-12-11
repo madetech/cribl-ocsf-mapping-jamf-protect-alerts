@@ -100,6 +100,12 @@ functions:
       processor: jamf_tv2_log_collection_to_ocsf_5040
 
   - id: chain
+    filter: "jamf.event_type_name == 'exec_summary'"
+    description: "exec_summary: Jamf counted exec events with the same key values in a time window."
+    conf:
+      processor: jamf_tv2_exec_summary_to_ocsf_0
+
+  - id: chain
     filter: "jamf.event_type_name == 'fork'"
     description: "fork: a process forked a child."
     conf:

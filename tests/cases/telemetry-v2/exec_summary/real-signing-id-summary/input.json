@@ -1,0 +1,48 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b",
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "55555555-6666-4777-8888-999999999999",
+                "hd": "example-tenant.protect",
+                "certid": "1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b"
+            }
+        }
+    },
+    "timestamp": 1704717967964,
+    "timestamp_received_iso": "2024-01-08T12:46:07.964Z",
+    "event": {
+        "exec_summary": {
+            "count": 12,
+            "end": "2024-01-08T13:37:34.803Z",
+            "last_message_uuid": "386AEF21-EC30-507B-A925-0578B8B4C3ED",
+            "start": "2024-01-08T12:37:34.803Z",
+            "values": {
+                "event.exec.target.responsible.signing_id": "com.jamf.management.daemon",
+                "event.exec.target.signing_id": "com.apple.unlink"
+            }
+        }
+    },
+    "event_type": 10009,
+    "event_type_name": "exec_summary",
+    "host": {
+        "hostname": "TEST-MAC-001",
+        "ips": [
+            "192.0.2.10"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000A1B2C3D4E5F60",
+        "serial": "C02TEST001"
+    },
+    "metadata": {
+        "product": "Device Telemetry Stream",
+        "schemaVersion": "1.0",
+        "vendor": "Jamf"
+    },
+    "time": "2024-01-08T12:44:37.648Z",
+    "uuid": "8F04A0D2-9CA7-50C1-A160-22F7530429E2"
+}

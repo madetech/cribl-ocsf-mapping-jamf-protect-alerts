@@ -1,0 +1,73 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect Telemetry V2 exec_summary event to OCSF Base Event (0), activity Other (99) "Exec Summary".
+  Golden cases: tests/cases/telemetry-v2/exec_summary/. Mapping rules: tests/cases/telemetry-v2/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        exec_summary: Jamf counted exec events with the same key values (for example the signing IDs of the
+        target and the responsible process) in a time window, and sends one summary (Jamf event 10009).
+        The summary has no process ID, so it cannot be a valid Process Activity. Base Event keeps count,
+        start_time and end_time. metadata.correlation_uid links to the metadata.uid of the last exec event.
+        Mapping rules: tests/cases/telemetry-v2/README.md (real input).
+
+  - id: eval
+    filter: "true"
+    description: "Class: Base Event (0), activity Other (99) with the name Exec Summary."
+    conf:
+      add:
+        - name: class_uid
+          value: "0"
+        - name: class_name
+          value: "'Base Event'"
+        - name: category_uid
+          value: "0"
+        - name: category_name
+          value: "'Uncategorized'"
+        - name: activity_id
+          value: "99"
+        - name: activity_name
+          value: "'Exec Summary'"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every Telemetry V2 event: type, time, metadata, device, unmapped."
+    conf:
+      processor: jamf_tv2_common_base
+
+  - id: eval
+    filter: "true"
+    description: >-
+      Aggregate: count, start_time and end_time (the summary window), the last exec message as
+      metadata.correlation_uid, a message with the key values, and the summary in unmapped.exec_summary.
+    conf:
+      add:
+        - name: count
+          value: "jamf.event.exec_summary.count"
+        - name: start_time
+          value: "Date.parse(jamf.event.exec_summary.start)"
+        - name: end_time
+          value: "Date.parse(jamf.event.exec_summary.end)"
+        - name: metadata.correlation_uid
+          value: "jamf.event.exec_summary.last_message_uuid"
+        - name: message
+          value: >-
+            jamf.event.exec_summary.count + ' exec events from ' + jamf.event.exec_summary.start + ' to '
+            + jamf.event.exec_summary.end + ': '
+            + JSON.stringify(jamf.event.exec_summary.values || {}).slice(1, -1)
+            .replace(/"([^"]*)":/g, ', $1 = ').replace(/^, /, '').replace(/,,/g, ',')
+        - name: unmapped.exec_summary
+          value: >-
+            ({values: jamf.event.exec_summary.values,
+            last_message_uuid: jamf.event.exec_summary.last_message_uuid})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_tv2_common_finalise
