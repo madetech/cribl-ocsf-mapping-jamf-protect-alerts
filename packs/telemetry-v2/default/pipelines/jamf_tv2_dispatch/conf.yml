@@ -540,10 +540,16 @@ functions:
   # ---- Unsupported event_type_name ----
 
   - id: eval
-    filter: "!class_uid"
-    description: No pipeline matched. Pass the original event through with a flag.
+    filter: "class_uid == null"
+    description: >-
+      No pipeline matched. Pass the original event through with a flag and a reason: invalid_json when _raw
+      is not JSON (Serde then sets jamf to {}; for example an event that the source event breaker cut), else
+      unsupported_event_type.
+      The filter tests for a missing class_uid, not !class_uid, because Base Event has class_uid 0.
     conf:
       add:
         - name: jamf_ocsf_unsupported
           value: "true"
+        - name: jamf_ocsf_unsupported_reason
+          value: "jamf && typeof jamf == 'object' && Object.keys(jamf).length ? 'unsupported_event_type' : 'invalid_json'"
       remove: [jamf]
