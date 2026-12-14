@@ -27,9 +27,9 @@ This pack maps Jamf Protect **Telemetry V2** events to OCSF 1.10.0. Telemetry V2
 | `profile-remove`, `gatekeeper-user-override`, `settime` | Device Config State Change (5019) |
 | `kextload`, `kextunload` | Kernel Extension Activity (1002) |
 | `write`, `truncate`, `link`, `copyfile`, `clone`, `setmode`, `setowner`, `setacl`, `setflags`, `setextattr`, `deleteextattr`, `exchangedata`, `remount` | File System Activity (1001) |
-| `exec_summary` | Base Event (0), activity Other (99) "Exec Summary", with `count`, `start_time` and `end_time` |
+| Every `<type>_summary` (for example `exec_summary`, `sudo_summary`, `system_performance_summary`), also for types that the pack does not map | Base Event (0), activity Other (99) with `activity_name` = the summary name, and `count`, `start_time` and `end_time` |
 
-13 types (the first 12 and `exec_summary`) are checked against real events. The other 73 are checked only against synthetic events built from Apple's Endpoint Security definitions; see `tests/cases/telemetry-v2/VALIDATION.md` in the source repository.
+12 types are checked against real events. The other 73 are checked only against synthetic events built from Apple's Endpoint Security definitions. Summary events are checked against 7 real summary types and 4 synthetic summary shapes, and the tests run a summary of every type through the pack; see `tests/cases/telemetry-v2/VALIDATION.md` in the source repository.
 
 - Events with another `event_type_name`, and events that are not JSON, pass through unchanged with `jamf_ocsf_unsupported: true` and `jamf_ocsf_unsupported_reason`: `invalid_json` when `_raw` is not JSON (for example an event that the source event breaker cut), else `unsupported_event_type`.
 - The pack has no sources, destinations or event breaking.
@@ -46,6 +46,12 @@ This pack maps Jamf Protect **Telemetry V2** events to OCSF 1.10.0. Telemetry V2
 Do not send Jamf Protect alerts or unified logs to this pack. Use `cc-jamf-protect-alerts-ocsf` for alerts.
 
 ## Release notes
+
+### Version 0.4.0 - 2026-12-14
+
+- Every summary event type (`<type>_summary`, `event_type` = the type number + 10000) maps to Base Event (0). Before, only `exec_summary` mapped, and other summaries were unsupported. New real types: `authentication_summary`, `sudo_summary`, `od-group-set_summary`, `tcc-modify_summary`, `system_performance_summary`, `log_collection_summary`.
+- **Change for `exec_summary`:** `activity_name` is now `exec_summary` (was "Exec Summary"), the summary is in `unmapped.summary` (was `unmapped.exec_summary`), and the message shows text values without quotes. Change searches and rules that use the old names.
+- A summary with a missing or wrong-type field still gives valid OCSF: the field is left out.
 
 ### Version 0.3.0 - 2026-12-11
 

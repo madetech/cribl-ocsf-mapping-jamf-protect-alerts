@@ -1,6 +1,6 @@
 # Validation backlog for synthetic Telemetry V2 cases
 
-The 73 `synthetic-` cases were written for this repository. Jamf publishes no Telemetry V2 samples, and its V2 data model is behind a login. Each synthetic input copies the envelope, host and process layout of the real events in this folder. The event payload uses the field names of Apple's Endpoint Security structs (`ESMessage.h`, macOS SDK) in snake case, as the real events do.
+The `synthetic-` cases were written for this repository. Jamf publishes no Telemetry V2 samples, and its V2 data model is behind a login. Each synthetic input copies the envelope, host and process layout of the real events in this folder. The event payload uses the field names of Apple's Endpoint Security structs (`ESMessage.h`, macOS SDK) in snake case, as the real events do.
 
 ## Assumptions common to every synthetic case
 
@@ -54,3 +54,16 @@ One `synthetic-` case per type. The input values (paths, user names, process nam
 | `pty-grant` / `pty-close` | `synthetic-pty-granted` / `synthetic-pty-closed` | `dev` as a number. |
 | File types | `synthetic-hosts-file-written`, `synthetic-hard-link-created`, `synthetic-tool-copied`, `synthetic-log-truncated`, `synthetic-file-cloned`, `synthetic-setuid-bit-set`, `synthetic-owner-set-to-root`, `synthetic-file-hidden`, `synthetic-acl-set`, `synthetic-extended-attribute-set`, `synthetic-quarantine-removed`, `synthetic-files-exchanged`, `synthetic-volume-remounted` | `es_file_t` as for the core types. `copyfile.target_file` is null (new file). `setacl.acl` is not decoded. `remount.statfs` has only the mount names and file system type. |
 | `chroot`, `xpc-connect`, `uipc-bind`, `uipc-connect` | `synthetic-process-changes-root`, `synthetic-xpc-service-connected`, `synthetic-unix-socket-bound`, `synthetic-unix-socket-connected` | Field names as in the structs. |
+
+## Synthetic summary events
+
+The 7 real summary events (`exec`, `authentication`, `sudo`, `od-group-set`, `tcc-modify`, `system_performance`, `log_collection`) all have the same shape: the body is `event.<event_type_name>` with `count` (integer), `start`, `end`, `last_message_uuid` (text) and `values` (0 to 3 text values; the keys are field paths of the base event). Jamf's summary field definitions are behind a login. The 4 synthetic cases use the envelope of the real `sudo_summary` and check shapes that the real events do not show.
+
+| `event_type_name` | Case | Assumption or edge case | Confirm with a real event |
+|---|---|---|---|
+| `exit_summary` (10015) | `synthetic-number-and-boolean-values` | `values` can hold a number and a Boolean. | Value types in `values` |
+| `open_summary` (10010) | `synthetic-base-type-not-mapped` | Jamf can summarize a type that the pack does not map. A text value with `"`, `:` and `,`. | That Jamf summarizes `open` |
+| `bios_uefi_summary` (19004) | `synthetic-missing-fields` | No `end`, `last_message_uuid` or `values`. | Whether a field can be missing |
+| `file_collection_summary` (19002) | `synthetic-count-as-text` | `count` as text (`"5"`). | The type of `count` |
+
+The integration test `test_a_summary_of_every_telemetry_type_maps_to_base_event` also builds one summary for each base type in these cases and for 3 types that the pack does not map, and checks each in Cribl.

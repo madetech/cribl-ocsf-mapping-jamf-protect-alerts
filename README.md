@@ -11,7 +11,7 @@ The packs only map. They have no sources, destinations or event breaking: put a 
 | Pack ID | Folder | Source data | OCSF classes | Version |
 |---|---|---|---|---|
 | `cc-jamf-protect-alerts-ocsf` | [packs/alerts](packs/alerts) | Jamf Protect (macOS) alerts: 11 alert types | Detection Finding (2004) | 0.7.0 |
-| `cc-jamf-protect-telemetry-v2-ocsf` | [packs/telemetry-v2](packs/telemetry-v2) | Jamf Protect Telemetry V2: 86 Apple Endpoint Security and Jamf collection and summary event types | 13 classes (below) | 0.3.0 |
+| `cc-jamf-protect-telemetry-v2-ocsf` | [packs/telemetry-v2](packs/telemetry-v2) | Jamf Protect Telemetry V2: 85 Apple Endpoint Security and Jamf collection event types, and every summary type | 13 classes (below) | 0.4.0 |
 | `cc-jamf-security-cloud-ocsf` | [packs/security-cloud](packs/security-cloud) | Jamf Security Cloud data streams: 6 streams | 6 classes (below) | 0.2.0 |
 | `cc-jamf-protect-unified-logs-ocsf` | [packs/unified-logs](packs/unified-logs) | Jamf Protect unified log filter events | Planned: needs real samples | none |
 
@@ -43,9 +43,9 @@ All 11 alert types in Jamf's published samples map to Detection Finding (2004), 
 | Detection Finding (2004) | 2: `xp-malware-detected`, `xp-malware-remediated` |
 | Device Inventory Info (5001) | 2: `bios_uefi`, `system_performance` |
 | Live Evidence Info (5040) | 2: `file_collection`, `log_collection` |
-| Base Event (0) | 1: `exec_summary` (a count of exec events in a time window) |
+| Base Event (0) | Every `<type>_summary`: a count of similar events of one type in a time window, for example `exec_summary`, `sudo_summary` |
 
-13 types are checked against real events. The other 73 are checked only against synthetic events built from Apple's Endpoint Security definitions: see [VALIDATION.md](tests/cases/telemetry-v2/VALIDATION.md). The full list and the rules are in [tests/cases/telemetry-v2/README.md](tests/cases/telemetry-v2/README.md).
+12 types and 7 summary types are checked against real events. The other 73 are checked only against synthetic events built from Apple's Endpoint Security definitions: see [VALIDATION.md](tests/cases/telemetry-v2/VALIDATION.md). The full list and the rules are in [tests/cases/telemetry-v2/README.md](tests/cases/telemetry-v2/README.md).
 
 ### Security Cloud
 
@@ -202,7 +202,7 @@ Case folders are `tests/cases/<pack>/<type>/<prefix>-<name>/`. The prefix says w
 | Pack | Real | Jamf sample | Synthetic | Cases |
 |---|---|---|---|---|
 | Alerts | 3 types | 10 types | 9 types | 22 |
-| Telemetry V2 | 13 types | none (Jamf publishes no Telemetry V2 samples) | 73 types | 87 |
+| Telemetry V2 | 12 types, 7 summary types | none (Jamf publishes no Telemetry V2 samples) | 73 types, 4 summary shapes | 97 |
 | Security Cloud | 5 streams | 2 streams | 1 stream (ZTNA) | 9 |
 
 ## Tests
