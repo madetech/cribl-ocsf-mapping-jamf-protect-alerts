@@ -1,0 +1,59 @@
+{
+  "class_uid": 0,
+  "class_name": "Base Event",
+  "category_uid": 0,
+  "category_name": "Uncategorized",
+  "activity_id": 99,
+  "activity_name": "bios_uefi_summary",
+  "type_uid": 99,
+  "type_name": "Base Event: bios_uefi_summary",
+  "time": 1704443400000,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "9B0C1D2E-3F4A-5B5C-8D6E-7F8A9B0C1D2E",
+    "event_code": "bios_uefi_summary",
+    "logged_time": 1704443400412,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    }
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 19004,
+    "summary": {}
+  },
+  "count": 2,
+  "start_time": 1704441600000,
+  "message": "2 bios_uefi events from 2024-01-05T08:00:00.000Z"
+}

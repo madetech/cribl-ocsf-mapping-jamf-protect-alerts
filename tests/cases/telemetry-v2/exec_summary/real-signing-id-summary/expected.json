@@ -4,9 +4,9 @@
   "category_uid": 0,
   "category_name": "Uncategorized",
   "activity_id": 99,
-  "activity_name": "Exec Summary",
+  "activity_name": "exec_summary",
   "type_uid": 99,
-  "type_name": "Base Event: Exec Summary",
+  "type_name": "Base Event: exec_summary",
   "time": 1704717877648,
   "severity_id": 1,
   "severity": "Informational",
@@ -52,7 +52,7 @@
     "context_hd": "example-tenant.protect",
     "context_clientid": "55555555-6666-4777-8888-999999999999",
     "event_type": 10009,
-    "exec_summary": {
+    "summary": {
       "values": {
         "event.exec.target.responsible.signing_id": "com.jamf.management.daemon",
         "event.exec.target.signing_id": "com.apple.unlink"
@@ -63,5 +63,5 @@
   "count": 12,
   "start_time": 1704717454803,
   "end_time": 1704721054803,
-  "message": "12 exec events from 2024-01-08T12:37:34.803Z to 2024-01-08T13:37:34.803Z: event.exec.target.responsible.signing_id = \"com.jamf.management.daemon\", event.exec.target.signing_id = \"com.apple.unlink\""
+  "message": "12 exec events from 2024-01-08T12:37:34.803Z to 2024-01-08T13:37:34.803Z: event.exec.target.responsible.signing_id = com.jamf.management.daemon, event.exec.target.signing_id = com.apple.unlink"
 }

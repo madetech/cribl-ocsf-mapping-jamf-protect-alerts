@@ -1,0 +1,67 @@
+{
+  "class_uid": 0,
+  "class_name": "Base Event",
+  "category_uid": 0,
+  "category_name": "Uncategorized",
+  "activity_id": 99,
+  "activity_name": "od-group-set_summary",
+  "type_uid": 99,
+  "type_name": "Base Event: od-group-set_summary",
+  "time": 1704449736691,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "3A1668C9-28EA-51C0-9ACF-549159F7B4E9",
+    "event_code": "od-group-set_summary",
+    "logged_time": 1704449780160,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    },
+    "correlation_uid": "675B23B8-2E49-5111-8462-066DA6CE0267"
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 10134,
+    "summary": {
+      "values": {
+        "event.od_group_set.group_name": "com.apple.platform_sso_admins",
+        "event.od_group_set.instigator.signing_id": "com.apple.AppSSODaemon"
+      },
+      "last_message_uuid": "675B23B8-2E49-5111-8462-066DA6CE0267"
+    }
+  },
+  "count": 7,
+  "start_time": 1704447936694,
+  "end_time": 1704449736694,
+  "message": "7 od-group-set events from 2024-01-05T09:45:36.694Z to 2024-01-05T10:15:36.694Z: event.od_group_set.group_name = com.apple.platform_sso_admins, event.od_group_set.instigator.signing_id = com.apple.AppSSODaemon"
+}

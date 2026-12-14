@@ -1,0 +1,45 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704376096913,
+    "timestamp_received_iso": "2024-01-04T13:48:16.913Z",
+    "event": {
+        "log_collection_summary": {
+            "count": 106,
+            "end": "2024-01-04T14:46:02.716Z",
+            "last_message_uuid": "D3FE9EBB-7531-5548-B137-D535D0128CDA",
+            "start": "2024-01-04T13:46:02.716Z",
+            "values": {}
+        }
+    },
+    "event_type": 19003,
+    "event_type_name": "log_collection_summary",
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "metadata": {
+        "product": "Device Telemetry Stream",
+        "schemaVersion": "1.0",
+        "vendor": "Jamf"
+    },
+    "time": "2024-01-04T13:46:53.111Z",
+    "uuid": "64990B66-AF2B-505F-A496-EDD11E82B682"
+}

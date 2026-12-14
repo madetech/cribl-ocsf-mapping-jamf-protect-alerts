@@ -1,0 +1,66 @@
+{
+  "class_uid": 0,
+  "class_name": "Base Event",
+  "category_uid": 0,
+  "category_name": "Uncategorized",
+  "activity_id": 99,
+  "activity_name": "tcc-modify_summary",
+  "type_uid": 99,
+  "type_name": "Base Event: tcc-modify_summary",
+  "time": 1704713523264,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "2DC3EE8D-9F81-57E5-A810-802BB9CE07B9",
+    "event_code": "tcc-modify_summary",
+    "logged_time": 1704713602661,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    },
+    "correlation_uid": "B14BD849-9455-5CF7-A19B-CC29B22CB0E6"
+  },
+  "device": {
+    "hostname": "TEST-MAC-001",
+    "ip": "192.0.2.10",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000A1B2C3D4E5F60",
+    "uid_alt": "C02TEST001",
+    "hw_info": {
+      "serial_number": "C02TEST001"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "55555555-6666-4777-8888-999999999999",
+    "event_type": 10147,
+    "summary": {
+      "values": {
+        "process.signing_id": "com.apple.tccd"
+      },
+      "last_message_uuid": "B14BD849-9455-5CF7-A19B-CC29B22CB0E6"
+    }
+  },
+  "count": 1,
+  "start_time": 1704627041900,
+  "end_time": 1704630641900,
+  "message": "1 tcc-modify event from 2024-01-07T11:30:41.900Z to 2024-01-07T12:30:41.900Z: process.signing_id = com.apple.tccd"
+}

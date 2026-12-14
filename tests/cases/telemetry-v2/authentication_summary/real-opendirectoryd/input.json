@@ -1,0 +1,47 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704398446295,
+    "timestamp_received_iso": "2024-01-04T20:00:46.295Z",
+    "event": {
+        "authentication_summary": {
+            "count": 28,
+            "end": "2024-01-04T20:55:52.586Z",
+            "last_message_uuid": "B75D574D-25A8-5246-9DD0-315A5C83BBA0",
+            "start": "2024-01-04T19:55:52.586Z",
+            "values": {
+                "process.signing_id": "com.apple.opendirectoryd"
+            }
+        }
+    },
+    "event_type": 10111,
+    "event_type_name": "authentication_summary",
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "metadata": {
+        "product": "Device Telemetry Stream",
+        "schemaVersion": "1.0",
+        "vendor": "Jamf"
+    },
+    "time": "2024-01-04T19:59:13.728Z",
+    "uuid": "9F51C908-2898-549B-B4D5-A048E153DFAF"
+}

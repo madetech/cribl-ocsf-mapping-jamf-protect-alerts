@@ -1,0 +1,48 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1704449780160,
+    "timestamp_received_iso": "2024-01-05T10:16:20.160Z",
+    "event": {
+        "od-group-set_summary": {
+            "count": 7,
+            "end": "2024-01-05T10:15:36.694Z",
+            "last_message_uuid": "675B23B8-2E49-5111-8462-066DA6CE0267",
+            "start": "2024-01-05T09:45:36.694Z",
+            "values": {
+                "event.od_group_set.group_name": "com.apple.platform_sso_admins",
+                "event.od_group_set.instigator.signing_id": "com.apple.AppSSODaemon"
+            }
+        }
+    },
+    "event_type": 10134,
+    "event_type_name": "od-group-set_summary",
+    "host": {
+        "hostname": "TEST-MAC-002",
+        "ips": [
+            "192.0.2.20"
+        ],
+        "os": "Version 26.7.1 (Build 25G241)",
+        "planId": "2",
+        "protectVersion": "8.24.0.2",
+        "provisioningUDID": "00008132-000B2C3D4E5F6071",
+        "serial": "C02TEST002"
+    },
+    "metadata": {
+        "product": "Device Telemetry Stream",
+        "schemaVersion": "1.0",
+        "vendor": "Jamf"
+    },
+    "time": "2024-01-05T10:15:36.691Z",
+    "uuid": "3A1668C9-28EA-51C0-9ACF-549159F7B4E9"
+}

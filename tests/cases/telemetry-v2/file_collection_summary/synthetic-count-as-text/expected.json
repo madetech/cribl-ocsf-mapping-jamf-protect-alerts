@@ -1,0 +1,64 @@
+{
+  "class_uid": 0,
+  "class_name": "Base Event",
+  "category_uid": 0,
+  "category_name": "Uncategorized",
+  "activity_id": 99,
+  "activity_name": "file_collection_summary",
+  "type_uid": 99,
+  "type_name": "Base Event: file_collection_summary",
+  "time": 1704460800900,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "1D2E3F4A-5B6C-5D7E-8F8A-9B0C1D2E3F4A",
+    "event_code": "file_collection_summary",
+    "logged_time": 1704460801310,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    },
+    "correlation_uid": "0C1D2E3F-4A5B-5C6D-9E7F-8A9B0C1D2E3F"
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 19002,
+    "summary": {
+      "values": {},
+      "last_message_uuid": "0C1D2E3F-4A5B-5C6D-9E7F-8A9B0C1D2E3F"
+    }
+  },
+  "count": 5,
+  "start_time": 1704459600000,
+  "end_time": 1704463200000,
+  "message": "5 file_collection events from 2024-01-05T13:00:00.000Z to 2024-01-05T14:00:00.000Z"
+}

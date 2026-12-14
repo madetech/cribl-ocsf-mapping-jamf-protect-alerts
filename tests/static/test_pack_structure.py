@@ -19,7 +19,11 @@ BUILT_IN_PIPELINES = {"main", "passthru", "devnull"}
 CODE_ALLOWED_IN = {
     "alerts": {"jamf_common_select_records", "jamf_common_mitre_attack"},
     "security-cloud": {"jamf_sc_network_traffic_to_ocsf_4003"},
+    "telemetry-v2": {"jamf_tv2_summary_to_ocsf_0"},
 }
+
+# Telemetry V2 sends a summary type for any event type (<type>_summary). One generic Chain routes them all.
+SUMMARY_CHAIN_FILTER = "/_summary$/.test(jamf.event_type_name)"
 
 # A computed member access with a bare field name, for example map[severity_id].
 # Cribl 4.21 Eval returns undefined for it. Use a dotted path (map[jamf.match.severity]).
@@ -64,7 +68,12 @@ def test_every_case_event_type_has_a_dispatcher_chain(pack):
     dispatch_filters = [f.filter for f in gateway.functions() if f.pipeline_id in dispatchers and f.function_id == "chain"]
     event_types = {case.event_type for case in wiring.case_gateway(pack).all()}
 
-    unrouted = {t for t in event_types if not any(f"== '{t}'" in f for f in dispatch_filters)}
+    def routed(event_type):
+        exact = any(f"== '{event_type}'" in f for f in dispatch_filters)
+        summary = event_type.endswith("_summary") and SUMMARY_CHAIN_FILTER in dispatch_filters
+        return exact or summary
+
+    unrouted = {t for t in event_types if not routed(t)}
 
     assert unrouted == set()
 

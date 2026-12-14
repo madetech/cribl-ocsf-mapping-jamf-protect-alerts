@@ -1,0 +1,106 @@
+output: default
+streamtags: [jamf, ocsf, telemetry]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Every Jamf Protect Telemetry V2 summary event (<type>_summary) to OCSF Base Event (0), activity Other (99).
+  Golden cases: tests/cases/telemetry-v2/*_summary/. Mapping rules: tests/cases/telemetry-v2/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        Summary events: Jamf counts materially similar events of one type in a time window and sends one
+        summary. event_type_name is <type>_summary and event_type is the type number + 10000 (for example
+        exec 9 -> exec_summary 10009, system_performance 9001 -> 19001). The body is
+        event.<event_type_name> with count, start, end, last_message_uuid and values (field path -> value).
+        One pipeline maps every summary type, also summaries of types that the pack does not map.
+        A summary has no process ID, so it cannot be a valid Process Activity: Base Event keeps count,
+        start_time and end_time. metadata.correlation_uid links to the metadata.uid of the last event.
+        Mapping rules: tests/cases/telemetry-v2/README.md.
+
+  - id: eval
+    filter: "true"
+    description: "Class: Base Event (0), activity Other (99) with the Jamf event_type_name as activity_name."
+    conf:
+      add:
+        - name: class_uid
+          value: "0"
+        - name: class_name
+          value: "'Base Event'"
+        - name: category_uid
+          value: "0"
+        - name: category_name
+          value: "'Uncategorized'"
+        - name: activity_id
+          value: "99"
+        - name: activity_name
+          value: "jamf.event_type_name"
+
+  - id: chain
+    filter: "true"
+    description: "Fields common to every Telemetry V2 event: type, time, metadata, device, unmapped."
+    conf:
+      processor: jamf_tv2_common_base
+
+  - id: code
+    filter: "true"
+    description: >-
+      Read the summary into __sum. Eval cannot loop over the keys of values. Sets no OCSF fields.
+      A missing or wrong-type field gives no value, so the output stays valid.
+    conf:
+      maxNumOfIterations: 5000
+      code: |-
+        const jamf = __e.jamf || {};
+        const name = String(jamf.event_type_name || '');
+        const body = jamf.event && typeof jamf.event === 'object' ? jamf.event : {};
+        const keys = Object.keys(body);
+        let s = body[name];
+        if (!s || typeof s !== 'object') {
+          s = keys.length === 1 && body[keys[0]] && typeof body[keys[0]] === 'object' ? body[keys[0]] : {};
+        }
+        const values = s.values && typeof s.values === 'object' && !Array.isArray(s.values) ? s.values : undefined;
+        const count = typeof s.count === 'string' && s.count.trim() !== '' ? Number(s.count) : s.count;
+        const start = typeof s.start === 'string' ? Date.parse(s.start) : NaN;
+        const end = typeof s.end === 'string' ? Date.parse(s.end) : NaN;
+        const text = v => (typeof v === 'string' ? v : JSON.stringify(v));
+        __e.__sum = {
+          base: name.replace(/_summary$/, ''),
+          count: Number.isInteger(count) ? count : undefined,
+          start: Number.isFinite(start) ? s.start : undefined,
+          end: Number.isFinite(end) ? s.end : undefined,
+          start_time: Number.isFinite(start) ? start : undefined,
+          end_time: Number.isFinite(end) ? end : undefined,
+          last_message_uuid: typeof s.last_message_uuid === 'string' ? s.last_message_uuid : undefined,
+          values: values,
+          pairs: values ? Object.keys(values).map(k => k + ' = ' + text(values[k])).join(', ') : ''
+        };
+
+  - id: eval
+    filter: "true"
+    description: >-
+      Aggregate: count, start_time and end_time (the summary window), the last summarized event as
+      metadata.correlation_uid, a message with the key values, and the summary in unmapped.summary.
+    conf:
+      add:
+        - name: count
+          value: "__sum.count"
+        - name: start_time
+          value: "__sum.start_time"
+        - name: end_time
+          value: "__sum.end_time"
+        - name: metadata.correlation_uid
+          value: "__sum.last_message_uuid"
+        - name: message
+          value: >-
+            (__sum.count != null ? __sum.count + ' ' : '') + __sum.base + (__sum.count == 1 ? ' event' : ' events')
+            + (__sum.start ? ' from ' + __sum.start : '') + (__sum.end ? ' to ' + __sum.end : '')
+            + (__sum.pairs ? ': ' + __sum.pairs : '')
+        - name: unmapped.summary
+          value: "({values: __sum.values, last_message_uuid: __sum.last_message_uuid})"
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_tv2_common_finalise

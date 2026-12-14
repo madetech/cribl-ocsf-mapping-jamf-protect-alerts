@@ -1,0 +1,68 @@
+{
+  "class_uid": 0,
+  "class_name": "Base Event",
+  "category_uid": 0,
+  "category_name": "Uncategorized",
+  "activity_id": 99,
+  "activity_name": "sudo_summary",
+  "type_uid": 99,
+  "type_name": "Base Event: sudo_summary",
+  "time": 1704448512675,
+  "severity_id": 1,
+  "severity": "Informational",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "A722E364-1015-5CA1-B77E-B48B5218F20F",
+    "event_code": "sudo_summary",
+    "logged_time": 1704448551368,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Telemetry V2"
+      }
+    },
+    "correlation_uid": "4FFB4640-038B-5836-879C-DC48A2A20F97"
+  },
+  "device": {
+    "hostname": "TEST-MAC-002",
+    "ip": "192.0.2.20",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000B2C3D4E5F6071",
+    "uid_alt": "C02TEST002",
+    "hw_info": {
+      "serial_number": "C02TEST002"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+    "event_type": 10131,
+    "summary": {
+      "values": {
+        "event.sudo.command": "/usr/bin/sudo",
+        "event.sudo.from_username": "root",
+        "event.sudo.to_username": "root"
+      },
+      "last_message_uuid": "4FFB4640-038B-5836-879C-DC48A2A20F97"
+    }
+  },
+  "count": 19,
+  "start_time": 1704448412181,
+  "end_time": 1704452012181,
+  "message": "19 sudo events from 2024-01-05T09:53:32.181Z to 2024-01-05T10:53:32.181Z: event.sudo.command = /usr/bin/sudo, event.sudo.from_username = root, event.sudo.to_username = root"
+}

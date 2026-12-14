@@ -1,3 +1,9 @@
+jamf_authentication_summary_real_opendirectoryd:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_authentication_summary_real_opendirectoryd.json
+  size: 1303
 jamf_authentication_synthetic_open_directory_auth_success:
   created: 0
   isPackOnly: true
@@ -22,6 +28,12 @@ jamf_bios_uefi_real_firmware_versions:
   numEvents: 1
   sampleName: jamf_bios_uefi_real_firmware_versions.json
   size: 1191
+jamf_bios_uefi_summary_synthetic_missing_fields:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_bios_uefi_summary_synthetic_missing_fields.json
+  size: 1120
 jamf_btm_launch_item_add_synthetic_launch_agent_added:
   created: 0
   isPackOnly: true
@@ -88,6 +100,12 @@ jamf_exec_summary_real_signing_id_summary:
   numEvents: 1
   sampleName: jamf_exec_summary_real_signing_id_summary.json
   size: 1363
+jamf_exit_summary_synthetic_number_and_boolean_values:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_exit_summary_synthetic_number_and_boolean_values.json
+  size: 1346
 jamf_exit_synthetic_curl_exits:
   created: 0
   isPackOnly: true
@@ -106,6 +124,12 @@ jamf_file_collection_real_crash_report:
   numEvents: 1
   sampleName: jamf_file_collection_real_crash_report.json
   size: 18932
+jamf_file_collection_summary_synthetic_count_as_text:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_file_collection_summary_synthetic_count_as_text.json
+  size: 1256
 jamf_fork_synthetic_zsh_forks_child:
   created: 0
   isPackOnly: true
@@ -166,6 +190,12 @@ jamf_log_collection_real_install_log:
   numEvents: 1
   sampleName: jamf_log_collection_real_install_log.json
   size: 10605
+jamf_log_collection_summary_real_no_values:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_log_collection_summary_real_no_values.json
+  size: 1252
 jamf_login_login_synthetic_console_login:
   created: 0
   isPackOnly: true
@@ -274,6 +304,12 @@ jamf_od_group_remove_synthetic_user_removed_from_admin:
   numEvents: 1
   sampleName: jamf_od_group_remove_synthetic_user_removed_from_admin.json
   size: 5873
+jamf_od_group_set_summary_real_platform_sso_admins:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_od_group_set_summary_real_platform_sso_admins.json
+  size: 1388
 jamf_od_group_set_synthetic_admin_members_set:
   created: 0
   isPackOnly: true
@@ -286,6 +322,12 @@ jamf_od_modify_password_real_setup_assistant_sets_password:
   numEvents: 1
   sampleName: jamf_od_modify_password_real_setup_assistant_sets_password.json
   size: 6162
+jamf_open_summary_synthetic_base_type_not_mapped:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_open_summary_synthetic_base_type_not_mapped.json
+  size: 1354
 jamf_openssh_login_synthetic_ssh_password_failure:
   created: 0
   isPackOnly: true
@@ -442,6 +484,12 @@ jamf_su_synthetic_su_to_admin:
   numEvents: 1
   sampleName: jamf_su_synthetic_su_to_admin.json
   size: 3502
+jamf_sudo_summary_real_root_sudo:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_sudo_summary_real_root_sudo.json
+  size: 1350
 jamf_sudo_synthetic_sudo_disables_gatekeeper:
   created: 0
   isPackOnly: true
@@ -454,6 +502,18 @@ jamf_system_performance_real_task_metrics:
   numEvents: 1
   sampleName: jamf_system_performance_real_task_metrics.json
   size: 4890
+jamf_system_performance_summary_real_no_values:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_system_performance_summary_real_no_values.json
+  size: 1260
+jamf_tcc_modify_summary_real_tccd_count_1:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_tcc_modify_summary_real_tccd_count_1.json
+  size: 1284
 jamf_tcc_modify_synthetic_screen_recording_allowed:
   created: 0
   isPackOnly: true
