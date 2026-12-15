@@ -1,0 +1,163 @@
+output: default
+streamtags: [jamf, ocsf, unified-logs]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Jamf Protect GPUnifiedLogEvent (a unified log entry that matched a unified log filter) to OCSF Base Event (0),
+  activity Other (99) with the filter name as activity_name.
+  Golden cases: tests/cases/unified-logs/GPUnifiedLogEvent/. Mapping rules: tests/cases/unified-logs/README.md.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        A unified log entry is a log record, not a detection: Jamf sends it because a filter selected it
+        (action Report). The output is a Base Event that keeps the log entry and the filter:
+        - activity_name: the first filter name (match.facts[0].name), else the entry name.
+        - message: the log message (composedMessage), as text. It can be JSON text or <private>.
+        - metadata.log_provider "macOS Unified Log", log_source = subsystem, log_level = logLevel,
+          labels = the filter tags.
+        - actor.process: the process that wrote the entry.
+        - unmapped: envelope IDs, the filters (match.facts) and the other entry fields.
+        Every filter, from Jamf's library or custom, gives the same structure, so no rule depends on a filter name.
+
+  - id: eval
+    filter: "true"
+    description: "Class: Base Event (0), activity Other (99) with the filter name as activity_name. type_uid and type_name."
+    conf:
+      add:
+        - name: class_uid
+          value: "0"
+        - name: class_name
+          value: "'Base Event'"
+        - name: category_uid
+          value: "0"
+        - name: category_name
+          value: "'Uncategorized'"
+        - name: activity_id
+          value: "99"
+        - name: activity_name
+          value: >-
+            (jamf.match.facts && jamf.match.facts[0] && jamf.match.facts[0].name)
+            || jamf.match.event.name || 'Unified Log Entry'
+        - name: type_uid
+          value: "class_uid * 100 + activity_id"
+        - name: type_name
+          value: "class_name + ': ' + activity_name"
+
+  - id: eval
+    filter: "true"
+    description: "time (the log entry time, epoch seconds to milliseconds), severity from the Jamf match severity, message."
+    conf:
+      add:
+        - name: time
+          value: "Math.floor(jamf.match.event.timestamp * 1000)"
+        - name: severity_id
+          value: "({0: 1, 1: 2, 2: 3, 3: 4})[jamf.match.severity] || 0"
+        - name: severity
+          value: "({0: 'Informational', 1: 'Low', 2: 'Medium', 3: 'High'})[jamf.match.severity] || 'Unknown'"
+        - name: message
+          value: "jamf.match.event.composedMessage"
+
+  - id: eval
+    filter: "true"
+    description: >-
+      metadata: OCSF version and host profile, the entry ID, the Jamf product, and the log record fields
+      (provider, source subsystem, level, filter tags as labels).
+    conf:
+      add:
+        - name: __claims
+          value: >-
+            jamf_envelope && jamf_envelope.context && jamf_envelope.context.identity
+            ? jamf_envelope.context.identity.claims : undefined
+        - name: metadata
+          value: "{}"
+        - name: metadata.version
+          value: "'1.10.0'"
+        - name: metadata.profiles
+          value: "['host']"
+        - name: metadata.uid
+          value: "jamf.match.event.uuid"
+        - name: metadata.event_code
+          value: "jamf.eventType"
+        - name: metadata.logged_time
+          value: "jamf_envelope ? jamf_envelope.timestamp : undefined"
+        - name: metadata.product
+          value: >-
+            ({vendor_name: 'Jamf', name: 'Jamf Protect', version: jamf.host.protectVersion,
+            feature: {name: 'Unified Logging'}})
+        - name: metadata.log_provider
+          value: "'macOS Unified Log'"
+        - name: metadata.log_source
+          value: "jamf.match.event.subsystem || undefined"
+        - name: metadata.log_level
+          value: "jamf.match.event.logLevel || undefined"
+        - name: metadata.labels
+          value: "jamf.match.tags && jamf.match.tags.length ? jamf.match.tags : undefined"
+
+  - id: eval
+    filter: "true"
+    description: "device: the Mac from host (hostname, first IP, provisioning UDID, serial, macOS version)."
+    conf:
+      add:
+        - name: device
+          value: "{}"
+        - name: device.hostname
+          value: "jamf.host.hostname"
+        - name: device.ip
+          value: "(jamf.host.ips || [])[0]"
+        - name: device.type_id
+          value: "0"
+        - name: device.type
+          value: "'Unknown'"
+        - name: device.uid
+          value: "jamf.host.provisioningUDID"
+        - name: device.uid_alt
+          value: "jamf.host.serial"
+        - name: device.hw_info
+          value: "({serial_number: jamf.host.serial})"
+        - name: device.os
+          value: "({name: 'macOS', type_id: 300, type: 'macOS', version: jamf.host.os})"
+
+  - id: eval
+    filter: "jamf.match.event.processIdentifier != null"
+    description: "actor.process: the process that wrote the log entry (name, pid, executable file). Only when the entry has a process ID."
+    conf:
+      add:
+        - name: actor
+          value: >-
+            ({process: {name: jamf.match.event.process, pid: jamf.match.event.processIdentifier,
+            file: jamf.match.event.processImagePath
+            ? {name: jamf.match.event.processImagePath.split('/').pop(), path: jamf.match.event.processImagePath,
+            type_id: 1, type: 'Regular File'} : undefined}})
+
+  - id: eval
+    filter: "true"
+    description: "observables: the device hostname, and the device IP when there is one."
+    conf:
+      add:
+        - name: observables
+          value: >-
+            [{name: 'device.hostname', type_id: 1, type: 'Hostname', value: device.hostname}].concat(
+            device.ip ? [{name: 'device.ip', type_id: 2, type: 'IP Address', value: device.ip}] : [])
+
+  - id: eval
+    filter: "true"
+    description: >-
+      unmapped: forwarding envelope IDs, host.planId, the match ID, the filters that matched (match.facts, as Jamf
+      sends them) and the log entry fields that OCSF has no attribute for.
+    conf:
+      add:
+        - name: unmapped
+          value: >-
+            ({caid: (jamf_envelope || {}).caid, certid: (jamf_envelope || {}).certid,
+            planId: jamf.host.planId, context_hd: (__claims || {}).hd, context_clientid: (__claims || {}).clientid,
+            match_uuid: jamf.match.uuid, filters: jamf.match.facts,
+            unified_log: {category: jamf.match.event.category || undefined, sender: jamf.match.event.sender,
+            sender_image_path: jamf.match.event.senderImagePath, name: jamf.match.event.name}})
+
+  - id: chain
+    filter: "true"
+    description: "Remove the source and working fields."
+    conf:
+      processor: jamf_ul_common_finalise

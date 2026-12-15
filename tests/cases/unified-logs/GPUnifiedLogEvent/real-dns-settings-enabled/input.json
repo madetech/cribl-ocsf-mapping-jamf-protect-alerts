@@ -1,0 +1,82 @@
+{
+  "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+  "certid": "3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d",
+  "input": {
+    "eventType": "GPUnifiedLogEvent",
+    "host": {
+      "hostname": "TEST-MAC-003",
+      "ips": [
+        "192.0.2.30"
+      ],
+      "os": "Version 27.2.1 (Build 26B131)",
+      "planId": "2",
+      "protectVersion": "8.25.0.2",
+      "provisioningUDID": "00008132-000C3D4E5F607182",
+      "serial": "C02TEST003"
+    },
+    "match": {
+      "actions": [
+        {
+          "name": "Report"
+        }
+      ],
+      "context": [],
+      "custom": false,
+      "event": {
+        "category": "",
+        "composedMessage": "DNS settings are enabled",
+        "logLevel": "DEFAULT",
+        "name": "Lockdown - DNS Settings Modified",
+        "process": "nehelper",
+        "processIdentifier": 484,
+        "processImagePath": "/usr/libexec/nehelper",
+        "sender": "NetworkExtension",
+        "senderImagePath": "/System/Library/Frameworks/NetworkExtension.framework/Versions/A/NetworkExtension",
+        "subsystem": "com.apple.networkextension",
+        "tags": [
+          "lockdown",
+          "network"
+        ],
+        "timestamp": 1705677784.483804,
+        "uuid": "1FD64DD3-21B1-554F-84E6-9BFFCF8E4EB9"
+      },
+      "facts": [
+        {
+          "actions": [
+            {
+              "name": "Report"
+            }
+          ],
+          "context": [],
+          "human": "Lockdown - DNS Settings Modified",
+          "matchReason": "",
+          "name": "Lockdown - DNS Settings Modified",
+          "severity": 0,
+          "tags": [
+            "lockdown",
+            "network"
+          ],
+          "uuid": "1964FC7B-29A6-5409-B432-D23E5114CD70"
+        }
+      ],
+      "severity": 0,
+      "tags": [
+        "lockdown",
+        "network"
+      ],
+      "uuid": "F61C2D96-D9B9-52C4-BCFE-50DB7DC39BC0",
+      "version": 1
+    }
+  },
+  "version": 1,
+  "context": {
+    "identity": {
+      "claims": {
+        "clientid": "77777777-8888-4999-8AAA-BBBBBBBBBBBB",
+        "hd": "example-tenant.protect",
+        "certid": "3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d"
+      }
+    }
+  },
+  "timestamp": 1705729266371
+}

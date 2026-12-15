@@ -1,0 +1,24 @@
+{
+  "name": "cc-jamf-protect-unified-logs-ocsf",
+  "version": "0.1.0",
+  "displayName": "Jamf Protect unified logs to OCSF",
+  "author": "Made Tech",
+  "description": "Maps Jamf Protect unified log filter events (GPUnifiedLogEvent) to OCSF 1.10.0 Base Event log records. No sources, destinations or event breaking.",
+  "minLogStreamVersion": "4.19.2",
+  "tags": {
+    "dataType": [
+      "json"
+    ],
+    "domain": [
+      "security"
+    ],
+    "streamtags": [
+      "jamf",
+      "jamf-protect",
+      "ocsf"
+    ],
+    "technology": [
+      "jamf"
+    ]
+  }
+}

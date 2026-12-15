@@ -1,0 +1,15 @@
+id: default
+groups: {}
+comments: []
+routes:
+  - id: jamf_protect_unified_logs
+    name: Jamf Protect unified logs
+    final: true
+    disabled: false
+    pipeline: jamf_ul_dispatch
+    description: Send every event to the dispatcher. The dispatcher lists the supported Jamf event types.
+    clones: []
+    enableOutputExpression: false
+    outputExpression: null
+    filter: "true"
+    output: default

@@ -1,0 +1,100 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b",
+    "input": {
+        "eventType": "GPUnifiedLogEvent",
+        "host": {
+            "hostname": "TEST-MAC-001",
+            "ips": [
+                "192.0.2.11"
+            ],
+            "os": "Version 26.7.3 (Build 25G342)",
+            "planId": "2",
+            "protectVersion": "8.25.0.2",
+            "provisioningUDID": "00008132-000A1B2C3D4E5F60",
+            "serial": "C02TEST001"
+        },
+        "match": {
+            "actions": [
+                {
+                    "name": "Report"
+                }
+            ],
+            "context": [],
+            "custom": false,
+            "event": {
+                "category": "Standard",
+                "composedMessage": "-[LWDefaultScreenLockUI authFailWithMessage:] | enter. INCORRECT password",
+                "logLevel": "DEFAULT",
+                "name": "Lockdown - Lock Screen Unlock Failure",
+                "process": "loginwindow",
+                "processIdentifier": 949,
+                "processImagePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+                "sender": "loginwindow",
+                "senderImagePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+                "subsystem": "com.apple.loginwindow.logging",
+                "tags": [
+                    "authentication",
+                    "lockdown"
+                ],
+                "timestamp": 1705249492.232421,
+                "uuid": "6E3F4A5B-7C8D-5E9F-A0B1-2C3D4E5F6071"
+            },
+            "facts": [
+                {
+                    "actions": [
+                        {
+                            "name": "Report"
+                        }
+                    ],
+                    "context": [],
+                    "human": "Lockdown - Lock Screen Unlock Failure",
+                    "matchReason": "",
+                    "name": "Lockdown - Lock Screen Unlock Failure",
+                    "severity": 0,
+                    "tags": [
+                        "lockdown",
+                        "authentication"
+                    ],
+                    "uuid": "1DA974C2-E1F4-5FC1-BD52-704856AF1A04"
+                },
+                {
+                    "actions": [
+                        {
+                            "name": "Report"
+                        }
+                    ],
+                    "context": [],
+                    "human": "Custom - Login Window Failures",
+                    "matchReason": "",
+                    "name": "Custom - Login Window Failures",
+                    "severity": 0,
+                    "tags": [
+                        "custom",
+                        "authentication"
+                    ],
+                    "uuid": "4C1D2E3F-5A6B-5C7D-8E9F-0A1B2C3D4E5F"
+                }
+            ],
+            "severity": 0,
+            "tags": [
+                "authentication",
+                "custom",
+                "lockdown"
+            ],
+            "uuid": "5D2E3F4A-6B7C-5D8E-9FA0-1B2C3D4E5F60",
+            "version": 1
+        }
+    },
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "55555555-6666-4777-8888-999999999999",
+                "hd": "example-tenant.protect",
+                "certid": "1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b"
+            }
+        }
+    },
+    "timestamp": 1705249632150
+}

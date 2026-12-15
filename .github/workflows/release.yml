@@ -26,6 +26,7 @@ on:
           - alerts
           - telemetry-v2
           - security-cloud
+          - unified-logs
       prerelease:
         description: Mark the release as a pre-release (use while the version is 0.x).
         type: boolean

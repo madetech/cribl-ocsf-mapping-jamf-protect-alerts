@@ -1,0 +1,113 @@
+{
+  "class_uid": 0,
+  "class_name": "Base Event",
+  "category_uid": 0,
+  "category_name": "Uncategorized",
+  "activity_id": 99,
+  "activity_name": "Lockdown - DNS Settings Modified",
+  "type_uid": 99,
+  "type_name": "Base Event: Lockdown - DNS Settings Modified",
+  "time": 1704716936012,
+  "severity_id": 1,
+  "severity": "Informational",
+  "message": "DNS settings are enabled",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "9A959D47-43F4-5FE8-99F0-0F771DAEF78C",
+    "event_code": "GPUnifiedLogEvent",
+    "logged_time": 1704716997337,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.24.0.2",
+      "feature": {
+        "name": "Unified Logging"
+      }
+    },
+    "log_provider": "macOS Unified Log",
+    "log_source": "com.apple.networkextension",
+    "log_level": "DEFAULT",
+    "labels": [
+      "network",
+      "lockdown"
+    ]
+  },
+  "device": {
+    "hostname": "TEST-MAC-001",
+    "ip": "192.0.2.10",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000A1B2C3D4E5F60",
+    "uid_alt": "C02TEST001",
+    "hw_info": {
+      "serial_number": "C02TEST001"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 26.7.1 (Build 25G241)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-001"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.10"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b3c4d5e6f1a2b",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "55555555-6666-4777-8888-999999999999",
+    "match_uuid": "56DB1CE5-4933-5EC4-BB57-2E0D2645320E",
+    "filters": [
+      {
+        "actions": [
+          {
+            "name": "Report"
+          }
+        ],
+        "context": [],
+        "human": "Lockdown - DNS Settings Modified",
+        "matchReason": "",
+        "name": "Lockdown - DNS Settings Modified",
+        "severity": 0,
+        "tags": [
+          "network",
+          "lockdown"
+        ],
+        "uuid": "1964FC7B-29A6-5409-B432-D23E5114CD70"
+      }
+    ],
+    "unified_log": {
+      "sender": "NetworkExtension",
+      "sender_image_path": "/System/Library/Frameworks/NetworkExtension.framework/Versions/A/NetworkExtension",
+      "name": "Lockdown - DNS Settings Modified"
+    }
+  },
+  "actor": {
+    "process": {
+      "name": "nehelper",
+      "pid": 480,
+      "file": {
+        "name": "nehelper",
+        "path": "/usr/libexec/nehelper",
+        "type_id": 1,
+        "type": "Regular File"
+      }
+    }
+  }
+}

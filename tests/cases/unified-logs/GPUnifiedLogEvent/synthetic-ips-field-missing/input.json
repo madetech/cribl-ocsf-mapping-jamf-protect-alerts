@@ -1,0 +1,79 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c",
+    "input": {
+        "eventType": "GPUnifiedLogEvent",
+        "host": {
+            "hostname": "TEST-MAC-002",
+            "os": "Version 26.7.3 (Build 25G342)",
+            "planId": "2",
+            "protectVersion": "8.25.0.2",
+            "provisioningUDID": "00008132-000B2C3D4E5F6071",
+            "serial": "C02TEST002"
+        },
+        "match": {
+            "actions": [
+                {
+                    "name": "Report"
+                }
+            ],
+            "context": [],
+            "custom": false,
+            "event": {
+                "category": "",
+                "composedMessage": "DNS settings are enabled",
+                "logLevel": "DEFAULT",
+                "name": "Lockdown - DNS Settings Modified",
+                "process": "nehelper",
+                "processIdentifier": 428,
+                "processImagePath": "/usr/libexec/nehelper",
+                "sender": "NetworkExtension",
+                "senderImagePath": "/System/Library/Frameworks/NetworkExtension.framework/Versions/A/NetworkExtension",
+                "subsystem": "com.apple.networkextension",
+                "tags": [
+                    "lockdown",
+                    "network"
+                ],
+                "timestamp": 1705319868.917253,
+                "uuid": "BD8E9FA0-C1D2-5E34-F506-718293A4B526"
+            },
+            "facts": [
+                {
+                    "actions": [
+                        {
+                            "name": "Report"
+                        }
+                    ],
+                    "context": [],
+                    "human": "Lockdown - DNS Settings Modified",
+                    "matchReason": "",
+                    "name": "Lockdown - DNS Settings Modified",
+                    "severity": 0,
+                    "tags": [
+                        "lockdown",
+                        "network"
+                    ],
+                    "uuid": "1964FC7B-29A6-5409-B432-D23E5114CD70"
+                }
+            ],
+            "severity": 0,
+            "tags": [
+                "lockdown",
+                "network"
+            ],
+            "uuid": "AC7D8E9F-B0C1-5D23-E4F5-60718293A415",
+            "version": 1
+        }
+    },
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "F6666666-7777-4888-8999-AAAAAAAAAAAA",
+                "hd": "example-tenant.protect",
+                "certid": "2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c4d5e6f7a2b3c"
+            }
+        }
+    },
+    "timestamp": 1705319946256
+}

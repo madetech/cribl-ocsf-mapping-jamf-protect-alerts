@@ -1,0 +1,106 @@
+{
+  "class_uid": 0,
+  "class_name": "Base Event",
+  "category_uid": 0,
+  "category_name": "Uncategorized",
+  "activity_id": 99,
+  "activity_name": "Custom - DNS Settings",
+  "type_uid": 99,
+  "type_name": "Base Event: Custom - DNS Settings",
+  "time": 1705677784483,
+  "severity_id": 1,
+  "severity": "Informational",
+  "message": "DNS settings are enabled",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "8A5B6C7D-9EAF-5B01-C2D3-4E5F60718293",
+    "event_code": "GPUnifiedLogEvent",
+    "logged_time": 1705729266371,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.25.0.2",
+      "feature": {
+        "name": "Unified Logging"
+      }
+    },
+    "log_provider": "macOS Unified Log",
+    "log_source": "com.apple.networkextension",
+    "log_level": "DEFAULT"
+  },
+  "device": {
+    "hostname": "TEST-MAC-003",
+    "ip": "192.0.2.30",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000C3D4E5F607182",
+    "uid_alt": "C02TEST003",
+    "hw_info": {
+      "serial_number": "C02TEST003"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 27.2.1 (Build 26B131)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-003"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.30"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "77777777-8888-4999-8AAA-BBBBBBBBBBBB",
+    "match_uuid": "9B6C7D8E-AFB0-5C12-D3E4-5F6071829304",
+    "filters": [
+      {
+        "actions": [
+          {
+            "name": "Report"
+          }
+        ],
+        "context": [],
+        "human": "Custom - DNS Settings",
+        "matchReason": "",
+        "name": "Custom - DNS Settings",
+        "severity": 0,
+        "tags": [],
+        "uuid": "7F4A5B6C-8D9E-5FA0-B1C2-3D4E5F607182"
+      }
+    ],
+    "unified_log": {
+      "sender": "NetworkExtension",
+      "sender_image_path": "/System/Library/Frameworks/NetworkExtension.framework/Versions/A/NetworkExtension",
+      "name": "Custom - DNS Settings"
+    }
+  },
+  "actor": {
+    "process": {
+      "name": "nehelper",
+      "pid": 484,
+      "file": {
+        "name": "nehelper",
+        "path": "/usr/libexec/nehelper",
+        "type_id": 1,
+        "type": "Regular File"
+      }
+    }
+  }
+}

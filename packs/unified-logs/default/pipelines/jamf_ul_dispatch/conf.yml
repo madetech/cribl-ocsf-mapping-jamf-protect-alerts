@@ -1,0 +1,64 @@
+output: default
+streamtags: [jamf, ocsf, unified-logs]
+groups: {}
+asyncFuncTimeout: 1000
+description: >-
+  Entry point. Parses the Jamf Protect unified log event and chains to the pipeline for its eventType.
+  Read this pipeline to see which event types the pack supports.
+functions:
+  - id: comment
+    filter: "true"
+    conf:
+      comment: |-
+        Jamf Protect unified log events to OCSF 1.10.0.
+        A unified log filter in the Jamf Protect plan selects macOS unified log entries. Jamf sends each
+        entry as an alert-shaped event with eventType GPUnifiedLogEvent. Every filter (from Jamf's library
+        or custom) gives the same structure, so one pipeline maps them all.
+        1. Parse the event JSON in _raw.
+        2. Remove the forwarding envelope {caid, certid, input, ...} if it is present.
+        3. Chain to the pipeline for the eventType.
+        4. Flag events that no pipeline mapped. These pass through unchanged.
+
+  - id: serde
+    filter: "true"
+    description: Parse the event JSON in _raw into __parsed.
+    conf:
+      mode: extract
+      type: json
+      srcField: _raw
+      dstField: __parsed
+
+  - id: eval
+    filter: "true"
+    description: "Source fields: jamf = the event, jamf_envelope = the forwarding envelope (only when present)."
+    conf:
+      add:
+        - name: jamf_envelope
+          value: "__parsed.input ? __parsed : undefined"
+        - name: jamf
+          value: "__parsed.input || __parsed"
+      remove: [__parsed]
+
+  # ---- One Chain per supported Jamf eventType ----
+
+  - id: chain
+    filter: "jamf.eventType == 'GPUnifiedLogEvent'"
+    description: "GPUnifiedLogEvent: a macOS unified log entry that matched a unified log filter (any filter)."
+    conf:
+      processor: jamf_ul_unified_log_to_ocsf_0
+
+  # ---- Unsupported eventType ----
+
+  - id: eval
+    filter: "class_uid == null"
+    description: >-
+      No pipeline matched. Pass the original event through with a flag and a reason: invalid_json when _raw
+      is not JSON (Serde then sets jamf to {}; for example an event that the source event breaker cut), else
+      unsupported_event_type. The filter tests for a missing class_uid, not !class_uid, because Base Event has class_uid 0.
+    conf:
+      add:
+        - name: jamf_ocsf_unsupported
+          value: "true"
+        - name: jamf_ocsf_unsupported_reason
+          value: "jamf && typeof jamf == 'object' && Object.keys(jamf).length ? 'unsupported_event_type' : 'invalid_json'"
+      remove: [jamf, jamf_envelope]

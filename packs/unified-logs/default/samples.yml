@@ -1,0 +1,78 @@
+jamf_GPUnifiedLogEvent_jamf_sample_xprotect_scan:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_jamf_sample_xprotect_scan.json
+  size: 1757
+jamf_GPUnifiedLogEvent_real_dns_settings_enabled:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_real_dns_settings_enabled.json
+  size: 1841
+jamf_GPUnifiedLogEvent_real_dns_settings_enabled_no_ip:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_real_dns_settings_enabled_no_ip.json
+  size: 1827
+jamf_GPUnifiedLogEvent_real_dns_settings_enabled_no_ip_protect_8_24:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_real_dns_settings_enabled_no_ip_protect_8_24.json
+  size: 1827
+jamf_GPUnifiedLogEvent_real_dns_settings_enabled_protect_8_24:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_real_dns_settings_enabled_protect_8_24.json
+  size: 1841
+jamf_GPUnifiedLogEvent_real_lock_screen_unlock_failure:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_real_lock_screen_unlock_failure.json
+  size: 1975
+jamf_GPUnifiedLogEvent_real_lock_screen_unlock_failure_attempt_count:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_real_lock_screen_unlock_failure_attempt_count.json
+  size: 1992
+jamf_GPUnifiedLogEvent_real_lock_screen_unlock_failure_attempt_count_no_ip:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_real_lock_screen_unlock_failure_attempt_count_no_ip.json
+  size: 1981
+jamf_GPUnifiedLogEvent_real_lock_screen_unlock_failure_protect_8_24:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_real_lock_screen_unlock_failure_protect_8_24.json
+  size: 1975
+jamf_GPUnifiedLogEvent_synthetic_filter_without_tags:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_synthetic_filter_without_tags.json
+  size: 1733
+jamf_GPUnifiedLogEvent_synthetic_ips_field_missing:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_synthetic_ips_field_missing.json
+  size: 1814
+jamf_GPUnifiedLogEvent_synthetic_log_level_error:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_synthetic_log_level_error.json
+  size: 1996
+jamf_GPUnifiedLogEvent_synthetic_two_filters_matched:
+  created: 0
+  isPackOnly: true
+  numEvents: 1
+  sampleName: jamf_GPUnifiedLogEvent_synthetic_two_filters_matched.json
+  size: 2274

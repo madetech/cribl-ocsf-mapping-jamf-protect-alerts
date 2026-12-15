@@ -1,0 +1,73 @@
+{
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d",
+    "input": {
+        "eventType": "GPUnifiedLogEvent",
+        "host": {
+            "hostname": "TEST-MAC-003",
+            "ips": [
+                "192.0.2.30"
+            ],
+            "os": "Version 27.2.1 (Build 26B131)",
+            "planId": "2",
+            "protectVersion": "8.25.0.2",
+            "provisioningUDID": "00008132-000C3D4E5F607182",
+            "serial": "C02TEST003"
+        },
+        "match": {
+            "actions": [
+                {
+                    "name": "Report"
+                }
+            ],
+            "context": [],
+            "custom": false,
+            "event": {
+                "category": "",
+                "composedMessage": "DNS settings are enabled",
+                "logLevel": "DEFAULT",
+                "name": "Custom - DNS Settings",
+                "process": "nehelper",
+                "processIdentifier": 484,
+                "processImagePath": "/usr/libexec/nehelper",
+                "sender": "NetworkExtension",
+                "senderImagePath": "/System/Library/Frameworks/NetworkExtension.framework/Versions/A/NetworkExtension",
+                "subsystem": "com.apple.networkextension",
+                "tags": [],
+                "timestamp": 1705677784.483804,
+                "uuid": "8A5B6C7D-9EAF-5B01-C2D3-4E5F60718293"
+            },
+            "facts": [
+                {
+                    "actions": [
+                        {
+                            "name": "Report"
+                        }
+                    ],
+                    "context": [],
+                    "human": "Custom - DNS Settings",
+                    "matchReason": "",
+                    "name": "Custom - DNS Settings",
+                    "severity": 0,
+                    "tags": [],
+                    "uuid": "7F4A5B6C-8D9E-5FA0-B1C2-3D4E5F607182"
+                }
+            ],
+            "severity": 0,
+            "tags": [],
+            "uuid": "9B6C7D8E-AFB0-5C12-D3E4-5F6071829304",
+            "version": 1
+        }
+    },
+    "version": 1,
+    "context": {
+        "identity": {
+            "claims": {
+                "clientid": "77777777-8888-4999-8AAA-BBBBBBBBBBBB",
+                "hd": "example-tenant.protect",
+                "certid": "3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d"
+            }
+        }
+    },
+    "timestamp": 1705729266371
+}

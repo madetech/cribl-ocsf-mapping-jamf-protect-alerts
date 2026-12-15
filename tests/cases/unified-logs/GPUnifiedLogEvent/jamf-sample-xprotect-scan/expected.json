@@ -1,0 +1,106 @@
+{
+  "class_uid": 0,
+  "class_name": "Base Event",
+  "category_uid": 0,
+  "category_name": "Uncategorized",
+  "activity_id": 99,
+  "activity_name": "XProtect Remediator Scan Activity",
+  "type_uid": 99,
+  "type_name": "Base Event: XProtect Remediator Scan Activity",
+  "time": 1699432944315,
+  "severity_id": 1,
+  "severity": "Informational",
+  "message": "{\"caused_by\":[],\"status_message\":\"NoThreatDetected\",\"status_code\":20,\"execution_duration\":0.7135159969329834}",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "D64D34FA-D426-48A3-BFD3-286776C34618",
+    "event_code": "GPUnifiedLogEvent",
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "5.1.0.4",
+      "feature": {
+        "name": "Unified Logging"
+      }
+    },
+    "log_provider": "macOS Unified Log",
+    "log_source": "com.apple.XProtectFramework.PluginAPI",
+    "labels": [
+      "XProtect Remediator"
+    ]
+  },
+  "device": {
+    "hostname": "PCJVW6XJGM",
+    "ip": "192.168.86.32",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00006000-000678310153401E",
+    "uid_alt": "PCJVW6XJGM",
+    "hw_info": {
+      "serial_number": "PCJVW6XJGM"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 13.6.1 (Build 22G313)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "PCJVW6XJGM"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.168.86.32"
+    }
+  ],
+  "unmapped": {
+    "caid": "02315cab15112294890e215397052cd73743b887c8264bc468b84df905e67e91",
+    "certid": "d8154207ff785fd8c406baffe03eb345f3290434c5025e1b8268f89f6c310df9",
+    "match_uuid": "7E46E4CD-0999-44C7-8EEE-6AC21876126E",
+    "filters": [
+      {
+        "actions": [
+          {
+            "name": "Report"
+          }
+        ],
+        "context": [],
+        "human": "XProtect Remediator Scan Activity",
+        "name": "XProtect Remediator Scan Activity",
+        "severity": 0,
+        "tags": [
+          "XProtect Remediator"
+        ],
+        "uuid": "48C46122-898D-412D-A728-F8939F0F8017"
+      }
+    ],
+    "unified_log": {
+      "category": "XPEvent.structured",
+      "sender": "XProtectRemediatorGreenAcre",
+      "sender_image_path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorGreenAcre",
+      "name": "XProtect Remediator Scan Activity"
+    }
+  },
+  "actor": {
+    "process": {
+      "name": "XProtectRemediatorGreenAcre",
+      "pid": 6925,
+      "file": {
+        "name": "XProtectRemediatorGreenAcre",
+        "path": "/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtectRemediatorGreenAcre",
+        "type_id": 1,
+        "type": "Regular File"
+      }
+    }
+  }
+}

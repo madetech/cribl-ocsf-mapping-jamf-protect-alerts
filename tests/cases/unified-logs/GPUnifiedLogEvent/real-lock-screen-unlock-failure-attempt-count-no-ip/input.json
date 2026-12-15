@@ -1,0 +1,80 @@
+{
+  "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+  "certid": "3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d",
+  "input": {
+    "eventType": "GPUnifiedLogEvent",
+    "host": {
+      "hostname": "TEST-MAC-003",
+      "ips": [],
+      "os": "Version 27.2.1 (Build 26B131)",
+      "planId": "2",
+      "protectVersion": "8.25.0.2",
+      "provisioningUDID": "00008132-000C3D4E5F607182",
+      "serial": "C02TEST003"
+    },
+    "match": {
+      "actions": [
+        {
+          "name": "Report"
+        }
+      ],
+      "context": [],
+      "custom": false,
+      "event": {
+        "category": "Standard",
+        "composedMessage": "-[LWDefaultScreenLockUI authFailWithMessage:numFailedAttempts:] | enter. INCORRECT password",
+        "logLevel": "DEFAULT",
+        "name": "Lockdown - Lock Screen Unlock Failure",
+        "process": "loginwindow",
+        "processIdentifier": 14305,
+        "processImagePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "sender": "loginwindow",
+        "senderImagePath": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "subsystem": "com.apple.loginwindow.logging",
+        "tags": [
+          "authentication",
+          "lockdown"
+        ],
+        "timestamp": 1705655169.387568,
+        "uuid": "CC56CE7A-ACA7-5902-A2AB-90E049A4DE38"
+      },
+      "facts": [
+        {
+          "actions": [
+            {
+              "name": "Report"
+            }
+          ],
+          "context": [],
+          "human": "Lockdown - Lock Screen Unlock Failure",
+          "matchReason": "",
+          "name": "Lockdown - Lock Screen Unlock Failure",
+          "severity": 0,
+          "tags": [
+            "authentication",
+            "lockdown"
+          ],
+          "uuid": "1DA974C2-E1F4-5FC1-BD52-704856AF1A04"
+        }
+      ],
+      "severity": 0,
+      "tags": [
+        "authentication",
+        "lockdown"
+      ],
+      "uuid": "A3E5480D-B35C-59BE-B51A-5B0086C6C89A",
+      "version": 1
+    }
+  },
+  "version": 1,
+  "context": {
+    "identity": {
+      "claims": {
+        "clientid": "77777777-8888-4999-8AAA-BBBBBBBBBBBB",
+        "hd": "example-tenant.protect",
+        "certid": "3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d"
+      }
+    }
+  },
+  "timestamp": 1705665292862
+}

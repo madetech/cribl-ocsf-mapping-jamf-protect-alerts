@@ -39,7 +39,7 @@ def test_pack_output_is_valid_ocsf(pack_output, case):
 
 def _set_unknown_event_type(pack_name: str, event: dict) -> None:
     """Change the field that each pack's dispatcher routes on to a type that no pack supports."""
-    if pack_name == "alerts":
+    if pack_name in ("alerts", "unified-logs"):
         (event.get("input") or event)["eventType"] = "GPExampleNewEvent"
     elif pack_name == "telemetry-v2":
         event["event_type_name"] = "example-new-type"

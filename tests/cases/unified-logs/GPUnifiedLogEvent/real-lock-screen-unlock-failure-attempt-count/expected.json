@@ -1,0 +1,114 @@
+{
+  "class_uid": 0,
+  "class_name": "Base Event",
+  "category_uid": 0,
+  "category_name": "Uncategorized",
+  "activity_id": 99,
+  "activity_name": "Lockdown - Lock Screen Unlock Failure",
+  "type_uid": 99,
+  "type_name": "Base Event: Lockdown - Lock Screen Unlock Failure",
+  "time": 1705667563210,
+  "severity_id": 1,
+  "severity": "Informational",
+  "message": "-[LWDefaultScreenLockUI authFailWithMessage:numFailedAttempts:] | enter. INCORRECT password",
+  "metadata": {
+    "version": "1.10.0",
+    "profiles": [
+      "host"
+    ],
+    "uid": "EBEB7B27-CF85-50F9-8B10-1ADEFB1C4F0E",
+    "event_code": "GPUnifiedLogEvent",
+    "logged_time": 1705729266371,
+    "product": {
+      "vendor_name": "Jamf",
+      "name": "Jamf Protect",
+      "version": "8.25.0.2",
+      "feature": {
+        "name": "Unified Logging"
+      }
+    },
+    "log_provider": "macOS Unified Log",
+    "log_source": "com.apple.loginwindow.logging",
+    "log_level": "DEFAULT",
+    "labels": [
+      "authentication",
+      "lockdown"
+    ]
+  },
+  "device": {
+    "hostname": "TEST-MAC-003",
+    "ip": "192.0.2.30",
+    "type_id": 0,
+    "type": "Unknown",
+    "uid": "00008132-000C3D4E5F607182",
+    "uid_alt": "C02TEST003",
+    "hw_info": {
+      "serial_number": "C02TEST003"
+    },
+    "os": {
+      "name": "macOS",
+      "type_id": 300,
+      "type": "macOS",
+      "version": "Version 27.2.1 (Build 26B131)"
+    }
+  },
+  "observables": [
+    {
+      "name": "device.hostname",
+      "type_id": 1,
+      "type": "Hostname",
+      "value": "TEST-MAC-003"
+    },
+    {
+      "name": "device.ip",
+      "type_id": 2,
+      "type": "IP Address",
+      "value": "192.0.2.30"
+    }
+  ],
+  "unmapped": {
+    "caid": "a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1c2d3e4f5a0b1",
+    "certid": "3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d5e6f7a8b3c4d",
+    "planId": "2",
+    "context_hd": "example-tenant.protect",
+    "context_clientid": "77777777-8888-4999-8AAA-BBBBBBBBBBBB",
+    "match_uuid": "A05FE9C0-D8E0-5CED-8834-061184CA4BD3",
+    "filters": [
+      {
+        "actions": [
+          {
+            "name": "Report"
+          }
+        ],
+        "context": [],
+        "human": "Lockdown - Lock Screen Unlock Failure",
+        "matchReason": "",
+        "name": "Lockdown - Lock Screen Unlock Failure",
+        "severity": 0,
+        "tags": [
+          "authentication",
+          "lockdown"
+        ],
+        "uuid": "1DA974C2-E1F4-5FC1-BD52-704856AF1A04"
+      }
+    ],
+    "unified_log": {
+      "category": "Standard",
+      "sender": "loginwindow",
+      "sender_image_path": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+      "name": "Lockdown - Lock Screen Unlock Failure"
+    }
+  },
+  "actor": {
+    "process": {
+      "name": "loginwindow",
+      "pid": 430,
+      "file": {
+        "name": "loginwindow",
+        "path": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "type_id": 1,
+        "type": "Regular File"
+      }
+    }
+  }
+}
