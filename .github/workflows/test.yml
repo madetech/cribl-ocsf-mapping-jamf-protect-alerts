@@ -1,8 +1,11 @@
-# Runs the test suite on every push to main and on every pull request.
+# Runs the test suite on every push to main and on every pull request, and releases new pack versions.
 #
 # - static:        unit and static tests (no Docker). Fast feedback.
 # - pack-in-cribl: the whole suite, including every golden case through the pack in a local
 #                  Cribl container (same as `make test` on a laptop), once per supported Cribl version.
+# - release:       on main only (a push, or Actions > Test > Run workflow on main), after every test job
+#                  passed on this commit: releases each pack whose package.json version has no tag
+#                  <pack>-v<version> yet. A pack that changed without a version increase gets a warning.
 #
 # Actions are pinned to full commit SHAs (supply-chain rule); the comment gives the release.
 name: Test
@@ -16,9 +19,11 @@ on:
 permissions:
   contents: read
 
+# A new push cancels the running run of the same branch, except on main: there the runs wait, so that a
+# release job is never stopped part of the way through.
 concurrency:
   group: test-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   static:
@@ -43,7 +48,7 @@ jobs:
       fail-fast: false
       matrix:
         # Every Cribl version the packs support. The lowest one must equal minLogStreamVersion in
-        # packs/*/package.json, and the list must equal CRIBL_VERSIONS in release.yml (guard test).
+        # packs/*/package.json (guard test). The release job runs only after all of them passed.
         cribl-version: ["4.19.2", "4.21.0"]
     env:
       CRIBL_VERSION: ${{ matrix.cribl-version }}
@@ -66,3 +71,46 @@ jobs:
       - name: Stop Cribl
         if: always()
         run: make cribl-down
+
+  release:
+    name: Release new pack versions
+    needs: [static, pack-in-cribl]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the tags and the history: release_plan.py compares each pack with its last tag
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+      - name: Set up the Python environment and .env
+        run: make setup
+      - name: Find the packs with a new version
+        id: plan
+        run: uv run python scripts/release_plan.py --github-output "$GITHUB_OUTPUT"
+      - name: Build and release each new pack version
+        if: steps.plan.outputs.packs != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PACKS: ${{ steps.plan.outputs.packs }}
+        run: |
+          for name in $PACKS; do
+            echo "::group::$name"
+            # release_info.py exits with code 1 when the README has no notes for this version.
+            uv run python scripts/release_info.py "$name" --notes "$RUNNER_TEMP/$name-notes.md" > "$RUNNER_TEMP/$name.env"
+            source "$RUNNER_TEMP/$name.env" # sets pack, id, version, tag, asset
+            make pack PACK="$name"
+            (cd dist && sha256sum "$asset" > "$asset.sha256" && cat "$asset.sha256")
+            flags=()
+            case "$version" in 0.*) flags+=(--prerelease) ;; esac
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$id $version" \
+              --notes-file "$RUNNER_TEMP/$name-notes.md" "${flags[@]}" "dist/$asset" "dist/$asset.sha256"
+            echo "::endgroup::"
+          done

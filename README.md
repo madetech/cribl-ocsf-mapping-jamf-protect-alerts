@@ -157,13 +157,17 @@ To try an unreleased change, run `make pack` and import the file from `dist/`.
 
 ## Release a pack
 
-A person starts each release. Nothing is released automatically on a push to `main`.
+A push to `main` releases each pack whose version has no release yet. Nothing else starts a release, so a push that does not change a version releases nothing.
 
 1. In the change, increase `version` in `packs/<pack>/package.json` and add a `### Version <version> - <date>` section to the release notes in `packs/<pack>/README.md`.
-2. Merge the change to `main`.
-3. On GitHub, go to **Actions → Release → Run workflow**. Select `main`, the pack, and whether it is a pre-release (default: yes, while the version is 0.x). Click **Run workflow**.
+2. Push or merge the change to `main`.
 
-The workflow ([.github/workflows/release.yml](.github/workflows/release.yml)) runs every test, builds the pack, and creates the tag and the GitHub Release with the release notes. It stops without a change if the tag exists, if the release notes are missing, or if a test fails.
+The `release` job in [.github/workflows/test.yml](.github/workflows/test.yml) runs after every test job passed on that commit, on each supported Cribl version. For each pack whose tag `<pack>-v<version>` does not exist, it builds the pack and its SHA-256 file and creates the tag and the GitHub Release with the release notes. A version `0.x` is a pre-release.
+
+- **Missing release notes:** the job fails, and creates no release for that pack. Add the notes and push again.
+- **A pack changed, but its version did not:** the job shows a warning that names the pack, and releases nothing for it.
+- **Release again after a failure:** in GitHub, re-run the failed job, or start **Actions → Test → Run workflow** on `main`. The job releases only the versions that have no tag yet.
+- **See what a push would release:** `uv run python scripts/release_plan.py` lists each pack and its release decision.
 
 ## How the packs work
 
@@ -218,7 +222,7 @@ Case folders are `tests/cases/<pack>/<type>/<prefix>-<name>/`. The prefix says w
 | Suite | Docker | Checks |
 |---|---|---|
 | `tests/unit/` | No | The OCSF validator, case loader, release helpers, pack archive builder and JSON diff |
-| `tests/static/` | No | Every `expected.json` is valid OCSF; pack structure; Cribl expression limits (one test per Eval row); release workflow guards |
+| `tests/static/` | No | Every `expected.json` is valid OCSF; pack structure; Cribl expression limits (one test per Eval row); release job guards |
 | `tests/integration/` | Yes | Each case's pack output equals `expected.json` and is valid OCSF |
 
 GitHub Actions ([.github/workflows/test.yml](.github/workflows/test.yml)) runs the unit and static tests, and the full suite in Cribl 4.19.2 and 4.21.0, on every push to `main` and every pull request.
@@ -250,11 +254,11 @@ Cribl's expression language has traps (no arrow functions, no `?.` or `??`, and 
 | Input | Version |
 |---|---|
 | Cribl Stream (packs) | 4.19.2 or newer (`minLogStreamVersion` in each `package.json`) |
-| Cribl Stream (tests) | `cribl/cribl:4.21.0` by default; CI and the release workflow also run every test on `cribl/cribl:4.19.2` |
+| Cribl Stream (tests) | `cribl/cribl:4.21.0` by default; CI also runs every test on `cribl/cribl:4.19.2`, before any release |
 | OCSF | 1.10.0, profiles `host` and `security_control` |
 | Jamf samples | `jamf/jamfprotect` @ `999823472492` |
 | MITRE ATT&CK Enterprise | v18.1 (alerts pack) |
 
 To run the tests on the lowest supported Cribl version, run `CRIBL_VERSION=4.19.2 make test`. The container is recreated with that image. Run `make cribl-reset` to go back to the default.
 
-To support another Cribl version, add it to the `cribl-version` matrix in `.github/workflows/test.yml` and to `CRIBL_VERSIONS` in `.github/workflows/release.yml`. The lowest version must equal `minLogStreamVersion` in every `package.json`. A guard test checks this.
+To support another Cribl version, add it to the `cribl-version` matrix in `.github/workflows/test.yml`. The lowest version must equal `minLogStreamVersion` in every `package.json`. A guard test checks this.

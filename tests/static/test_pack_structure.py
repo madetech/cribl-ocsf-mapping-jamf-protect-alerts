@@ -127,16 +127,6 @@ def test_no_function_sets_final():
     assert finals == []
 
 
-def test_the_release_workflow_offers_every_pack_and_no_other():
-    workflow = yaml.safe_load((config.REPO_ROOT / ".github" / "workflows" / "release.yml").read_text())
-    # PyYAML reads the bare key `on` as the boolean True.
-    triggers = workflow.get("on", workflow.get(True))
-
-    offered = triggers["workflow_dispatch"]["inputs"]["pack"]["options"]
-
-    assert sorted(offered) == sorted(p.name for p in config.PACKS), "update the pack options in .github/workflows/release.yml"
-
-
 def _workflow(name):
     return yaml.safe_load((config.REPO_ROOT / ".github" / "workflows" / name).read_text())
 
@@ -158,8 +148,11 @@ def test_each_pack_declares_the_lowest_tested_cribl_version(pack):
     )
 
 
-def test_the_release_workflow_tests_the_same_cribl_versions_as_ci():
-    steps = _workflow("release.yml")["jobs"]["release"]["steps"]
-    release_versions = next(s["env"]["CRIBL_VERSIONS"] for s in steps if s.get("id") == "tests").split()
+def test_the_release_job_runs_only_on_main_after_every_test_job():
+    jobs = _workflow("test.yml")["jobs"]
+    release = jobs["release"]
 
-    assert release_versions == ci_cribl_versions(), "CRIBL_VERSIONS in release.yml must equal the cribl-version matrix in test.yml"
+    assert set(release["needs"]) == set(jobs) - {"release"}, "the release job must need every test job"
+    assert "github.ref == 'refs/heads/main'" in release["if"]
+    assert release["permissions"] == {"contents": "write"}, "only the release job may write to the repository"
+    assert _workflow("test.yml")["permissions"] == {"contents": "read"}

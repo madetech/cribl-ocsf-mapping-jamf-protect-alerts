@@ -5,7 +5,7 @@ Usage: uv run python scripts/release_info.py <pack name> [--notes <file>]
 Prints KEY=VALUE lines (pack, id, version, tag, asset) for GitHub Actions $GITHUB_OUTPUT.
 With --notes, writes the '### Version <version>' section of packs/<pack>/README.md to <file>,
 and exits with code 1 when that section is missing or empty.
-The release workflow (.github/workflows/release.yml) uses this script.
+The release job in .github/workflows/test.yml uses this script.
 """
 
 import argparse
