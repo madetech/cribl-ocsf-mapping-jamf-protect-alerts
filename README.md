@@ -13,7 +13,7 @@ The packs only map. They have no sources, destinations or event breaking: put a 
 | `cc-jamf-protect-alerts-ocsf` | [packs/alerts](packs/alerts) | Jamf Protect (macOS) alerts: 11 alert types | Detection Finding (2004) | 0.7.0 |
 | `cc-jamf-protect-telemetry-v2-ocsf` | [packs/telemetry-v2](packs/telemetry-v2) | Jamf Protect Telemetry V2: 85 Apple Endpoint Security and Jamf collection event types, and every summary type | 13 classes (below) | 0.4.0 |
 | `cc-jamf-security-cloud-ocsf` | [packs/security-cloud](packs/security-cloud) | Jamf Security Cloud data streams: 6 streams | 6 classes (below) | 0.2.0 |
-| `cc-jamf-protect-unified-logs-ocsf` | [packs/unified-logs](packs/unified-logs) | Jamf Protect unified log filter events | Planned: needs real samples | none |
+| `cc-jamf-protect-unified-logs-ocsf` | [packs/unified-logs](packs/unified-logs) | Jamf Protect unified log filter events (`GPUnifiedLogEvent`, every filter) | Base Event (0), as a log record | 0.1.0 |
 
 Each pack README has the deployment steps and the release notes. Each pack passes events that it does not map through unchanged, with `jamf_ocsf_unsupported: true` and `jamf_ocsf_unsupported_reason`: `invalid_json` when `_raw` is not JSON (for example an event that the source event breaker cut), else `unsupported_event_type`.
 
@@ -59,6 +59,12 @@ All 11 alert types in Jamf's published samples map to Detection Finding (2004), 
 | ZTNA Events | Network Activity (4001) | Synthetic events only: see [VALIDATION.md](tests/cases/security-cloud/VALIDATION.md) |
 
 Network traffic events without a `dns` object (HTTP traffic) are not mapped yet. The rules are in [tests/cases/security-cloud/README.md](tests/cases/security-cloud/README.md).
+
+### Unified logs
+
+A unified log filter in the Jamf Protect plan (from Jamf's [filter library](https://github.com/jamf/jamfprotect/tree/main/unified_log_filters) or custom) selects macOS unified log entries. Jamf sends each one as a `GPUnifiedLogEvent`. Every filter gives the same structure, so one pipeline maps them all, to Base Event (0) as a log record: `activity_name` = the filter name, `message` = the log message, `actor.process` = the process that wrote the entry, and `metadata.log_provider`, `log_source` (subsystem), `log_level` and `labels` (filter tags).
+
+Checked against 8 real events from 2 filters, Jamf's XProtect sample and 4 synthetic events: see [VALIDATION.md](tests/cases/unified-logs/VALIDATION.md). The rules are in [tests/cases/unified-logs/README.md](tests/cases/unified-logs/README.md). The alerts pack also maps `GPUnifiedLogEvent`, as a Detection Finding, for the alerts source.
 
 ## Requirements
 
@@ -110,6 +116,7 @@ After `make test`, open <http://localhost:9000> and log in as `admin` with `CRIB
 | `cc-jamf-protect-alerts-ocsf` | `jamf_protect_dispatch` |
 | `cc-jamf-protect-telemetry-v2-ocsf` | `jamf_tv2_dispatch` |
 | `cc-jamf-security-cloud-ocsf` | `jamf_sc_dispatch` |
+| `cc-jamf-protect-unified-logs-ocsf` | `jamf_ul_dispatch` |
 
 The local Cribl needs no manual setup:
 
@@ -143,7 +150,7 @@ Install the `.crbl` in one of these ways:
 Then route the data to the pack:
 
 1. Add a route whose filter selects one Jamf source and whose pipeline is `pack:<pack id>`, for example `pack:cc-jamf-security-cloud-ocsf`.
-2. Send each pack only its own source: alerts to the alerts pack, Telemetry V2 to the Telemetry V2 pack, Security Cloud data streams to the Security Cloud pack. Events of another format pass through with `jamf_ocsf_unsupported: true`.
+2. Send each pack only its own source: alerts to the alerts pack, Telemetry V2 to the Telemetry V2 pack, Security Cloud data streams to the Security Cloud pack, unified logs to the unified logs pack. Events of another format pass through with `jamf_ocsf_unsupported: true`.
 3. **Warning:** set **Max event bytes** on the source event breaker above your largest event, for example 1048576. The Cribl default is 51,200 bytes. A larger event arrives cut into pieces; each piece is not JSON, so the pack passes it through with `jamf_ocsf_unsupported_reason: invalid_json`, and the output has more events than the input.
 
 To try an unreleased change, run `make pack` and import the file from `dist/`.
@@ -172,13 +179,13 @@ route.yml ─► <dispatcher>                  parse _raw into jamf, find the ev
                └─ <common finalise>        remove source and working fields, set _time
 ```
 
-| | Alerts | Telemetry V2 | Security Cloud |
-|---|---|---|---|
-| Type comes from | `eventType` | `event_type_name` | `metadata.product` (the stream) |
-| Pipeline per type (type in snake case) | `jamf_<type>_to_ocsf_2004`, for example `jamf_gp_click_event_to_ocsf_2004` | `jamf_tv2_<type>_to_ocsf_<class_uid>`, for example `jamf_tv2_exec_to_ocsf_1007` | `jamf_sc_<stream>_to_ocsf_<class_uid>`, for example `jamf_sc_threat_events_to_ocsf_2004` |
-| Common pipelines | `jamf_common_detection_finding`, `jamf_common_*_evidence`, `jamf_common_usb_device_resource`, `jamf_common_finalise` | `jamf_tv2_common_base`, `jamf_tv2_common_actor`, `jamf_tv2_common_process_object`, `jamf_tv2_common_finalise` | `jamf_sc_common_base`, `jamf_sc_common_device`, `jamf_sc_common_finalise` |
-| Code functions | `jamf_common_select_records` (picks records such as "the process with this pid"), `jamf_common_mitre_attack` (looks up ATT&CK tags) | none | `jamf_sc_network_traffic_to_ocsf_4003` (one DNS answer per IP address) |
-| Other | MITRE ATT&CK v18.1 is a pack variable (`packs/alerts/default/vars.yml`) | | App Insights uses the Unroll function: one event per app |
+| | Alerts | Telemetry V2 | Security Cloud | Unified logs |
+|---|---|---|---|---|
+| Type comes from | `eventType` | `event_type_name` | `metadata.product` (the stream) | `eventType` |
+| Pipeline per type (type in snake case) | `jamf_<type>_to_ocsf_2004`, for example `jamf_gp_click_event_to_ocsf_2004` | `jamf_tv2_<type>_to_ocsf_<class_uid>`, for example `jamf_tv2_exec_to_ocsf_1007` | `jamf_sc_<stream>_to_ocsf_<class_uid>`, for example `jamf_sc_threat_events_to_ocsf_2004` | `jamf_ul_unified_log_to_ocsf_0` (one pipeline for every filter) |
+| Common pipelines | `jamf_common_detection_finding`, `jamf_common_*_evidence`, `jamf_common_usb_device_resource`, `jamf_common_finalise` | `jamf_tv2_common_base`, `jamf_tv2_common_actor`, `jamf_tv2_common_process_object`, `jamf_tv2_common_finalise` | `jamf_sc_common_base`, `jamf_sc_common_device`, `jamf_sc_common_finalise` | `jamf_ul_common_finalise` |
+| Code functions | `jamf_common_select_records` (picks records such as "the process with this pid"), `jamf_common_mitre_attack` (looks up ATT&CK tags) | none | `jamf_sc_network_traffic_to_ocsf_4003` (one DNS answer per IP address) | none |
+| Other | MITRE ATT&CK v18.1 is a pack variable (`packs/alerts/default/vars.yml`) | | App Insights uses the Unroll function: one event per app | One structure for every filter: no rule depends on a filter name |
 
 - **Start at the dispatcher**: it lists every supported type and where it goes.
 - **One Eval function per OCSF object**, each with a description. The row name is the OCSF field, the value is the Jamf source.
@@ -204,6 +211,7 @@ Case folders are `tests/cases/<pack>/<type>/<prefix>-<name>/`. The prefix says w
 | Alerts | 3 types | 10 types | 9 types | 22 |
 | Telemetry V2 | 12 types, 7 summary types | none (Jamf publishes no Telemetry V2 samples) | 73 types, 4 summary shapes | 97 |
 | Security Cloud | 5 streams | 2 streams | 1 stream (ZTNA) | 9 |
+| Unified logs | 8 events, 2 filters | 1 (XProtect) | 4 edge cases | 13 |
 
 ## Tests
 
