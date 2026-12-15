@@ -3,7 +3,16 @@ from pathlib import Path
 import pytest
 
 from tests.harness.config import Pack
-from tests.harness.release import MissingReleaseNotes, asset_name, release_notes, release_tag
+from tests.harness.release import (
+    CHANGED_WITHOUT_VERSION_INCREASE,
+    RELEASE,
+    UP_TO_DATE,
+    MissingReleaseNotes,
+    asset_name,
+    plan_releases,
+    release_notes,
+    release_tag,
+)
 
 README = """# Example pack
 
@@ -56,3 +65,36 @@ def test_a_missing_section_fails_with_a_message_that_names_the_version():
 def test_an_empty_section_fails():
     with pytest.raises(MissingReleaseNotes, match="is empty"):
         release_notes("### Version 0.3.0\n\n### Version 0.2.0\n\n- x\n", "0.3.0")
+
+
+def _pack(name, version):
+    return Pack(name, Path(f"packs/{name}"), f"cc-{name}", version, Path("cases"))
+
+
+def test_a_pack_whose_version_has_no_tag_is_released():
+    decisions = plan_releases([_pack("alerts", "0.8.0")], {"alerts-v0.7.0"}, lambda tag, pack: True)
+
+    assert [(d.pack, d.tag, d.action) for d in decisions] == [("alerts", "alerts-v0.8.0", RELEASE)]
+
+
+def test_a_released_pack_that_did_not_change_is_up_to_date():
+    decisions = plan_releases([_pack("alerts", "0.7.0")], {"alerts-v0.7.0"}, lambda tag, pack: False)
+
+    assert decisions[0].action == UP_TO_DATE
+
+
+def test_a_released_pack_that_changed_without_a_version_increase_gets_a_warning():
+    asked = []
+    decisions = plan_releases([_pack("alerts", "0.7.0")], {"alerts-v0.7.0"}, lambda tag, pack: asked.append((tag, pack)) or True)
+
+    assert decisions[0].action == CHANGED_WITHOUT_VERSION_INCREASE
+    assert asked == [("alerts-v0.7.0", "alerts")]
+    assert "increase the version in packs/alerts/package.json" in decisions[0].message()
+
+
+def test_each_pack_gets_its_own_decision():
+    packs = [_pack("alerts", "0.7.0"), _pack("unified-logs", "0.1.0")]
+
+    decisions = plan_releases(packs, {"alerts-v0.7.0"}, lambda tag, pack: False)
+
+    assert [(d.pack, d.action) for d in decisions] == [("alerts", UP_TO_DATE), ("unified-logs", RELEASE)]
