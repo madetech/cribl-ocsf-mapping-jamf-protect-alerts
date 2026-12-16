@@ -56,45 +56,45 @@
     "process": {
       "pid": 160,
       "uid": "5E000000-0000-4000-8000-000000000160",
-      "path": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
-      "name": "loginwindow",
+      "path": "/usr/bin/login",
+      "name": "login",
       "created_time": 1704121200001,
       "user": {
         "name": "root",
         "uid": "0"
       },
       "xattributes": {
-        "signing_id": "com.apple.loginwindow",
-        "cdhash": "5c60e7b478baac85cf833a8e338336964b44471b",
+        "signing_id": "com.apple.login",
+        "cdhash": "3f9a1c7e2b5d8a0c4e6f1b3d5a7c9e2f4b6d8a10",
         "is_platform_binary": true
       },
       "file": {
-        "name": "loginwindow",
-        "path": "/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow",
+        "name": "login",
+        "path": "/usr/bin/login",
         "type_id": 1,
         "type": "Regular File",
-        "size": 232784,
+        "size": 156240,
         "hashes": [
           {
             "algorithm_id": 2,
             "algorithm": "SHA-1",
-            "value": "54b54fe4b52862de2e8b6116b1239cde4e1ca3f4"
+            "value": "8d2e4a6c1f3b5d7e9a0c2e4f6b8d1a3c5e7f9b20"
           },
           {
             "algorithm_id": 3,
             "algorithm": "SHA-256",
-            "value": "076666ad7263bf542bc028bc580ebeacf13bf4f551b069fa910eecb2953d7433"
+            "value": "b4c1e8f2a6d93057c1e4b8a2f6d0937c5e1b4a8f2d6c09e3b7a1f5c8d2e6094a"
           }
         ]
       },
       "parent_process": {
-        "pid": 1,
-        "uid": "5E000000-0000-4000-8000-000000000001",
-        "path": "/sbin/launchd",
-        "name": "launchd",
+        "pid": 410,
+        "uid": "5E000000-0000-4000-8000-000000000410",
+        "path": "/System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "name": "Terminal",
         "user": {
-          "name": "root",
-          "uid": "0"
+          "name": "testuser",
+          "uid": "501"
         }
       },
       "tid": 50009
@@ -109,7 +109,7 @@
     "uid": "501"
   },
   "service": {
-    "name": "loginwindow"
+    "name": "login"
   },
   "logon_type_id": 2,
   "logon_type": "Interactive",

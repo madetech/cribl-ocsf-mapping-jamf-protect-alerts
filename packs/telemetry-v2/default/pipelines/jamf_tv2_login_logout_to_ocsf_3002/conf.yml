@@ -45,13 +45,13 @@ functions:
 
   - id: eval
     filter: "true"
-    description: "user, service loginwindow, interactive logon."
+    description: "user, service login (/usr/bin/login, a terminal login), interactive logon."
     conf:
       add:
         - name: user
           value: "({name: jamf.event.login_logout.username, uid: String(jamf.event.login_logout.uid)})"
         - name: service
-          value: "({name: 'loginwindow'})"
+          value: "({name: 'login'})"
         - name: logon_type_id
           value: "2"
         - name: logon_type

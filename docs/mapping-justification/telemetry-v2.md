@@ -122,7 +122,7 @@ None of these events is a judgement by a security product, so nearly all of them
 | Type | What it is, and when macOS sends it | Activity |
 |---|---|---|
 | `authentication` | An authentication attempt: Open Directory password, Touch ID, a token (smart card) or Auto Unlock (Apple Watch). Sent for success and failure. | Logon (1) |
-| `login-login`, `login-logout` | A login or logout through `/usr/bin/login` (a terminal login). See the note below. | Logon (1) / Logoff (2) |
+| `login-login`, `login-logout` | A login or logout through `/usr/bin/login` (a terminal login), for example when Terminal opens a new window. | Logon (1) / Logoff (2) |
 | `lw-session-login`, `lw-session-logout` | A user logs in or out at the login window (a graphical session). | Logon (1) / Logoff (2) |
 | `lw-session-unlock` | A user unlocks the screen. | Logon (1), logon type Unlock |
 | `lw-session-lock` | The screen locks. | Other (99) "Lock" |
@@ -135,7 +135,7 @@ None of these events is a judgement by a security product, so nearly all of them
 - Each event is a logon, a logoff, or a step of authentication.
 - OCSF has the fields that a SOC needs for this:
   - `logon_type` (Interactive, Remote Interactive, Unlock);
-  - `service` (`loginwindow`, `sshd`, Screen Sharing, `su`);
+  - `service` (`loginwindow`, `login`, `sshd`, Screen Sharing, `su`);
   - `src_endpoint` (the remote IP for SSH and Screen Sharing);
   - `status` with success or failure.
 - OCSF's own logon type 7 is "Unlock", so a screen unlock is a Logon with that type.
@@ -151,7 +151,6 @@ None of these events is a judgement by a security product, so nearly all of them
 | Account Change (3001) | Has Lock and Unlock activities, but those mean an *account* is locked out (for example after failed passwords), not a screen lock. |
 | Network Activity (4001) | Would record only the SSH or Screen Sharing *connection*. The event is the user's authentication on that connection, and the source IP stays in `src_endpoint`. |
 
-**Known issue:** Apple defines `login-login` as a login through `/usr/bin/login`, but the pack sets `service` to `loginwindow`, and the synthetic case uses the `loginwindow` process. The class and activity are correct; the service name is not. A fix is tracked separately.
 
 ---
 

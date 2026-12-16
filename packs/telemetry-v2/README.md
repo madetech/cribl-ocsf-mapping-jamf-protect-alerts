@@ -47,6 +47,10 @@ Do not send Jamf Protect alerts or unified logs to this pack. Use `cc-jamf-prote
 
 ## Release notes
 
+### Version 0.4.1 - 2026-12-16
+
+- `login-login` and `login-logout`: `service.name` is now `login` (was `loginwindow`). Apple sends these events for a login through `/usr/bin/login`, for example a new Terminal window, not for the login window. Login window sessions are the `lw-session-*` types, with `service.name` `loginwindow`.
+
 ### Version 0.4.0 - 2026-12-14
 
 - Every summary event type (`<type>_summary`, `event_type` = the type number + 10000) maps to Base Event (0). Before, only `exec_summary` mapped, and other summaries were unsupported. New real types: `authentication_summary`, `sudo_summary`, `od-group-set_summary`, `tcc-modify_summary`, `system_performance_summary`, `log_collection_summary`.

@@ -62,7 +62,7 @@ Input assumptions: [VALIDATION.md](VALIDATION.md).
 | `unlink` | File System Activity 1001 (Delete 4) | `file` = `target`, `parent_folder` = `parent_dir`. |
 | `btm-launch-item-add` | Scheduled Job Activity 1006 (Create 1) | As `btm-launch-item-remove`; `unmapped.btm_item.executable_path`. |
 | `authentication` | Authentication 3002 (Logon 1) | `user.name` = Open Directory `record_name`; `service.name` from `type` (Open Directory, Touch ID, Token, Auto Unlock); status from `success`; actor = the Open Directory instigator. |
-| `login-login` / `login-logout` | Authentication 3002 (Logon 1 / Logoff 2) | `user` = `username`, `uid`; `service` loginwindow; `logon_type_id` 2 Interactive; failure message as `status_detail`. |
+| `login-login` / `login-logout` | Authentication 3002 (Logon 1 / Logoff 2) | A login or logout through `/usr/bin/login` (for example a new Terminal window). `user` = `username`, `uid`; `service` login; `logon_type_id` 2 Interactive; failure message as `status_detail`. |
 | `openssh-login` | Authentication 3002 (Logon 1) | `service` sshd; `logon_type_id` 10 Remote Interactive; `is_remote`; `src_endpoint.ip` for IPv4/IPv6 sources; `status_code` = `result_type` with its meaning in `status_detail`. |
 | `screensharing-attach` | Authentication 3002 (Logon 1) | `service` Screen Sharing; `user` = authentication user (else session user); remote interactive; source IP; session details in `unmapped.screensharing`. |
 | `xp-malware-detected` | Detection Finding 2004 (Create 1) | `finding_info.uid` = `incident_identifier`, title "XProtect detected …", analytic XProtect (Rule, signature version); `malware`, `evidences[0].file` = the detected path; severity High; status New. |

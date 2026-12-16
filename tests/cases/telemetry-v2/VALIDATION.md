@@ -23,7 +23,7 @@ The `synthetic-` cases were written for this repository. Jamf publishes no Telem
 | `unlink` | `synthetic-shell-history-deleted` | `target` and `parent_dir`. |
 | `btm-launch-item-add` | `synthetic-launch-agent-added` | Same `item` layout as the real `btm-launch-item-remove`; `item_type` 3 = agent, `executable_path` present. |
 | `authentication` | `synthetic-open-directory-auth-success` | `type` 0 = Open Directory; payload under `data.od`. Touch ID, token and auto-unlock variants are not covered. |
-| `login-login` / `login-logout` | `synthetic-console-login` / `synthetic-console-logout` | `uid` is `{uid: n}` when `has_uid` (login) and a plain number (logout), as in the structs. |
+| `login-login` / `login-logout` | `synthetic-console-login` / `synthetic-console-logout` | `uid` is `{uid: n}` when `has_uid` (login) and a plain number (logout), as in the structs. The message process is `/usr/bin/login` (Apple: "authenticated login event from /usr/bin/login"), started by Terminal for a new window; its hashes, size and code directory hash are invented. |
 | `openssh-login` | `synthetic-ssh-password-failure` | `result_type` 4 = password failure; `source_address_type` 1 = IPv4. |
 | `screensharing-attach` | `synthetic-screen-sharing-attached` | Field names as in the struct; `authentication_type` "VNC" is invented. |
 | `xp-malware-detected` / `xp-malware-remediated` | `synthetic-adload-detected` / `synthetic-adload-remediated` | The malware identifier and signature version are invented. Severity is a pack decision: High for a detection, Low for a successful remediation. |
